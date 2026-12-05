@@ -29,6 +29,7 @@
   .book { margin: 1.4rem 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
   .book .open { font-family: var(--f-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--contour-dp); }
   .cta { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.8rem 1.25rem; border-radius: 4px; overflow-wrap: anywhere; }
+  .brand { display: block; width: clamp(96px, 22vw, 136px); height: auto; margin: 0 0 1rem; }
   .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
 </style>
 </head>
@@ -36,6 +37,7 @@
   <header class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
+      <img class="brand" src="/tutoring/logo.svg" width="136" height="136" alt="Hal Beresford Learning &amp; Coaching logo" />
       <p class="survey"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> Learning &amp; Coaching</p>
       <h1>Tutoring and coaching in math, finance, computing, French, and <em>test prep</em></h1>
       <p class="lede">One-on-one for students and professionals, online worldwide and in Pasadena. I help people understand instead of memorize.</p>
