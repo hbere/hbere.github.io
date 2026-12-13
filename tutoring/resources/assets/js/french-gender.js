@@ -89,8 +89,11 @@
   const lists = { m: $('gq-rules-m'), f: $('gq-rules-f'), t: $('gq-rules-t') };
   for (const r of R) {
     const li = document.createElement('li');
-    if (r.kind === 't') li.textContent = `${r.head}: ${list(r.n)}.`;
-    else { const ex = excs(r); li.textContent = r.say + (ex.length ? ` ${ex.length > 1 ? 'Exceptions' : 'Exception'}: ${list(ex)}.` : '') + (r.why ? ' ' + r.why : ''); }
+    let t;
+    if (r.kind === 't') t = `${r.head}: ${list(r.n)}.`;
+    else { const ex = excs(r); t = r.say + (ex.length ? ` ${ex.length > 1 ? 'Exceptions' : 'Exception'}: ${list(ex)}.` : '') + (r.why ? ' ' + r.why : ''); }
+    // every ending written as -xxx is bold, so the endings stand out in the list (Hal, 2026-12-13)
+    li.innerHTML = esc(t).replace(/(^|[\s(])(-\p{L}+)/gu, '$1<b>$2</b>');
     lists[r.kind].appendChild(li);
   }
   start();
