@@ -16,35 +16,35 @@
   /* ---------- figure: return period ---------- */
   const retFig = h('div', { class: 'figure' }, fig);
   const stripCap = h('p', { class: 'cap' }, retFig);
-  const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year of the design life' }, retFig);
+  const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year' }, retFig);
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>chance of a flood, 1/T (top sliver); a filled box is a year it happened in this simulated history</span>';
   h('p', { class: 'cap' }, retFig, 'The chance of at least one flood in n years');
-  const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Probability of at least one flood against the design life' });
-  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>n/T shortcut (dashed)</span>';
+  const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Chance of at least one flood against the number of years' });
+  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>quick guess n/T (dashed)</span>';
 
   /* ---------- figure: Poisson process ---------- */
   const poisFig = h('div', { class: 'figure' }, fig);
   const tlCap = h('p', { class: 'cap' }, poisFig);
   const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with events marked' }, poisFig);
-  h('p', { class: 'cap' }, poisFig, 'How many events in the window: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
+  h('p', { class: 'cap' }, poisFig, 'How many events in t years: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
-  h('p', { class: 'cap' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the remaining life after surviving s (orange, dashed)');
+  h('p', { class: 'cap' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the wait after s quiet years (orange, dashed)');
   const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
 
   /* ---------- controls ---------- */
   const retBox = C.block('retbox');
   const eqR = C.block('eq small-eq', retBox);
-  C.slider('T', { label: 'Return period T (years)', min: 2, max: 500, step: 1 }, retBox);
-  C.slider('n', { label: 'Years counted n (design life)', min: 1, max: 200, step: 1 }, retBox);
+  C.slider('T', { label: 'Chance of a flood each year: 1 in T', min: 2, max: 500, step: 1 }, retBox);
+  C.slider('n', { label: 'Number of years, n', min: 1, max: 200, step: 1 }, retBox);
   const bR = C.buttons(retBox);
-  C.button('Simulate one design life', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
+  C.button('Simulate one random history', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
   const outR = readout(retBox);
 
   const poisBox = C.block('poisbox');
   const eqP = C.block('eq small-eq', poisBox);
-  C.slider('nu', { label: 'Rate ν (events per year)', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
-  C.slider('t', { label: 'Window t (years)', min: 1, max: 100, step: 1 }, poisBox);
-  const sS = C.slider('s', { label: 'Already survived s (years)', min: 0, max: 100, step: 1 }, poisBox);
+  C.slider('nu', { label: 'Average events per year, ν', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
+  C.slider('t', { label: 'Number of years, t', min: 1, max: 100, step: 1 }, poisBox);
+  const sS = C.slider('s', { label: 'Years already passed with no event, s', min: 0, max: 100, step: 1 }, poisBox);
   const bP = C.buttons(poisBox);
   C.button('New random timelines', () => C.set('seed', C.state.seed + 1), bP, 'primary');
   const outP = readout(poisBox);
@@ -84,7 +84,7 @@
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
     txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} flood${k === 1 ? '' : 's'}`, 'labf');
-    stripCap.textContent = `Each box is one year of the design life. Every year has the same chance 1/T = ${sig(p)} of a flood, whatever happened before.`;
+    stripCap.textContent = `Each box is one year. Every year has the same chance of a flood, 1/T = ${sig(p)}, whatever happened before.`;
 
     // the curve against n
     const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);
@@ -108,13 +108,13 @@
 
     eqR.innerHTML = `P(none) = (1 − 1/T)ⁿ = (1 − 1/${fmt(T)})<sup>${fmt(n)}</sup> = ${sig(r.none)}<br>P(at least one) = 1 − ${sig(r.none)} = ${sig(r.atLeast)}`;
     outR.set([
-      ['Yearly chance p = 1/T', sig(p)],
-      ['P(no flood in n years)', sig(r.none)],
-      ['P(at least one in n years)', sig(r.atLeast)],
-      ['Shortcut n/T', sig(r.shortcut)],
-      ['1 − e<sup>−n/T</sup>', sig(r.expApprox)],
-      ['Years until P(at least one) = 50%', fmt(r.n50, 1)],
-      ['T for a 10% risk over n years', fmt(r.T10, 1)],
+      ['Chance each year, 1/T', sig(p)],
+      ['Chance of no flood in n years', sig(r.none)],
+      ['Chance of at least one flood in n years', sig(r.atLeast)],
+      ['Quick guess, n/T', sig(r.shortcut)],
+      ['Close approximation, 1 − e<sup>−n/T</sup>', sig(r.expApprox)],
+      ['Years until a flood is more likely than not', fmt(r.n50, 1)],
+      ['For only a 10% chance in n years: 1 in', fmt(r.T10, 0)],
     ]);
   }
 
@@ -182,18 +182,18 @@
     if (s.s > 0) {
       pW.line(s.s, 0, s.s, 1, 'thin c2');
       pW.dot(s.s + t, Math.exp(-nu * t), 'f2', 5);
-      pW.text(s.s, 1.04, `survived s = ${fmt(s.s)}`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
+      pW.text(s.s, 1.04, `after ${fmt(s.s)} quiet years`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
     }
 
     eqP.innerHTML = `P(no event in t) = e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`;
     outP.set([
-      ['Mean count νt', fmt(mu, 3)],
-      ['P(N = 0) = e<sup>−νt</sup>', sig(pNone)],
-      ['Simulated share with none', `${none} / ${NSIM.toLocaleString('en-US')} = ${sig(none / NSIM)}`],
-      ['P(N ≥ 1)', sig(1 - pNone)],
-      ['P(N ≥ 2) = 1 − e<sup>−νt</sup>(1 + νt)', sig(1 - pNone * (1 + mu))],
-      ['Mean wait 1/ν (years)', fmt(1 / nu, 1)],
-      ['P(none in next t | survived s)', sig(Math.exp(-nu * (s.s + t)) / Math.exp(-nu * s.s))],
+      ['Expected number of events, νt', fmt(mu, 3)],
+      ['Chance of none, e<sup>−νt</sup>', sig(pNone)],
+      ['Simulated timelines with none', `${none} / ${NSIM.toLocaleString('en-US')} = ${sig(none / NSIM)}`],
+      ['Chance of at least one', sig(1 - pNone)],
+      ['Chance of two or more', sig(1 - pNone * (1 + mu))],
+      ['Average years between events, 1/ν', fmt(1 / nu, 1)],
+      ['Chance of none in the next t years, after s quiet years', sig(Math.exp(-nu * (s.s + t)) / Math.exp(-nu * s.s))],
     ]);
   }
 

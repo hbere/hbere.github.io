@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>What does a 100-year flood mean? Return period explained · Hal Beresford</title>
-<meta name="description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the return period and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
+<meta name="description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the yearly chance and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="What does a 100-year flood mean? Return period explained" />
-<meta property="og:description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the return period and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
+<meta property="og:description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the yearly chance and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -41,15 +41,22 @@
       <div class="marg"><span class="no">I.</span> The idea</div>
       <div class="col">
         <p>A 100-year flood is a flood big enough that it has a 1 in 100 chance of happening in any given year. The name describes a probability, not a schedule: two can come in back-to-back years, and a century can pass with none.</p>
-        <p>Over many years the chances add up. The chance of no flood in one year is 1 &minus; 1/100 = 0.99. The chance of none in 30 years is 0.99 multiplied by itself 30 times, about 0.74. So the chance of at least one is about 1 &minus; 0.74 = 0.26, roughly 1 in 4 over a 30-year mortgage.</p>
-        <p class="formula">P(at least one in n years) = 1 &minus; (1 &minus; 1/T)<sup>n</sup></p>
-        <p>Here T is the return period (the &ldquo;100&rdquo;) and n is the number of years you are counting. Engineers call n the design life: how long a bridge, dam or culvert has to last.</p>
+        <p>The 100 is called the <b>return period</b>: the average number of years between floods that big. A return period of 100 years means a 1 in 100 chance each year.</p>
+        <p>Over many years, the chances add up. For 30 years:</p>
+        <ul class="qs">
+          <li>Chance of no flood in one year: 1 &minus; 1/100 = 0.99</li>
+          <li>Chance of no flood in 30 years: 0.99 &times; 0.99 &times; &hellip; (30 times) = 0.99<sup>30</sup> &asymp; 0.74</li>
+          <li>Chance of at least one flood in 30 years: 1 &minus; 0.74 = 0.26, about 1 in 4 over a 30-year mortgage</li>
+        </ul>
+        <p>The same steps work for any return period T and any number of years n:</p>
+        <p class="formula">P(at least one flood in n years) = 1 &minus; (1 &minus; 1/T)<sup>n</sup></p>
+        <p>Engineers call n the <b>design life</b>: how long a bridge, dam or culvert has to last.</p>
       </div>
     </section>
     <section class="band wide">
       <div class="marg"><span class="no">II.</span> Try it</div>
       <div class="col">
-        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one design life</b> to see one possible history. The second picture shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
+        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one random history</b> to see one possible run of years. The second picture shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
         <div class="app ">
 <div class="modes" role="group" aria-label="Choose a picture">
     <button type="button" id="m-ret" class="primary" aria-pressed="true">Chance over many years</button>
@@ -66,17 +73,17 @@
       <div class="marg"><span class="no">III.</span> Questions to try</div>
       <div class="col">
 <ul class="qs" id="notes-ret">
-      <li>Set the return period to 100 and the years to 100. Guess first: is a 100-year flood certain to happen in 100 years? Then read the curve.</li>
-      <li>Now set both to 50. The chance is about 63% again. Why is it the same?</li>
-      <li>Set the return period to 100 and the years to 30. A quick guess is 30 &divide; 100 = 0.30, and the real answer is 0.26. Keep raising the years. When does the dashed quick-guess line stop making sense?</li>
-      <li>Press <b>Simulate one design life</b> a few times. Some histories have no floods, some have two. Does a flood in year 3 make a flood in year 4 less likely?</li>
-      <li>A culvert (a pipe under a road) has to last 50 years with at most a 10% chance of flooding over. What return period should it be built for? Check the readout.</li>
+      <li>Set the chance to 1 in 100 and the years to 100. Guess first: is a 100-year flood certain to happen in 100 years? Then read the curve.</li>
+      <li>Now try 1 in 50 over 50 years. The chance is about 63% again. Why is it the same?</li>
+      <li>Set the chance to 1 in 100 and the years to 30. A quick guess is 30 &divide; 100 = 0.30, and the real answer is 0.26. Keep raising the years. When does the dashed quick-guess line stop making sense?</li>
+      <li>Press <b>Simulate one random history</b> a few times. Some histories have no floods, some have two. Does a flood in year 3 make a flood in year 4 less likely?</li>
+      <li>A culvert (a pipe under a road) has to last 50 years with at most a 10% chance of flooding over. How rare a flood should it be built for? Check the last line of the readout.</li>
     </ul>
     <ul class="qs" id="notes-pois" hidden>
-      <li>Set the rate to 0.04 per year: one event every 25 years, on average. Over 50 years you'd expect 2. What share of the timelines have none at all? Compare with e<sup>&minus;2</sup> &asymp; 0.135.</li>
+      <li>Set the average to 0.04 events per year: one every 25 years, on average. Over 50 years you'd expect 2. What share of the timelines have none at all? Compare with e<sup>&minus;2</sup> &asymp; 0.135.</li>
       <li>Find two events close together on one timeline. Does &ldquo;one every 25 years&rdquo; mean evenly spaced?</li>
-      <li>Move the <b>Already survived</b> slider. The curve keeps the same shape. If failures happen at a steady rate, does an old pump have less life left than a new one?</li>
-      <li>Change the window from 1 year to 10 years without changing the rate. How does the expected number of events change, and why?</li>
+      <li>Move the <b>Years already passed</b> slider. The curve keeps the same shape. If failures happen at a steady rate, does an old pump have less life left than a new one?</li>
+      <li>Change the number of years from 1 to 10 without changing the average. How does the expected number of events change, and why?</li>
     </ul>
       </div>
     </section>
