@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Simple and compound interest, step by step · Hal Beresford</title>
-<meta name="description" content="Simple and compound interest with every year's arithmetic shown, the rate as a decimal, optional TI-84 keystrokes, a check-my-answer quiz, doubling time, and the Rule of 72." />
+<meta name="description" content="Simple and compound interest year by year: how often it compounds, how long it takes to double (and the Rule of 72), and practice questions with worked steps." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Simple and compound interest, step by step" />
-<meta property="og:description" content="Simple and compound interest with every year's arithmetic shown, the rate as a decimal, optional TI-84 keystrokes, a check-my-answer quiz, doubling time, and the Rule of 72." />
+<meta property="og:description" content="Simple and compound interest year by year: how often it compounds, how long it takes to double (and the Rule of 72), and practice questions with worked steps." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -42,9 +42,9 @@
       <div class="marg"><span class="no">I.</span> The idea</div>
       <div class="col">
         <p><b>Simple interest</b> pays the same amount every year, figured on the starting amount only. At 4% a year, 100 earns 100 &times; 0.04 = 4 every year: 104, 108, 112, 116, etc. After t years, that's 100 + 4t. In letters, with P the starting amount, r the yearly rate as a decimal (4% is 0.04, not 0.4), and t the years:</p>
-        <p class="formula">Simple: A = P + Prt</p>
+        <p class="formula">Simple Interest: A = P + Prt</p>
         <p><b>Compound interest</b> pays more every year because it also pays interest on interest. At 4% a year, the balance is multiplied by 1.04 every year: 104, 108.16, 112.49, 116.99, etc. After t years, that's 100 &times; 1.04<sup>t</sup>. Over a few years the gap is small. Over decades it becomes most of the balance. On a graph, simple interest is a straight line and compound interest curves upward.</p>
-        <p class="formula">Compound: A = P(1 + r)<sup>t</sup></p>
+        <p class="formula">Compound Interest: A = P(1 + r)<sup>t</sup></p>
       </div>
     </section>
     <section class="band wide">
@@ -56,14 +56,13 @@
     <button type="button" data-mode="sc">1. Simple vs compound</button>
     <button type="button" data-mode="often">2. How often?</button>
     <button type="button" data-mode="double">3. How long to double?</button>
-    <button type="button" data-mode="check">4. Check my answer</button>
+    <button type="button" data-mode="check">4. Practice</button>
   </div>
   <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
     <div class="figure" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Settings"></aside>
   </div>
-  <p class="small" style="margin-top:1rem">Every number is kept to full precision and rounded to two decimal places only when it is shown. A hand calculation that rounds each year can end 0.01 away from the table; both are fine.</p>
         </div>
       </div>
     </section>
