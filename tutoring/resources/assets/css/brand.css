@@ -25,7 +25,7 @@
 .app.gq .gq-choices button { min-width: 6.5rem; font-size: 1.15rem; }
 .app.gq button.right { background: var(--c3); border-color: var(--c3); color: #0b1a10; opacity: 1; }
 .app.gq button.wrong { border-color: var(--c2); color: var(--c2); opacity: 1; }
-.app.gq .gq-len { align-items: center; margin: 0 0 0.8rem; }
+.app.gq .gq-len { align-items: center; margin: 0 0 0.9rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); }  /* inside the quiz box, ruled off (Hal, 2026-12-13) */
 .app.gq .gq-len span { color: var(--muted); }
 .app.gq .gq-len button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .app.gq .gq-fb { margin: 1rem 0 0.9rem; line-height: 1.5; }

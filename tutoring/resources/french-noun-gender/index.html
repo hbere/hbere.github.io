@@ -48,18 +48,20 @@
       <div class="col">
         <p class="start"><b>Start here:</b> Pick <b>un</b> or <b>une</b> for each noun. After each answer you&rsquo;ll see the ending rule behind it. A quiz is 15 nouns, or choose <b>34 nouns (all rules)</b> for one noun per rule below. A few nouns in each quiz are exceptions.</p>
         <div class="app gq">
-          <div class="buttons gq-len" role="group" aria-label="Quiz length"><span>Quiz length:</span><button data-n="15" aria-pressed="true">15 nouns</button><button data-n="all" aria-pressed="false">34 nouns (all rules)</button></div>
-          <div id="gq-card" class="gq-card">
-            <p id="gq-prog" class="gq-prog"></p>
-            <p id="gq-word" class="gq-word" lang="fr"></p>
-            <p id="gq-gloss" class="gq-gloss"></p>
-            <div class="buttons gq-choices"><button id="gq-un" lang="fr">un</button><button id="gq-une" lang="fr">une</button></div>
-            <p id="gq-fb" class="gq-fb" aria-live="polite" hidden></p>
-            <div class="buttons"><button id="gq-next" class="primary" hidden>Next noun</button><button id="gq-restart">Start over</button></div>
-          </div>
-          <div id="gq-sum" class="gq-card" hidden>
-            <div id="gq-sumbody"></div>
-            <div class="buttons"><button id="gq-again" class="primary">New quiz</button></div>
+          <div class="gq-card">
+            <div class="buttons gq-len" role="group" aria-label="Quiz length"><span>Quiz length:</span><button data-n="15" aria-pressed="true">15 nouns</button><button data-n="all" aria-pressed="false">34 nouns (all rules)</button></div>
+            <div id="gq-card">
+              <p id="gq-prog" class="gq-prog"></p>
+              <p id="gq-word" class="gq-word" lang="fr"></p>
+              <p id="gq-gloss" class="gq-gloss"></p>
+              <div class="buttons gq-choices"><button id="gq-un" lang="fr">un</button><button id="gq-une" lang="fr">une</button></div>
+              <p id="gq-fb" class="gq-fb" aria-live="polite" hidden></p>
+              <div class="buttons"><button id="gq-next" class="primary" hidden>Next noun</button><button id="gq-restart">Start over</button></div>
+            </div>
+            <div id="gq-sum" hidden>
+              <div id="gq-sumbody"></div>
+              <div class="buttons"><button id="gq-again" class="primary">New quiz</button></div>
+            </div>
           </div>
         </div>
       </div>
