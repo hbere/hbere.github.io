@@ -211,6 +211,7 @@
   zoomBox.addEventListener('change', () => { S.zoom = zoomBox.checked; C.changed(); });
   h('div', { class: 'legend' }, F.sc).innerHTML = `<span><span class="swatch sw bg1"></span>starting amount ${v('P')}</span><span><span class="swatch sw bg3"></span>simple interest (the same every year)</span><span><span class="swatch sw bg2"></span>interest on interest (compound only)</span>`;
   let shown = 0, scRows = [];
+  F.sc.appendChild(zoomLab); // the legend sits directly below the graph (Hal, 2026-12-13)
   function announce() { stepSay.textContent = shown === 0 ? 'Back to the start.' : `Year ${fmt(scRows[shown - 1].t, 4)} filled in.`; }
 
   // 2. how often
