@@ -336,7 +336,8 @@
     const ex = rows.find((x) => x.n === '12') || rows[rows.length - 1];
     ofCalc.innerHTML = `Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b>` + tiLine(M.tiCompound(P, r, t, ex.n));
     const last = rows[rows.length - 1];
-    ofSay.textContent = `Compounding frequency produces diminishing returns: ${nm(last)} beats yearly by only ${tiny(last.A - rows[0].A)}.`;
+    const prevRow = rows[rows.length - 2];
+    ofSay.textContent = `Compounding frequency produces diminishing returns: going from ${nm(rows[0])} to ${nm(rows[1])} adds ${tiny(rows[1].extra)}, but going from ${nm(prevRow)} to ${nm(last)} adds only ${tiny(last.extra)}.`;
   }
 
   /* ---------- tab 3: percent change ---------- */
