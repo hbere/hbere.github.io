@@ -31,9 +31,9 @@
   h('p', { class: 'cap gtitle' }, poisFig, 'Simulated versus expected share of timelines by number of floods');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span>bars: simulated, 1,000 timelines</span><span>dots: expected, e<sup>−νt</sup>(νt)<sup>k</sup>/k!, where k is the number of floods</span>';
-  h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next flood');
-  const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
-  h('div', { class: 'legend' }, poisFig).innerHTML = '<span><span class="swatch bg1"></span>chance of no flood yet, e<sup>−νu</sup></span><span><span class="swatch bg2"></span>the same, after s quiet years (dashed)</span>';
+  h('p', { class: 'cap gtitle' }, poisFig, 'Chance of no flood yet, by years from now');
+  const pW = new Plot(poisFig, { width: 560, height: 236, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 42 }, label: 'Exponential survival curve and the same curve after surviving s' });
+  const wLeg = h('div', { class: 'legend' }, poisFig);
 
   /* ---------- controls ---------- */
   const retBox = C.block('retbox');
@@ -184,7 +184,11 @@
     const umax = Math.max(t, Math.min(3 / nu, 4 * t), s.s + t);
     pW.xStep = niceStep(umax, 6); pW.setWindow(0, umax, 0, 1.1); pW.clear();
     pW.fn((u) => Math.exp(-nu * u), 'curve c1', { from: 0 });
-    pW.fn((u) => Math.exp(-nu * (u - s.s)), 'thick c2 dash', { from: s.s });
+    if (s.s > 0) pW.fn((u) => Math.exp(-nu * (u - s.s)), 'thick c2 dash', { from: s.s });
+    pW.text(umax, 0, 'years from now', 'tick', { anchor: 'end', dy: 36 });
+    wLeg.innerHTML = s.s > 0
+      ? `<span><span class="swatch bg1"></span>starting now</span><span><span class="swatch bg2"></span>starting after ${fmt(s.s)} quiet years (dashed)</span>`
+      : '<span><span class="swatch bg1"></span>chance of no flood yet, starting now</span>';
     pW.line(t, 0, t, Math.exp(-nu * t), 'map');
     pW.dot(t, Math.exp(-nu * t), 'f1', 5);
     if (s.s > 0) {
@@ -193,7 +197,8 @@
       pW.text(s.s, 1.04, `after ${fmt(s.s)} quiet years`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
     }
 
-    eqP.innerHTML = `P(no flood in t) = e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`;
+    eqP.innerHTML = `Chance of no flood in the next ${fmt(t)} years: e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`
+      + (s.s > 0 ? `<br>After ${fmt(s.s)} quiet years, the chance of no flood in the next ${fmt(t)} years is still ${sig(pNone)}. A flood is never &ldquo;due&rdquo;.` : '');
     outP.set([
       ['Expected number of floods, νt', fmt(mu, 3)],
       ['Chance of none, e<sup>−νt</sup>', sig(pNone)],
