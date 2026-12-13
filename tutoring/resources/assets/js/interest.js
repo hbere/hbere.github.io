@@ -249,7 +249,7 @@
 
   /* letters, defined once */
   const dl = document.getElementById('letters');
-  for (const k of ['P', 'r', 't', 'n', 'A', 'I']) { h('dt', null, dl).innerHTML = `${v(k)}: ${WORDS[k][0]}`; h('dd', null, dl, WORDS[k][1]); }
+  if (dl) for (const k of ['P', 'r', 't', 'n', 'A', 'I']) { h('dt', null, dl).innerHTML = `${v(k)}: ${WORDS[k][0]}`; h('dd', null, dl, WORDS[k][1]); }
 
   /* mode buttons */
   const modeBtns = [...document.querySelectorAll('#modes button')];
