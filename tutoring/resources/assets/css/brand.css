@@ -12,7 +12,8 @@
 .app .oftable { margin: 0.4rem 0 1rem; }
 .app .ofcalc { margin: 0 0 0.6rem; }
 .app .ofsay { margin: 0; font-weight: 600; }
-.app .inttable .sub, .app .inttable caption { display: none; } /* one calculation per cell (Hal, 2026-12-13) */
+.app .inttable .sub, .app .inttable caption { display: none; }
+.app .buttons > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status note for screen readers only */ /* one calculation per cell (Hal, 2026-12-13) */
 .app .dbhead { margin: 0.2rem 0 0.6rem; font-size: 1.1rem; }
 .app .dblines { margin: 0 0 0.4rem; padding-left: 1.2rem; }
 .start { margin: 0 0 1.2rem; max-width: 62ch; }
