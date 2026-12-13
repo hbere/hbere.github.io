@@ -15,7 +15,7 @@
 .app .tlsum { font-weight: 600; margin: 0.4rem 0; }
 .app .gtitle { font-size: 0.95rem; font-weight: 600; color: var(--fg); margin-top: 1.2rem; }
 .app .eq.small-eq { font-size: 0.85rem; }
-.app .ofsay { margin: 0 0 1rem; font-weight: 600; }
+.app .ofsay { margin: 0 0 1rem; }
 .app .inttable .sub, .app .inttable caption { display: none; }
 .app .buttons > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status note for screen readers only */ /* one calculation per cell (Hal, 2026-12-13) */
 .app .dbhead { margin: 0.2rem 0 0.6rem; font-size: 1.1rem; }
