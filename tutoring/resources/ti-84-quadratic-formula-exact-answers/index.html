@@ -48,6 +48,10 @@
   #calc-old:checked ~ .v-old { display: block; }
   #calc-old:checked ~ .v-ce { display: none; }
   body:has(#calc-old:checked) .only-ce, body:has(#calc-ce:checked) .only-old { display: none; }
+  .copybar { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.45rem; max-width: 62ch; }
+  .copybtn { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.35rem 0.75rem; border: 1px solid var(--ink-2); background: transparent; color: var(--ink); cursor: pointer; }
+  .copybtn:hover, .copybtn:focus-visible { border-color: var(--contour-dp); color: var(--contour-dp); }
+  .copybar .msg { font-size: 0.82rem; color: var(--ink-2); }
   .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
 </style>
 </head>
@@ -244,5 +248,27 @@
     </div>
   </footer>
 <script src="/site.js"></script>
+<script>
+/* Copy button for each program: copies the lines without the PROGRAM: header or the leading colons. */
+document.querySelectorAll('pre.prog').forEach(function (pre) {
+  var bar = document.createElement('div'); bar.className = 'copybar';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copybtn'; btn.textContent = 'Copy program';
+  var msg = document.createElement('span'); msg.className = 'msg'; msg.setAttribute('aria-live', 'polite');
+  bar.appendChild(btn); bar.appendChild(msg); pre.parentNode.insertBefore(bar, pre);
+  btn.addEventListener('click', function () {
+    var lines = pre.textContent.split('\n').filter(function (l) { return l.trim() && !/^PROGRAM:/.test(l); })
+      .map(function (l) { return l.replace(/^:/, ''); });
+    var text = lines.join('\n');
+    var done = function () { msg.textContent = 'Copied ' + lines.length + ' lines.'; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { msg.textContent = 'Select the program and copy it by hand.'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Select the program and copy it by hand.'; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
 </body>
 </html>
