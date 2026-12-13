@@ -48,10 +48,13 @@
   #calc-old:checked ~ .v-old { display: block; }
   #calc-old:checked ~ .v-ce { display: none; }
   body:has(#calc-old:checked) .only-ce, body:has(#calc-ce:checked) .only-old { display: none; }
-  .copybar { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.45rem; max-width: 62ch; }
-  .copybtn { font-family: var(--f-mono); font-size: 0.75rem; padding: 0.35rem 0.75rem; border: 1px solid var(--ink-2); background: transparent; color: var(--ink); cursor: pointer; }
+  .progwrap { position: relative; width: fit-content; min-width: min(100%, 24rem); max-width: 100%; margin: 0 0 1.3rem; }
+  .progwrap pre.prog { padding-right: 3.2rem; margin: 0; }
+  .calc-switch .ask { margin: 0 0 0.6rem; }
+  .copybtn { position: absolute; top: 0.5rem; right: 0.5rem; width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2); cursor: pointer; }
   .copybtn:hover, .copybtn:focus-visible { border-color: var(--contour-dp); color: var(--contour-dp); }
-  .copybar .msg { font-size: 0.82rem; color: var(--ink-2); }
+  .copybtn svg { width: 1rem; height: 1rem; }
+  .copybtn.done { color: var(--contour-dp); border-color: var(--contour-dp); }
   .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
 </style>
 </head>
@@ -83,6 +86,7 @@
       <div class="marg"><span class="no">II.</span> The program</div>
       <div class="col">
         <div class="calc-switch">
+          <p class="ask"><b>Which calculator do you have?</b> The program is different for each.</p>
           <input type="radio" name="calc" id="calc-ce" checked />
           <label for="calc-ce">TI-84 Plus CE</label>
           <input type="radio" name="calc" id="calc-old" />
@@ -248,26 +252,35 @@
   </footer>
 <script src="/site.js"></script>
 <script>
-/* Copy button for each program: copies the lines without the PROGRAM: header or the leading colons. */
-document.querySelectorAll('pre.prog').forEach(function (pre) {
-  var bar = document.createElement('div'); bar.className = 'copybar';
-  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copybtn'; btn.textContent = 'Copy program';
-  var msg = document.createElement('span'); msg.className = 'msg'; msg.setAttribute('aria-live', 'polite');
-  bar.appendChild(btn); bar.appendChild(msg); pre.parentNode.insertBefore(bar, pre);
-  btn.addEventListener('click', function () {
-    var lines = pre.textContent.split('\n').filter(function (l) { return l.trim() && !/^PROGRAM:/.test(l); })
-      .map(function (l) { return l.replace(/^:/, ''); });
-    var text = lines.join('\n');
-    var done = function () { msg.textContent = 'Copied ' + lines.length + ' lines.'; };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { msg.textContent = 'Select the program and copy it by hand.'; });
-    } else {
-      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Select the program and copy it by hand.'; }
-      document.body.removeChild(ta);
-    }
+/* Copy icon in the top-right corner of each program: copies the lines without the PROGRAM: header or the leading colons. */
+(function () {
+  var COPY = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M3.5 10.5h-1v-8h8v1"/></svg>';
+  var DONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+  document.querySelectorAll('pre.prog').forEach(function (pre) {
+    var wrap = document.createElement('div'); wrap.className = 'progwrap';
+    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copybtn';
+    btn.setAttribute('aria-label', 'Copy program'); btn.title = 'Copy program'; btn.innerHTML = COPY;
+    var live = document.createElement('span'); live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;left:-9999px';
+    wrap.appendChild(btn); wrap.appendChild(live);
+    btn.addEventListener('click', function () {
+      var lines = pre.textContent.split('\n').filter(function (l) { return l.trim() && !/^PROGRAM:/.test(l); })
+        .map(function (l) { return l.replace(/^:/, ''); });
+      var text = lines.join('\n');
+      var done = function () {
+        btn.innerHTML = DONE; btn.classList.add('done'); btn.title = 'Copied'; live.textContent = 'Copied ' + lines.length + ' lines.';
+        setTimeout(function () { btn.innerHTML = COPY; btn.classList.remove('done'); btn.title = 'Copy program'; }, 1500);
+      };
+      var fail = function () { btn.title = 'Select the program and copy it by hand'; live.textContent = 'Copy failed. Select the program and copy it by hand.'; };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fail); }
+      else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy') ? done() : fail(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      }
+    });
   });
-});
+})();
 </script>
 </body>
 </html>
