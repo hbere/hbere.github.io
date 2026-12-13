@@ -247,7 +247,7 @@
   // 6. doubling
   const dbHead = h('p', { class: 'ofsay dbhead' }, F.double);
   const dbEq = h('ul', { class: 'dblines' }, F.double);
-  const dbSay = h('p', { class: 'ofcalc' }, F.double);
+  const dbSay = h('p', { class: 'dbhead' }, F.double);
   const dbRule = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.double));
 
   // 7. which is better
