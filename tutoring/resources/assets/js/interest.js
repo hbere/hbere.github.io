@@ -215,9 +215,9 @@
 
   // 2. how often
   const ofTable = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.often));
+  const ofSay = h('p', { class: 'ofsay' }, F.often);
   const ofEq = h('div', { class: 'eq small-eq' }, F.often);
   const ofCalc = h('p', { class: 'ofcalc' }, F.often);
-  const ofSay = h('p', { class: 'ofsay' }, F.often);
 
   // 3. percent change
   const pcEq = h('div', { class: 'eq small-eq' }, F.change);
