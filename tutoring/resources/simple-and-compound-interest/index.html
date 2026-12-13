@@ -55,9 +55,8 @@
 <div class="modes" role="group" aria-label="Choose a picture" id="modes">
     <button type="button" data-mode="sc">1. Simple versus Compound Interest</button>
     <button type="button" data-mode="often">2. Compounding Frequency</button>
-    <button type="button" data-mode="double">3. Doubling Time</button>
+    <button type="button" data-mode="double">3. Doubling Time and the Rule of 72</button>
   </div>
-  <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
     <div class="figure" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Settings"></aside>
@@ -111,22 +110,5 @@
 <script src="../assets/js/controls.js"></script>
 <script src="../assets/js/interest-math.js"></script>
 <script src="../assets/js/interest.js"></script>
-<script>
-/* One line under the tabs saying what the chosen tab is for. */
-(function () {
-  var hints = {
-    sc: 'The two kinds of interest, side by side, year by year.',
-    often: 'What difference does it make to compound annually, monthly, daily, or continuously?',
-    double: 'How accurate is the Rule of 72?'
-  };
-  var out = document.getElementById('modehint');
-  function show() {
-    var b = document.querySelector('#modes button[aria-pressed="true"]');
-    out.textContent = b ? hints[b.dataset.mode] || '' : '';
-  }
-  document.getElementById('modes').addEventListener('click', function () { setTimeout(show, 0); });
-  setTimeout(show, 0);
-})();
-</script>
 </body>
 </html>
