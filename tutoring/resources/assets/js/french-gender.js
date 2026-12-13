@@ -25,8 +25,10 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const P_EXC = 0.25;   // a rule with exceptions shows one of them about one time in four
+  // Round length (Hal, 2026-12-13): 15 nouns from 15 rules picked at random, or all 34 rules. 15 by default.
+  let len = 15;
   function newRound() {
-    return shuffle(R.map((r) => {
+    return shuffle(shuffle(R.slice()).slice(0, len).map((r) => {
       const ex = excs(r);
       if (r.kind !== 't' && ex.length && Math.random() < P_EXC) return pick(ex);
       return pick(r.kind === 't' ? r.n : r.n.filter((n) => !n.exc));
@@ -76,6 +78,12 @@
   next.addEventListener('click', advance);
   $('gq-again').addEventListener('click', start);
   $('gq-restart').addEventListener('click', start);
+  const lenBtns = [...document.querySelectorAll('.gq-len button')];
+  for (const b of lenBtns) b.addEventListener('click', () => {
+    len = b.dataset.n === 'all' ? R.length : parseInt(b.dataset.n, 10);
+    for (const o of lenBtns) o.setAttribute('aria-pressed', String(o === b));
+    start();
+  });
 
   // the reference list: every rule with its exceptions, and the nouns no ending rule settles
   const lists = { m: $('gq-rules-m'), f: $('gq-rules-f'), t: $('gq-rules-t') };

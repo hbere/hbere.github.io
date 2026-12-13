@@ -25,6 +25,9 @@
 .app.gq .gq-choices button { min-width: 6.5rem; font-size: 1.15rem; }
 .app.gq button.right { background: var(--c3); border-color: var(--c3); color: #0b1a10; opacity: 1; }
 .app.gq button.wrong { border-color: var(--c2); color: var(--c2); opacity: 1; }
+.app.gq .gq-len { align-items: center; margin: 0 0 0.8rem; }
+.app.gq .gq-len span { color: var(--muted); }
+.app.gq .gq-len button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .app.gq .gq-fb { margin: 1rem 0 0.9rem; line-height: 1.5; }
 .app.gq .gq-score { font-size: 1.3rem; font-weight: 600; margin: 0 0 0.6rem; }
 .gq-h { font-weight: 600; margin: 1.2rem 0 0.3rem; }
