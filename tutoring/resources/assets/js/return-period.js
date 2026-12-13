@@ -157,7 +157,7 @@
       E('line', { x1: X(v), x2: X(v), y1: yAx, y2: yAx + 4, class: 'axis' }, tl);
       txt(tl, X(v), yAx + 18, fmt(v), 'tick', v === 0 ? 'start' : 'middle').setAttribute('class', 'tick');
     }
-    tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long; a tick is an event, a green row has none. Expected events per timeline: νt = ${fmt(mu, 3)}.`;
+    tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long. A tick is an event, and a green row has none. Expected events per timeline: νt = ${fmt(mu, 3)}.`;
 
     // counts against the Poisson pmf
     const kmax = Math.max(4, Math.ceil(mu + 4 * Math.sqrt(mu)));
