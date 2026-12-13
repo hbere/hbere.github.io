@@ -20,46 +20,84 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
 <link rel="stylesheet" href="../assets/css/explorer.css" />
 <link rel="stylesheet" href="../assets/css/eng.css" />
+<link rel="stylesheet" href="/site.css?v=7" />
 <link rel="stylesheet" href="../assets/css/brand.css" />
 </head>
 <body>
-<header class="site-top"><span><a href="/tutoring/">Hal Beresford</a><span class="sep">&middot;</span><a href="/tutoring/resources/">Resources</a></span><span>Learning &amp; Coaching</span></header>
-<main>
-  <h1>What does a &ldquo;100-year flood&rdquo; really mean?</h1>
-  <p class="lede">A "100-year flood" is not a timetable. It is a flood with a 1 in 100 chance in any one year. Over a design life of n years, the chance of at least one is 1 minus the chance of none: 1 − (1 − 1/T)ⁿ. The second picture scatters events at a rate ν per year and counts the timelines that stay clear.</p>
-  <div class="modes" role="group" aria-label="Choose a picture">
-    <button type="button" id="m-ret" class="primary" aria-pressed="true">Return period and design life</button>
-    <button type="button" id="m-pois" aria-pressed="false">Events on a timeline (Poisson)</button>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>What does a <em>&ldquo;100-year flood&rdquo;</em> really mean?</h1>
+      <p class="lede">Not one flood every hundred years. A 1 in 100 chance, every year.</p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <div class="marg"><span class="no">I.</span> The idea</div>
+      <div class="col">
+        <p>A 100-year flood is a flood big enough that it has a 1 in 100 chance of happening in any given year. The name describes a probability, not a schedule: two can come in back-to-back years, and a century can pass with none.</p>
+        <p>Over many years the chances add up. The chance of no flood in one year is 1 &minus; 1/100 = 0.99. The chance of none in 30 years is 0.99 multiplied by itself 30 times, about 0.74. So the chance of at least one is about 1 &minus; 0.74 = 0.26, roughly 1 in 4 over a 30-year mortgage.</p>
+        <p class="formula">P(at least one in n years) = 1 &minus; (1 &minus; 1/T)<sup>n</sup></p>
+        <p>Here T is the return period (the &ldquo;100&rdquo;) and n is the number of years you are counting. Engineers call n the design life: how long a bridge, dam or culvert has to last.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <div class="marg"><span class="no">II.</span> Try it</div>
+      <div class="col">
+        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one design life</b> to see one possible history. The second picture shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
+        <div class="app ">
+<div class="modes" role="group" aria-label="Choose a picture">
+    <button type="button" id="m-ret" class="primary" aria-pressed="true">Chance over many years</button>
+    <button type="button" id="m-pois" aria-pressed="false">Random events on a timeline</button>
   </div>
   <div class="workspace">
     <div class="figure" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Controls"></aside>
   </div>
-  <section class="notes">
-    <h2>Try this</h2>
-    <ul id="notes-ret">
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">III.</span> Questions to try</div>
+      <div class="col">
+<ul class="qs" id="notes-ret">
       <li>Set T = 100 and n = 100. Before you look: is the chance of at least one 100-year flood in 100 years equal to 1? Read the curve at n = T. Try T = 50 with n = 50: the answer is again about 63%. Why?</li>
       <li>Set T = 100 and n = 30. The quick answer n/T = 0.30 is close to the true 0.26. Where on the curve does the dashed n/T line stop making sense?</li>
       <li>Press "Simulate one design life" several times. Some histories have no flood, some have two. Does a flood in year 3 make one in year 4 less likely?</li>
       <li>A culvert should last 50 years with at most a 10% chance of being overtopped. What return period should it be designed for? Check the readout.</li>
     </ul>
-    <ul id="notes-pois" hidden>
+    <ul class="qs" id="notes-pois" hidden>
       <li>With ν = 0.04 per year, events average one every 25 years. Over t = 50 years the expected count is νt = 2. What share of timelines has no event at all? Compare with e<sup>−2</sup> = 0.135.</li>
       <li>Look for two events in the same decade on the timelines. Is a rate a schedule?</li>
       <li>Slide "already survived s". The remaining-life curve after s is the same shape as the original. Does a pump that has run 150 days have less life left than a new one, if failures arrive at a constant rate?</li>
       <li>Change the window from 1 year to 10 years at the same ν. Why must the rate be scaled to the window before using e<sup>−νt</sup>?</li>
     </ul>
-  </section>
-</main>
-<footer class="site-foot">
-  <h2>Want help?</h2>
-  <p>I'm Hal Beresford, a former high school math teacher. I tutor algebra through calculus, statistics, and ACT and SAT math, online worldwide and in Pasadena.</p>
-  <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com &rarr;</a><!--/email_off-->
-  <p class="fine">More free material is on the <a href="/tutoring/resources/">resources page</a> &middot; <a href="/tutoring/">Tutoring</a> &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />&copy; 2026 Hal Beresford &middot; <a href="/">halberesford.com</a></p>
-</footer>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">IV.</span> Want help?</div>
+      <div class="col">
+        <p>I tutor algebra through calculus, statistics, and ACT and SAT math, online and in Pasadena. Questions like these are what we work through in sessions.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">More about tutoring is on the <a href="/tutoring/">tutoring page</a>, and more free material is on the <a href="/tutoring/resources/">resources page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
 <script src="../assets/js/plot.js"></script>
 <script src="../assets/js/controls.js"></script>
 <script src="../assets/js/engmath.js"></script>

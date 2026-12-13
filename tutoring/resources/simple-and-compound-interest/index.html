@@ -20,18 +20,39 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
 <link rel="stylesheet" href="../assets/css/explorer.css" />
 <link rel="stylesheet" href="../assets/css/eng.css" />
 <link rel="stylesheet" href="../assets/css/interest.css" />
+<link rel="stylesheet" href="/site.css?v=7" />
 <link rel="stylesheet" href="../assets/css/brand.css" />
 </head>
 <body>
-<header class="site-top"><span><a href="/tutoring/">Hal Beresford</a><span class="sep">&middot;</span><a href="/tutoring/resources/">Resources</a></span><span>Learning &amp; Coaching</span></header>
-<main class="intpage">
-  <h1>Simple and compound interest, step by step</h1>
-  <p class="lede">Money now is worth more than the same money later, because it can earn. At 4% a year, 100 today becomes 104 in a year. <b>Simple interest</b> pays the same amount every year on the starting amount. <b>Compound interest</b> pays interest on the interest too, so each year's interest grows. Every number on this page shows its steps, so you can check work done by hand.</p>
-  <div class="modes" role="group" aria-label="Choose a picture" id="modes">
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>Simple and compound interest, <em>step by step</em></h1>
+      <p class="lede">Every year's arithmetic shown, so you can check work done by hand.</p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <div class="marg"><span class="no">I.</span> The idea</div>
+      <div class="col">
+        <p><b>Simple interest</b> pays the same amount every year, figured on the starting amount only. At 4% a year, 100 earns 4 every year: 104, 108, 112, 116.</p>
+        <p><b>Compound interest</b> also pays interest on the interest already earned, so each year's interest is a little bigger: 104, 108.16, 112.49, 116.99. Over a few years the gap is small. Over decades it becomes most of the balance.</p>
+        <p class="formula">Simple: I = Prt, A = P + I<br />Compound: A = P(1 + r)<sup>t</sup></p>
+        <p>P is the starting amount, r the yearly rate written as a decimal (4% is 0.04, not 0.4), and t the time in years.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <div class="marg"><span class="no">II.</span> Try it</div>
+      <div class="col">
+        <p class="start"><b>Start here:</b> on tab 1, press <b>Next year</b> a few times and watch the two columns. Each later tab adds one idea; the line under the tabs says what it is.</p>
+        <div class="app intpage">
+<div class="modes" role="group" aria-label="Choose a picture" id="modes">
     <button type="button" data-mode="sc">1. Simple vs compound</button>
     <button type="button" data-mode="often">2. How often?</button>
     <button type="button" data-mode="change">3. Percent change</button>
@@ -40,13 +61,18 @@
     <button type="button" data-mode="double">6. Doubling time</button>
     <button type="button" data-mode="which">7. Which is better?</button>
   </div>
+  <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
     <div class="figure" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Settings"></aside>
   </div>
-  <section class="notes">
-    <h2>Try this</h2>
-    <ul data-notes="sc">
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">III.</span> Questions to try</div>
+      <div class="col">
+<ul data-notes="sc">
       <li>Start with 100 at 4% and press <b>Next year</b> four times. Say the simple balances out loud before each click: 104, 108, 112, 116. Why does simple interest add the same 4 every year?</li>
       <li>Now watch the compound column: 104.00, 108.16, 112.49, 116.99. Each year's interest is 4.00, 4.16, 4.33, 4.50. Where does the extra 0.16 in year 2 come from? (4% of last year's 4.)</li>
       <li>Change the time to 9 months. How many years is that? Check the box under the time slider.</li>
@@ -86,20 +112,54 @@
       <li>Find the crossover: the time when the two offers are worth the same.</li>
       <li>Give both offers the same rate, one simple and one compounded. Is there ever a time when simple wins? (Look closely at times under one year.)</li>
     </ul>
-    <h2>What the letters mean</h2>
+    <h3>What the letters mean</h3>
     <dl class="letters" id="letters"></dl>
     <p class="small">Every number is kept to full precision and rounded to two decimal places only when it is shown. A hand calculation that rounds each year can end 0.01 away from the table; both are fine.</p>
-  </section>
-</main>
-<footer class="site-foot">
-  <h2>Want help?</h2>
-  <p>I'm Hal Beresford, a former high school math teacher. I tutor algebra through calculus, statistics, and ACT and SAT math, online worldwide and in Pasadena.</p>
-  <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com &rarr;</a><!--/email_off-->
-  <p class="fine">More free material is on the <a href="/tutoring/resources/">resources page</a> &middot; <a href="/tutoring/">Tutoring</a> &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />&copy; 2026 Hal Beresford &middot; <a href="/">halberesford.com</a></p>
-</footer>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">IV.</span> Want help?</div>
+      <div class="col">
+        <p>I tutor algebra through calculus, statistics, and ACT and SAT math, online and in Pasadena. Questions like these are what we work through in sessions.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">More about tutoring is on the <a href="/tutoring/">tutoring page</a>, and more free material is on the <a href="/tutoring/resources/">resources page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
 <script src="../assets/js/plot.js"></script>
 <script src="../assets/js/controls.js"></script>
 <script src="../assets/js/interest-math.js"></script>
 <script src="../assets/js/interest.js"></script>
+<script>
+/* One line under the tabs saying what the chosen tab is for. */
+(function () {
+  var hints = {
+    sc: 'The two kinds side by side, one year at a time.',
+    often: 'Yearly, monthly, daily or continuous: how much does compounding more often add?',
+    change: 'Increases, decreases, discounts and tax, each as a multiplier.',
+    check: 'Practice questions on the numbers from the other tabs, with worked steps.',
+    long: 'Decades on one graph: why simple is a straight line and compound curves up.',
+    double: 'How long until the balance doubles, and how good the Rule of 72 is.',
+    which: 'Two offers compared: which one ends up ahead, and when.'
+  };
+  var out = document.getElementById('modehint');
+  function show() {
+    var b = document.querySelector('#modes button[aria-pressed="true"]');
+    out.textContent = b ? hints[b.dataset.mode] || '' : '';
+  }
+  document.getElementById('modes').addEventListener('click', function () { setTimeout(show, 0); });
+  setTimeout(show, 0);
+})();
+</script>
 </body>
 </html>

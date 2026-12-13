@@ -17,9 +17,9 @@
   const retFig = h('div', { class: 'figure' }, fig);
   const stripCap = h('p', { class: 'cap' }, retFig);
   const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year of the design life' }, retFig);
-  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no exceedance that year</span><span><span class="swatch bg2"></span>chance of an exceedance, 1/T (top sliver); a filled box is a year it happened in this simulated history</span>';
-  h('p', { class: 'cap' }, retFig, 'The chance of at least one exceedance in n years');
-  const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Probability of at least one exceedance against the design life' });
+  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>chance of a flood, 1/T (top sliver); a filled box is a year it happened in this simulated history</span>';
+  h('p', { class: 'cap' }, retFig, 'The chance of at least one flood in n years');
+  const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Probability of at least one flood against the design life' });
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>n/T shortcut (dashed)</span>';
 
   /* ---------- figure: Poisson process ---------- */
@@ -35,7 +35,7 @@
   const retBox = C.block('retbox');
   const eqR = C.block('eq small-eq', retBox);
   C.slider('T', { label: 'Return period T (years)', min: 2, max: 500, step: 1 }, retBox);
-  C.slider('n', { label: 'Design life n (years)', min: 1, max: 200, step: 1 }, retBox);
+  C.slider('n', { label: 'Years counted n (design life)', min: 1, max: 200, step: 1 }, retBox);
   const bR = C.buttons(retBox);
   C.button('Simulate one design life', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
   const outR = readout(retBox);
@@ -83,8 +83,8 @@
       E('rect', { x: x0, y: y0 + sl, width: bw - gap, height: bh - sl, class: 'f3', 'fill-opacity': 0.45 }, strip);
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
-    txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} exceedance${k === 1 ? '' : 's'}`, 'labf');
-    stripCap.textContent = `Each box is one year of the design life. Every year has the same chance 1/T = ${sig(p)} of an exceedance, whatever happened before.`;
+    txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} flood${k === 1 ? '' : 's'}`, 'labf');
+    stripCap.textContent = `Each box is one year of the design life. Every year has the same chance 1/T = ${sig(p)} of a flood, whatever happened before.`;
 
     // the curve against n
     const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);
@@ -109,7 +109,7 @@
     eqR.innerHTML = `P(none) = (1 − 1/T)ⁿ = (1 − 1/${fmt(T)})<sup>${fmt(n)}</sup> = ${sig(r.none)}<br>P(at least one) = 1 − ${sig(r.none)} = ${sig(r.atLeast)}`;
     outR.set([
       ['Yearly chance p = 1/T', sig(p)],
-      ['P(no exceedance in n years)', sig(r.none)],
+      ['P(no flood in n years)', sig(r.none)],
       ['P(at least one in n years)', sig(r.atLeast)],
       ['Shortcut n/T', sig(r.shortcut)],
       ['1 − e<sup>−n/T</sup>', sig(r.expApprox)],
