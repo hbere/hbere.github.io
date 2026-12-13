@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What does a 95% confidence interval mean? A simulation · Hal Beresford</title>
+<meta name="description" content="Draw hundreds of 95% confidence intervals from random samples and watch about 5% miss the true mean. A simulation of what the confidence level actually describes." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/confidence-interval-simulation/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What does a 95% confidence interval mean? A simulation" />
+<meta property="og:description" content="Draw hundreds of 95% confidence intervals from random samples and watch about 5% miss the true mean. A simulation of what the confidence level actually describes." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/confidence-interval-simulation/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+<header class="site-top"><span><a href="/tutoring/">Hal Beresford</a><span class="sep">&middot;</span><a href="/tutoring/resources/">Resources</a></span><span>Learning &amp; Coaching</span></header>
+<main>
+  <h1>What &ldquo;95% confident&rdquo; means: the intervals move, the truth does not</h1>
+  <p class="lede">The true population mean is the green line, and in real life you never see it. Each draw takes a fresh random sample and builds a t interval for the mean from that sample alone. Draw a hundred and count how many intervals miss the line.</p>
+  <div id="app"></div>
+  <section class="notes">
+    <h2>Try this</h2>
+    <ul>
+      <li>Before drawing, predict: out of 100 intervals at 95%, about how many miss? Then draw 100. Draw 100 more: is it exactly 5 every time?</li>
+      <li>Change the confidence level to 99%. What happens to the width of each interval, and to the number that miss? What is the price of more confidence?</li>
+      <li>Raise the sample size and keep 95%. The intervals get narrower. Do fewer of them miss?</li>
+      <li>Pick any one interval on the screen, blue or orange. Once it has been computed, does it have a 95% chance of containing the mean, or does it either contain it or not? What does the 95% describe, then?</li>
+      <li>Switch to the skewed population and set n = 5. Does the method still capture the mean 95% of the time? Now try n = 40.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-foot">
+  <h2>Want help?</h2>
+  <p>I'm Hal Beresford, a former high school math teacher. I tutor algebra through calculus, statistics, and ACT and SAT math, online worldwide and in Pasadena.</p>
+  <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com &rarr;</a><!--/email_off-->
+  <p class="fine">More free material is on the <a href="/tutoring/resources/">resources page</a> &middot; <a href="/tutoring/">Tutoring</a> &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />&copy; 2026 Hal Beresford &middot; <a href="/">halberesford.com</a></p>
+</footer>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/intervals.js"></script>
+</body>
+</html>

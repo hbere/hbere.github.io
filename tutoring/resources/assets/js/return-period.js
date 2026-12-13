@@ -1,0 +1,213 @@
+/* Return period and design life: a strip of n years (each with a 1/T sliver), one simulated history, and the
+   curve 1 − (1 − 1/T)ⁿ against n with the n/T shortcut dashed. Second mode, the Poisson process: 1,000 seeded
+   timelines at rate ν over a window t (30 drawn), the share with no event against e^(−νt), the counts against the
+   Poisson probabilities, and the memoryless remaining-life curve. Numbers from window.EngMath. Nothing is sent anywhere. */
+(function () {
+  'use strict';
+  const { Controls, Plot, fmt, readout, h, niceStep, svgEl: E } = window.Explorer;
+  const M = window.EngMath;
+  const sig = M.sig;
+  const fig = document.getElementById('fig');
+  const panel = document.getElementById('panel');
+  const NSIM = 1000, NDRAW = 30;
+
+  const C = new Controls(panel, { mode: 'ret', T: 100, n: 30, hseed: 1, nu: 0.04, t: 50, s: 0, seed: 1 }, render);
+
+  /* ---------- figure: return period ---------- */
+  const retFig = h('div', { class: 'figure' }, fig);
+  const stripCap = h('p', { class: 'cap' }, retFig);
+  const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year of the design life' }, retFig);
+  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no exceedance that year</span><span><span class="swatch bg2"></span>chance of an exceedance, 1/T (top sliver); a filled box is a year it happened in this simulated history</span>';
+  h('p', { class: 'cap' }, retFig, 'The chance of at least one exceedance in n years');
+  const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Probability of at least one exceedance against the design life' });
+  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>n/T shortcut (dashed)</span>';
+
+  /* ---------- figure: Poisson process ---------- */
+  const poisFig = h('div', { class: 'figure' }, fig);
+  const tlCap = h('p', { class: 'cap' }, poisFig);
+  const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with events marked' }, poisFig);
+  h('p', { class: 'cap' }, poisFig, 'How many events in the window: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
+  const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
+  h('p', { class: 'cap' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the remaining life after surviving s (orange, dashed)');
+  const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
+
+  /* ---------- controls ---------- */
+  const retBox = C.block('retbox');
+  const eqR = C.block('eq small-eq', retBox);
+  C.slider('T', { label: 'Return period T (years)', min: 2, max: 500, step: 1 }, retBox);
+  C.slider('n', { label: 'Design life n (years)', min: 1, max: 200, step: 1 }, retBox);
+  const bR = C.buttons(retBox);
+  C.button('Simulate one design life', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
+  const outR = readout(retBox);
+
+  const poisBox = C.block('poisbox');
+  const eqP = C.block('eq small-eq', poisBox);
+  C.slider('nu', { label: 'Rate ν (events per year)', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
+  C.slider('t', { label: 'Window t (years)', min: 1, max: 100, step: 1 }, poisBox);
+  const sS = C.slider('s', { label: 'Already survived s (years)', min: 0, max: 100, step: 1 }, poisBox);
+  const bP = C.buttons(poisBox);
+  C.button('New random timelines', () => C.set('seed', C.state.seed + 1), bP, 'primary');
+  const outP = readout(poisBox);
+  C.copyLink(C.buttons());
+
+  const mRet = document.getElementById('m-ret'), mPois = document.getElementById('m-pois');
+  mRet.addEventListener('click', () => C.set('mode', 'ret'));
+  mPois.addEventListener('click', () => C.set('mode', 'pois'));
+
+  function txt(svg, x, y, s, cls, anchor) {
+    const t = E('text', { x, y, class: 'label ' + (cls || ''), 'text-anchor': anchor || 'start' }, svg);
+    t.textContent = s;
+    return t;
+  }
+
+  /* ---------- return period ---------- */
+  function renderRet(s) {
+    const T = s.T, n = s.n, r = M.retper(T, n), p = r.p;
+    // one simulated history (seeded, so the link reproduces it)
+    const rand = M.mulberry32(9001 + 7919 * s.hseed);
+    const hit = [];
+    for (let y = 0; y < n; y++) hit.push(rand() < p);
+    const k = hit.filter(Boolean).length;
+
+    const perRow = Math.min(n, 50), rows = Math.ceil(n / perRow);
+    const bw = Math.min(40, 540 / perRow), bh = Math.min(34, Math.max(14, 80 / rows)), gap = bw > 6 ? 1.5 : 0.8;
+    const H = 10 + rows * (bh + 4) + 24;
+    strip.setAttribute('viewBox', `0 0 560 ${H}`);
+    strip.replaceChildren();
+    E('rect', { x: 0, y: 0, width: 560, height: H, class: 'frame' }, strip);
+    for (let y = 0; y < n; y++) {
+      const row = Math.floor(y / perRow), col = y % perRow;
+      const x0 = 10 + col * bw, y0 = 8 + row * (bh + 4);
+      if (hit[y]) { E('rect', { x: x0, y: y0, width: bw - gap, height: bh, class: 'f2' }, strip); continue; }
+      const sl = Math.max(p * bh, 0.6);
+      E('rect', { x: x0, y: y0 + sl, width: bw - gap, height: bh - sl, class: 'f3', 'fill-opacity': 0.45 }, strip);
+      E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
+    }
+    txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} exceedance${k === 1 ? '' : 's'}`, 'labf');
+    stripCap.textContent = `Each box is one year of the design life. Every year has the same chance 1/T = ${sig(p)} of an exceedance, whatever happened before.`;
+
+    // the curve against n
+    const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);
+    pC.xStep = niceStep(nmax, 6); pC.setWindow(0, nmax, 0, 1.15); pC.clear();
+    pC.line(0, 1, nmax, 1, 'map');
+    pC.fn((x) => x / T, 'thin cm dash', { to: Math.min(nmax, 1.15 * T) });
+    pC.fn((x) => 1 - Math.pow(1 - p, x), 'curve c1', { from: 0 });
+    // n = T marker (about 63%)
+    if (T <= nmax) {
+      const yT = 1 - Math.pow(1 - p, T);
+      pC.line(T, 0, T, yT, 'map');
+      pC.dot(T, yT, 'f4', 5);
+      if (Math.abs(pC.sx(T) - pC.sx(n)) > 70) pC.text(T, yT, `n = T: ${fmt(100 * yT, 1)}%`, 'label lab4', { anchor: 'start', dx: 8, dy: 18 });
+    }
+    pC.line(n, 0, n, r.atLeast, 'thin c2');
+    pC.dot(n, r.atLeast, 'f2', 6);
+    const right = pC.sx(n) > pC.R - 110;
+    pC.text(n, r.atLeast, sig(r.atLeast), 'label lab2', { anchor: right ? 'end' : 'start', dx: right ? -8 : 10, dy: right || r.atLeast < 0.2 ? -10 : 20 });
+    const xl = Math.min(1.1 * T, nmax * 0.92);
+    if (pC.sx(xl) - pC.sx(n) > 60 || pC.sx(n) - pC.sx(xl) > 60) pC.text(xl, Math.min(xl / T, 1.12), 'n/T', 'label labm', { anchor: 'end', dx: -6, dy: -4 });
+
+    eqR.innerHTML = `P(none) = (1 − 1/T)ⁿ = (1 − 1/${fmt(T)})<sup>${fmt(n)}</sup> = ${sig(r.none)}<br>P(at least one) = 1 − ${sig(r.none)} = ${sig(r.atLeast)}`;
+    outR.set([
+      ['Yearly chance p = 1/T', sig(p)],
+      ['P(no exceedance in n years)', sig(r.none)],
+      ['P(at least one in n years)', sig(r.atLeast)],
+      ['Shortcut n/T', sig(r.shortcut)],
+      ['1 − e<sup>−n/T</sup>', sig(r.expApprox)],
+      ['Years until P(at least one) = 50%', fmt(r.n50, 1)],
+      ['T for a 10% risk over n years', fmt(r.T10, 1)],
+    ]);
+  }
+
+  /* ---------- Poisson process ---------- */
+  function simulate(nu, t, seed) {
+    const rand = M.mulberry32(12345 + 104729 * seed);
+    const lines = [];
+    for (let i = 0; i < NSIM; i++) {
+      const ev = [];
+      let x = 0;
+      for (;;) { x += -Math.log(1 - rand()) / nu; if (x > t) break; ev.push(x); }
+      lines.push(ev);
+    }
+    return lines;
+  }
+
+  function renderPois(s) {
+    const nu = s.nu, t = s.t, mu = nu * t, pNone = Math.exp(-mu);
+    sS.setRange(0, t, 1);
+    const lines = simulate(nu, t, s.seed);
+    const none = lines.filter((l) => l.length === 0).length;
+
+    // timelines
+    const L = 12, R = 548, rowH = 11, top = 8, H = top + NDRAW * rowH + 34;
+    tl.setAttribute('viewBox', `0 0 560 ${H}`);
+    tl.replaceChildren();
+    E('rect', { x: 0, y: 0, width: 560, height: H, class: 'frame' }, tl);
+    const X = (v) => L + (v / t) * (R - L);
+    for (let i = 0; i < NDRAW; i++) {
+      const y = top + i * rowH + rowH / 2, ev = lines[i];
+      if (!ev.length) E('rect', { x: L, y: y - rowH / 2 + 1, width: R - L, height: rowH - 2, class: 'f3', 'fill-opacity': 0.18 }, tl);
+      E('line', { x1: L, x2: R, y1: y, y2: y, class: 'gridline' }, tl);
+      for (const e of ev) E('line', { x1: X(e), x2: X(e), y1: y - 4.5, y2: y + 4.5, class: 'c2', 'stroke-width': 2.2 }, tl);
+    }
+    const yAx = top + NDRAW * rowH + 4, st = niceStep(t, 5);
+    E('line', { x1: L, x2: R, y1: yAx, y2: yAx, class: 'axis' }, tl);
+    for (let v = 0; v <= t + 1e-9; v += st) {
+      E('line', { x1: X(v), x2: X(v), y1: yAx, y2: yAx + 4, class: 'axis' }, tl);
+      txt(tl, X(v), yAx + 18, fmt(v), 'tick', v === 0 ? 'start' : 'middle').setAttribute('class', 'tick');
+    }
+    tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long; a tick is an event, a green row has none. Expected events per timeline: νt = ${fmt(mu, 3)}.`;
+
+    // counts against the Poisson pmf
+    const kmax = Math.max(4, Math.ceil(mu + 4 * Math.sqrt(mu)));
+    const counts = new Array(kmax + 2).fill(0);
+    for (const l of lines) counts[Math.min(l.length, kmax + 1)]++;
+    const pmf = (k) => Math.exp(-mu + k * Math.log(mu) - M.lgamma(k + 1));
+    let ym = 0;
+    for (let k = 0; k <= kmax; k++) ym = Math.max(ym, counts[k] / NSIM, pmf(k));
+    pH.xStep = kmax > 16 ? 5 : kmax > 9 ? 2 : 1;
+    pH.yStep = niceStep(ym * 1.15, 4);
+    pH.setWindow(-0.6, kmax + 0.6, 0, ym * 1.18); pH.clear();
+    for (let k = 0; k <= kmax; k++) {
+      pH.rect(k - 0.36, 0, k + 0.36, counts[k] / NSIM, k === 0 ? 'hist' : 'bar');
+      pH.dot(k, pmf(k), 'f2', 4.5);
+    }
+
+    // memoryless survival
+    const umax = Math.max(t, Math.min(3 / nu, 4 * t), s.s + t);
+    pW.xStep = niceStep(umax, 6); pW.setWindow(0, umax, 0, 1.1); pW.clear();
+    pW.fn((u) => Math.exp(-nu * u), 'curve c1', { from: 0 });
+    pW.fn((u) => Math.exp(-nu * (u - s.s)), 'thick c2 dash', { from: s.s });
+    pW.line(t, 0, t, Math.exp(-nu * t), 'map');
+    pW.dot(t, Math.exp(-nu * t), 'f1', 5);
+    if (s.s > 0) {
+      pW.line(s.s, 0, s.s, 1, 'thin c2');
+      pW.dot(s.s + t, Math.exp(-nu * t), 'f2', 5);
+      pW.text(s.s, 1.04, `survived s = ${fmt(s.s)}`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
+    }
+
+    eqP.innerHTML = `P(no event in t) = e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`;
+    outP.set([
+      ['Mean count νt', fmt(mu, 3)],
+      ['P(N = 0) = e<sup>−νt</sup>', sig(pNone)],
+      ['Simulated share with none', `${none} / ${NSIM.toLocaleString('en-US')} = ${sig(none / NSIM)}`],
+      ['P(N ≥ 1)', sig(1 - pNone)],
+      ['P(N ≥ 2) = 1 − e<sup>−νt</sup>(1 + νt)', sig(1 - pNone * (1 + mu))],
+      ['Mean wait 1/ν (years)', fmt(1 / nu, 1)],
+      ['P(none in next t | survived s)', sig(Math.exp(-nu * (s.s + t)) / Math.exp(-nu * s.s))],
+    ]);
+  }
+
+  function render(s) {
+    const ret = s.mode !== 'pois';
+    retFig.style.display = ret ? '' : 'none'; poisFig.style.display = ret ? 'none' : '';
+    retBox.style.display = ret ? 'grid' : 'none'; poisBox.style.display = ret ? 'none' : 'grid';
+    retBox.style.gap = poisBox.style.gap = '12px';
+    mRet.classList.toggle('primary', ret); mRet.setAttribute('aria-pressed', String(ret));
+    mPois.classList.toggle('primary', !ret); mPois.setAttribute('aria-pressed', String(!ret));
+    document.getElementById('notes-ret').hidden = !ret;
+    document.getElementById('notes-pois').hidden = ret;
+    if (ret) renderRet(s); else renderPois(s);
+  }
+
+  render(C.state);
+})();

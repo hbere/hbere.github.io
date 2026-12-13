@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple and compound interest, step by step · Hal Beresford</title>
+<meta name="description" content="Simple and compound interest with every year's arithmetic shown, the rate as a decimal, optional TI-84 keystrokes, a check-my-answer quiz, doubling time, and the Rule of 72." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Simple and compound interest, step by step" />
+<meta property="og:description" content="Simple and compound interest with every year's arithmetic shown, the rate as a decimal, optional TI-84 keystrokes, a check-my-answer quiz, doubling time, and the Rule of 72." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/eng.css" />
+<link rel="stylesheet" href="../assets/css/interest.css" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+<header class="site-top"><span><a href="/tutoring/">Hal Beresford</a><span class="sep">&middot;</span><a href="/tutoring/resources/">Resources</a></span><span>Learning &amp; Coaching</span></header>
+<main class="intpage">
+  <h1>Simple and compound interest, step by step</h1>
+  <p class="lede">Money now is worth more than the same money later, because it can earn. At 4% a year, 100 today becomes 104 in a year. <b>Simple interest</b> pays the same amount every year on the starting amount. <b>Compound interest</b> pays interest on the interest too, so each year's interest grows. Every number on this page shows its steps, so you can check work done by hand.</p>
+  <div class="modes" role="group" aria-label="Choose a picture" id="modes">
+    <button type="button" data-mode="sc">1. Simple vs compound</button>
+    <button type="button" data-mode="often">2. How often?</button>
+    <button type="button" data-mode="change">3. Percent change</button>
+    <button type="button" data-mode="check">4. Check my answer</button>
+    <button type="button" data-mode="long">5. The long run</button>
+    <button type="button" data-mode="double">6. Doubling time</button>
+    <button type="button" data-mode="which">7. Which is better?</button>
+  </div>
+  <div class="workspace">
+    <div class="figure" id="fig"></div>
+    <aside class="panel" id="panel" aria-label="Settings"></aside>
+  </div>
+  <section class="notes">
+    <h2>Try this</h2>
+    <ul data-notes="sc">
+      <li>Start with 100 at 4% and press <b>Next year</b> four times. Say the simple balances out loud before each click: 104, 108, 112, 116. Why does simple interest add the same 4 every year?</li>
+      <li>Now watch the compound column: 104.00, 108.16, 112.49, 116.99. Each year's interest is 4.00, 4.16, 4.33, 4.50. Where does the extra 0.16 in year 2 come from? (4% of last year's 4.)</li>
+      <li>Change the time to 9 months. How many years is that? Check the box under the time slider.</li>
+      <li>Type a rate of 0.4 in the rate box by mistake. What happens to the answer? 4% is 0.04, not 0.4.</li>
+      <li>Make the time 20 years. When does the orange "interest on interest" part become bigger than one year of simple interest?</li>
+    </ul>
+    <ul data-notes="often" hidden>
+      <li>Before you look, guess: does 1,000 at 4% earn twice as much extra if it is compounded twice as often?</li>
+      <li>Read the "extra over the bar before" numbers from top to bottom. What happens to them?</li>
+      <li>Turn on continuous compounding. How much more than daily is it, for 1,000 over one year?</li>
+      <li>Raise the rate to 12% and the time to 10 years. Does how-often matter more now? Why?</li>
+    </ul>
+    <ul data-notes="change" hidden>
+      <li>A shirt marked 17.50 is on sale for 14.00. Is the change −20% or −25%? Which number do you divide by, and why?</li>
+      <li>A price goes up 20%, then down 20%. Is it back where it started? Use the chain to find out.</li>
+      <li>Try Sale price, then Sales tax. Write the multiplier for each: 25% off is × 0.75, 5% tax is × 1.05.</li>
+      <li>Test score 72 → 90 is a 25% increase. What is 90 → 72? Why are the two percents different?</li>
+      <li>Percent error: a student measures 9.6 m/s² for gravity (actual 9.8). Why does percent error use the absolute value?</li>
+    </ul>
+    <ul data-notes="check" hidden>
+      <li>Do the problem on paper first, then type your answer. Within 0.005 counts as right.</li>
+      <li>If you get it wrong, read the steps and find the first line where your work is different.</li>
+      <li>Change the settings on another tab and come back: the questions use those numbers.</li>
+    </ul>
+    <ul data-notes="long" hidden>
+      <li>Which line is straight, and which curves up? Why is simple interest a straight line?</li>
+      <li>Switch the scale to "log". Now compound interest is the straight line: the same percent every year means the balance is multiplied by the same number every year.</li>
+      <li>At 4%, how many years until compound is 1,000 more than simple, starting from 1,000?</li>
+    </ul>
+    <ul data-notes="double" hidden>
+      <li>At 10% compounded yearly, how many whole years until 100 doubles? Find 194.87 and 214.36 in the table.</li>
+      <li>Check the Rule of 72 at 6%: 72 ÷ 6 = 12 years. How close is the exact answer?</li>
+      <li>Simple interest at 4% doubles in 1 ÷ 0.04 = 25 years. How long does compound take?</li>
+    </ul>
+    <ul data-notes="which" hidden>
+      <li>6% simple or 5.8% compounded yearly, for 2 years? Then make it 3 years. Does the winner change?</li>
+      <li>Find the crossover: the time when the two offers are worth the same.</li>
+      <li>Give both offers the same rate, one simple and one compounded. Is there ever a time when simple wins? (Look closely at times under one year.)</li>
+    </ul>
+    <h2>What the letters mean</h2>
+    <dl class="letters" id="letters"></dl>
+    <p class="small">Every number is kept to full precision and rounded to two decimal places only when it is shown. A hand calculation that rounds each year can end 0.01 away from the table; both are fine.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <h2>Want help?</h2>
+  <p>I'm Hal Beresford, a former high school math teacher. I tutor algebra through calculus, statistics, and ACT and SAT math, online worldwide and in Pasadena.</p>
+  <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com &rarr;</a><!--/email_off-->
+  <p class="fine">More free material is on the <a href="/tutoring/resources/">resources page</a> &middot; <a href="/tutoring/">Tutoring</a> &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />&copy; 2026 Hal Beresford &middot; <a href="/">halberesford.com</a></p>
+</footer>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/interest-math.js"></script>
+<script src="../assets/js/interest.js"></script>
+</body>
+</html>

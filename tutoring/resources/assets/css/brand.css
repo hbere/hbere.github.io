@@ -1,0 +1,27 @@
+/* halberesford.com look for the explorers: the site's colours and fonts over explorer.css tokens. */
+:root {
+  --bg: #e7edef; --surface: #f3f7f8; --fg: #0f2b3d; --muted: #4e6c7a; --line: #bfd0d6;
+  --grid: #d6e1e5; --plot-bg: #f3f7f8; --accent: #0d6f68; --accent-fg: #f3f7f8;
+  --mint: #6fd3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08202e; --surface: #0f2b3d; --fg: #e4eef0; --muted: #93aeb9; --line: #23506a;
+    --grid: #173a50; --plot-bg: #0b2535; --accent: #6fd3c7; --accent-fg: #08202e;
+  }
+}
+body { font-family: "Public Sans", system-ui, "Segoe UI", Helvetica, Arial, sans-serif; }
+h1, h2 { font-family: "Fraunces", "Iowan Old Style", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+.site-top { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.site-top a { color: var(--fg); text-decoration: none; }
+.site-top a:hover { text-decoration: underline; text-decoration-color: var(--mint); }
+.site-top .sep { color: var(--muted); margin: 0 0.5em; }
+.site-foot { max-width: 1100px; margin: 2.5rem auto 0; padding: 1.6rem 16px 2.5rem; border-top: 1px solid var(--line); }
+.site-foot h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.site-foot p { margin: 0 0 0.9rem; max-width: 62ch; }
+.site-foot .cta { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; padding: 0.75rem 1.15rem; }
+.site-foot .cta:hover, .site-foot .cta:focus-visible { background: var(--accent); color: var(--accent-fg); }
+.site-foot .fine { margin-top: 1.6rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; color: var(--muted); line-height: 1.9; }
+.site-foot .fine a { color: inherit; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What does a 100-year flood mean? Return period explained · Hal Beresford</title>
+<meta name="description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the return period and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What does a 100-year flood mean? Return period explained" />
+<meta property="og:description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the return period and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/eng.css" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+<header class="site-top"><span><a href="/tutoring/">Hal Beresford</a><span class="sep">&middot;</span><a href="/tutoring/resources/">Resources</a></span><span>Learning &amp; Coaching</span></header>
+<main>
+  <h1>What does a &ldquo;100-year flood&rdquo; really mean?</h1>
+  <p class="lede">A "100-year flood" is not a timetable. It is a flood with a 1 in 100 chance in any one year. Over a design life of n years, the chance of at least one is 1 minus the chance of none: 1 − (1 − 1/T)ⁿ. The second picture scatters events at a rate ν per year and counts the timelines that stay clear.</p>
+  <div class="modes" role="group" aria-label="Choose a picture">
+    <button type="button" id="m-ret" class="primary" aria-pressed="true">Return period and design life</button>
+    <button type="button" id="m-pois" aria-pressed="false">Events on a timeline (Poisson)</button>
+  </div>
+  <div class="workspace">
+    <div class="figure" id="fig"></div>
+    <aside class="panel" id="panel" aria-label="Controls"></aside>
+  </div>
+  <section class="notes">
+    <h2>Try this</h2>
+    <ul id="notes-ret">
+      <li>Set T = 100 and n = 100. Before you look: is the chance of at least one 100-year flood in 100 years equal to 1? Read the curve at n = T. Try T = 50 with n = 50: the answer is again about 63%. Why?</li>
+      <li>Set T = 100 and n = 30. The quick answer n/T = 0.30 is close to the true 0.26. Where on the curve does the dashed n/T line stop making sense?</li>
+      <li>Press "Simulate one design life" several times. Some histories have no flood, some have two. Does a flood in year 3 make one in year 4 less likely?</li>
+      <li>A culvert should last 50 years with at most a 10% chance of being overtopped. What return period should it be designed for? Check the readout.</li>
+    </ul>
+    <ul id="notes-pois" hidden>
+      <li>With ν = 0.04 per year, events average one every 25 years. Over t = 50 years the expected count is νt = 2. What share of timelines has no event at all? Compare with e<sup>−2</sup> = 0.135.</li>
+      <li>Look for two events in the same decade on the timelines. Is a rate a schedule?</li>
+      <li>Slide "already survived s". The remaining-life curve after s is the same shape as the original. Does a pump that has run 150 days have less life left than a new one, if failures arrive at a constant rate?</li>
+      <li>Change the window from 1 year to 10 years at the same ν. Why must the rate be scaled to the window before using e<sup>−νt</sup>?</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-foot">
+  <h2>Want help?</h2>
+  <p>I'm Hal Beresford, a former high school math teacher. I tutor algebra through calculus, statistics, and ACT and SAT math, online worldwide and in Pasadena.</p>
+  <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com &rarr;</a><!--/email_off-->
+  <p class="fine">More free material is on the <a href="/tutoring/resources/">resources page</a> &middot; <a href="/tutoring/">Tutoring</a> &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />&copy; 2026 Hal Beresford &middot; <a href="/">halberesford.com</a></p>
+</footer>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/engmath.js"></script>
+<script src="../assets/js/return-period.js"></script>
+</body>
+</html>
