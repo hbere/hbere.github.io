@@ -238,8 +238,8 @@
   // 6. doubling
   const dbHead = h('p', { class: 'ofsay dbhead' }, F.double);
   const dbEq = h('ul', { class: 'dblines' }, F.double);
-  const dbRule = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.double));
   const dbSay = h('p', { class: 'ofcalc' }, F.double);
+  const dbRule = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.double));
 
   // 7. which is better
   const wbOut = h('div', { class: 'steps-box' }, F.which);
@@ -637,9 +637,9 @@
     const P = S.P, r = rd(), n = S.n;
     if (r <= 0) { dbHead.textContent = 'At 0% the balance never doubles. Raise the rate.'; dbEq.innerHTML = ''; dbRule.innerHTML = ''; dbSay.textContent = ''; return; }
     const d = M.doubling(r, n), g = M.growth(r, n, 1), how = n === '1' ? '' : ` compounded ${M.freqName(n)}`;
-    dbHead.textContent = `At ${fmt(S.r, 4)}%${how}, ${amt(P)} doubles in about ${fmt(Math.round(d.exact), 0)} years.`;
-    dbEq.innerHTML = `<li><b>Rule of 72:</b> 72 ÷ ${fmt(S.r, 4)} = ${fmt(d.rule72, 2)} years${tiLine(`72/${fmt(S.r, 4)} ENTER`)}</li>`
-      + `<li><b>Exact:</b> ${M.dec(g, 8)}<sup>${v('t')}</sup> = 2, so ${v('t')} = ln 2 ÷ ln ${M.dec(g, 8)} = ${fmt(d.exact, 2)} years${tiLine(`ln(2)/ln(${M.dec(g, 8)}) ENTER`)}</li>`;
+    dbHead.textContent = `At ${fmt(S.r, 4)}%${how}, ${amt(P)} doubles in about ${fmt(Math.round(d.exact), 0)} years:`;
+    dbEq.innerHTML = `<li><b>Exact:</b> ${M.dec(g, 8)}<sup>${v('t')}</sup> = 2, so ${v('t')} = ln 2 ÷ ln ${M.dec(g, 8)} = ${fmt(d.exact, 2)} years${tiLine(`ln(2)/ln(${M.dec(g, 8)}) ENTER`)}</li>`
+      + `<li><b>Rule of 72:</b> 72 ÷ ${fmt(S.r, 4)} = ${fmt(d.rule72, 2)} years${tiLine(`72/${fmt(S.r, 4)} ENTER`)}</li>`;
     const rates = [2, 4, 6, 8, 12];
     if (!rates.includes(S.r)) rates.push(S.r);
     rates.sort((a, b) => a - b);
@@ -647,7 +647,7 @@
       const e = M.doubling(R / 100, n);
       return `<tr class="${R === S.r ? 'mine' : ''}"><td>${fmt(R, 4)}%</td><td>${fmt(e.rule72, 1)}</td><td>${e.exact.toFixed(1)}</td></tr>`;
     }).join('')}</tbody>`;
-    dbSay.textContent = 'The Rule of 72 is close for everyday rates.';
+    dbSay.textContent = 'The Rule of 72 is close for everyday rates:';
   }
 
   /* ---------- tab 7: which is better? ---------- */
