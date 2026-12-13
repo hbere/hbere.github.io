@@ -70,7 +70,7 @@
       // one line per missed noun, each with its own reason (two misses under one rule used to share a line)
       h += '<p>The ones you missed, and the rule behind each:</p><ul class="qs">'
         + missed.map((n) => `<li><b>${esc(art(n.g, n.w))}</b>, ${esc(n.gl)}: ${esc(reason(n))}</li>`).join('') + '</ul>';
-    } else h += '<p>Every one right. Start a new round for a different set of nouns.</p>';
+    } else h += '<p>Every one right. Start a new quiz for a different set of nouns.</p>';
     sumBody.innerHTML = h;
   }
   bUn.addEventListener('click', () => answer('m'));
