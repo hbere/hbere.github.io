@@ -28,7 +28,7 @@
   const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with floods marked' }, poisFig);
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span><span class="swatch bg2"></span>a flood</span><span><span class="swatch bg3"></span>a timeline with no flood</span>';
   const tlCap = h('p', { class: 'cap' }, poisFig);
-  h('p', { class: 'cap gtitle' }, poisFig, 'How many floods each timeline has');
+  h('p', { class: 'cap gtitle' }, poisFig, 'Number of floods per timeline');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span>bars: share of the 1,000 timelines</span><span>dots: Poisson probability, e<sup>−νt</sup>(νt)<sup>k</sup>/k!</span>';
   h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next flood');
