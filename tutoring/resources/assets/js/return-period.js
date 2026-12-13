@@ -85,7 +85,7 @@
       E('rect', { x: x0, y: y0 + sl, width: bw - gap, height: bh - sl, class: 'f3', 'fill-opacity': 0.45 }, strip);
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
-    txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} flood${k === 1 ? '' : 's'}`, 'labf');
+    txt(strip, 10, H - 8, `This history: ${n} year${n > 1 ? 's' : ''} and ${k} flood${k === 1 ? '' : 's'}.`, 'labf');
     stripCap.textContent = `Each box is one year of a simulated history; a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
 
     // the curve against n
