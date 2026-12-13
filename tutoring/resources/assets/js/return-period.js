@@ -17,8 +17,8 @@
   const retFig = h('div', { class: 'figure' }, fig);
   const stripCap = h('p', { class: 'cap' }, retFig);
   const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year' }, retFig);
-  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>chance of a flood, 1/T (top sliver); a filled box is a year it happened in this simulated history</span>';
-  h('p', { class: 'cap' }, retFig, 'The chance of at least one flood in n years');
+  h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>a flood that year</span>';
+  h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood in n years');
   const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Chance of at least one flood against the number of years' });
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>quick guess n/T (dashed)</span>';
 
@@ -26,9 +26,9 @@
   const poisFig = h('div', { class: 'figure' }, fig);
   const tlCap = h('p', { class: 'cap' }, poisFig);
   const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with events marked' }, poisFig);
-  h('p', { class: 'cap' }, poisFig, 'How many events in t years: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
+  h('p', { class: 'cap gtitle' }, poisFig, 'How many events in t years: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
-  h('p', { class: 'cap' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the wait after s quiet years (orange, dashed)');
+  h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the wait after s quiet years (orange, dashed)');
   const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
 
   /* ---------- controls ---------- */
@@ -86,7 +86,7 @@
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
     txt(strip, 10, H - 8, `This history: ${n} year${n > 1 ? 's' : ''} and ${k} flood${k === 1 ? '' : 's'}.`, 'labf');
-    stripCap.textContent = `Each box is one year of a simulated history; a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
+    stripCap.textContent = `Each box is one year of a simulated history, and a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
 
     // the curve against n
     const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);

@@ -12,6 +12,8 @@
 .app .oftable { margin: 0.4rem 0 1rem; }
 .app .ofcalc { margin: 0 0 0.6rem; }
 .app .ofex { margin-top: 0.5rem; }
+.app .gtitle { font-size: 0.95rem; font-weight: 600; color: var(--fg); margin-top: 1.2rem; }
+.app .eq.small-eq { font-size: 0.85rem; }
 .app .ofsay { margin: 0 0 1rem; font-weight: 600; }
 .app .inttable .sub, .app .inttable caption { display: none; }
 .app .buttons > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status note for screen readers only */ /* one calculation per cell (Hal, 2026-12-13) */
