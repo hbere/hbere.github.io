@@ -209,7 +209,7 @@
   const zoomLab = h('label', { class: 'check' }, F.sc); const zoomBox = h('input', { type: 'checkbox' }, zoomLab); h('span', null, zoomLab, 'Zoom in on the interest (the axis starts near the starting amount instead of at 0)');
   zoomBox.addEventListener('change', () => { S.zoom = zoomBox.checked; C.changed(); });
   h('div', { class: 'legend' }, F.sc).innerHTML = `<span><span class="swatch sw bg1"></span>starting amount ${v('P')}</span><span><span class="swatch sw bg3"></span>simple interest (the same every year)</span><span><span class="swatch sw bg2"></span>interest on interest (compound only)</span>`;
-  let shown = Infinity, scRows = [];
+  let shown = 0, scRows = [];
   function announce() { stepSay.textContent = shown === 0 ? 'Back to the start.' : `Year ${fmt(scRows[shown - 1].t, 4)} filled in.`; }
 
   // 2. how often
