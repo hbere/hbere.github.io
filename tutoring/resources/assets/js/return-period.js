@@ -26,7 +26,6 @@
   /* ---------- figure: Poisson process ---------- */
   const poisFig = h('div', { class: 'figure' }, fig);
   const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with floods marked' }, poisFig);
-  const tlSum = h('p', { class: 'tlsum' }, poisFig);
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span><span class="swatch bg2"></span>a flood</span><span><span class="swatch bg3"></span>a timeline with no flood</span>';
   const tlCap = h('p', { class: 'cap' }, poisFig);
   h('p', { class: 'cap gtitle' }, poisFig, 'How many floods each timeline has');
@@ -145,7 +144,7 @@
     const none = lines.filter((l) => l.length === 0).length;
 
     // timelines
-    const L = 12, R = 548, rowH = 11, top = 8, H = top + NDRAW * rowH + 34;
+    const L = 12, R = 548, rowH = 11, top = 8, H = top + NDRAW * rowH + 58;
     tl.setAttribute('viewBox', `0 0 560 ${H}`);
     tl.replaceChildren();
     E('rect', { x: 0, y: 0, width: 560, height: H, class: 'frame' }, tl);
@@ -163,7 +162,7 @@
       txt(tl, X(v), yAx + 18, fmt(v), 'tick', v === 0 ? 'start' : 'middle').setAttribute('class', 'tick');
     }
     const shownNone = lines.slice(0, NDRAW).filter((l) => l.length === 0).length;
-    tlSum.textContent = `These ${NDRAW} timelines: ${NDRAW - shownNone} with at least one flood and ${shownNone} with none.`;
+    txt(tl, 10, H - 8, `These ${NDRAW} timelines: ${NDRAW - shownNone} with at least one flood and ${shownNone} with none.`, 'labf');
     tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long. Expected floods per timeline: νt = ${fmt(mu, 3)}.`;
 
     // counts against the Poisson pmf
