@@ -9,6 +9,9 @@
 .app button { border-radius: var(--radius); }
 .band.wide { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
 .band.wide > .marg { padding-top: 0; }
+.app .oftable { margin: 0.4rem 0 1rem; }
+.app .ofcalc { margin: 0 0 0.6rem; }
+.app .ofsay { margin: 0; font-weight: 600; }
 .start { margin: 0 0 1.2rem; max-width: 62ch; }
 .modehint { margin: -0.4rem 0 1rem; color: var(--ink-2); font-size: 0.95rem; }
 .formula { font-family: var(--f-mono); font-size: 0.95rem; background: var(--paper-2); border-left: 3px solid var(--contour); padding: 0.7rem 1rem; max-width: 62ch; }

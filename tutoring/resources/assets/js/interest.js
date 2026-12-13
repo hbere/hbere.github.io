@@ -215,11 +215,9 @@
 
   // 2. how often
   const ofEq = h('div', { class: 'eq small-eq' }, F.often);
-  h('p', { class: 'cap' }, F.often, 'Bar length = the interest earned (the balance minus the starting amount). The number on the right is the TOTAL BALANCE.');
-  const ofBars = h('div', { class: 'hbars' }, F.often);
-  h('p', { class: 'cap' }, F.often, 'The extra each step adds over the bar before it, drawn on its own larger scale: it shrinks fast.');
-  const ofExtra = h('div', { class: 'hbars' }, F.often);
-  const ofCalc = h('ul', { class: 'calcs' }, F.often);
+  const ofTable = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.often));
+  const ofCalc = h('p', { class: 'ofcalc' }, F.often);
+  const ofSay = h('p', { class: 'ofsay' }, F.often);
 
   // 3. percent change
   const pcEq = h('div', { class: 'eq small-eq' }, F.change);
@@ -327,27 +325,18 @@
   }
 
   /* ---------- tab 2: how often ---------- */
-  const tiny = (x) => (Math.abs(x) < 0.005 ? `$${fmt(x, 4)} (less than a cent)` : $(x));
+  const tiny = (x) => (Math.abs(x) < 0.005 ? `${fmt(x, 4)} (less than 0.01)` : $(x));
   function renderOften() {
     const P = S.P, r = rd(), t = years(), rows = M.howOften(P, r, t, S.cont);
     ofEq.innerHTML = `${compoundFormula('n')}, with ${v('P')} = ${amt(P)}, ${v('r')} = ${M.dec(r)}, ${v('t')} = ${fmt(t, 6)}${S.cont ? `; continuous: ${compoundFormula('c')}` : ''}`;
-    const maxI = Math.max(...rows.map((x) => x.I)) || 1;
-    const extras = rows.filter((x) => x.extra !== null).map((x) => x.extra), maxX = Math.max(...extras, 0) || 1;
-    ofBars.replaceChildren(); ofExtra.replaceChildren(); ofCalc.replaceChildren();
-    rows.forEach((x, i) => {
-      const name = x.n === 'c' ? 'continuous' : `${M.freqName(x.n)} (${L.n} = ${x.n})`;
-      const row = h('div', { class: 'hrow' }, ofBars);
-      h('div', { class: 'hlab' }, row, name);
-      h('div', { class: 'htrack' }, row).appendChild(h('div', { class: 'hfill f-' + (i % 2 ? 'b' : 'a'), style: `width:${Math.max(0.5, 100 * x.I / maxI)}%` }));
-      h('div', { class: 'hval' }, row).innerHTML = `<b>${$(x.A)}</b>${x.extra === null ? '<span class="small">the yearly baseline</span>' : `<span class="small">+ ${tiny(x.extra)} over the bar before</span>`}`;
-      if (x.extra !== null) {
-        const er = h('div', { class: 'hrow' }, ofExtra);
-        h('div', { class: 'hlab' }, er, `${rows[i - 1].n === 'c' ? 'continuous' : M.freqName(rows[i - 1].n)} → ${x.n === 'c' ? 'continuous' : M.freqName(x.n)}`);
-        h('div', { class: 'htrack' }, er).appendChild(h('div', { class: 'hfill f-x', style: `width:${Math.max(0.5, 100 * x.extra / maxX)}%` }));
-        h('div', { class: 'hval' }, er).innerHTML = `<b>+ ${tiny(x.extra)}</b>`;
-      }
-      h('li', null, ofCalc).innerHTML = `${name}: ${compoundFilled(P, r, t, x.n)} = <b>${m2(x.A)}</b> ${tag('A')}; interest ${m2(x.I)}` + tiLine(M.tiCompound(P, r, t, x.n));
-    });
+    const nm = (x) => (x.n === 'c' ? 'continuously' : M.freqName(x.n));
+    const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+    ofTable.innerHTML = `<thead><tr><th>Compounded</th><th>${L.n}</th><th>Balance after ${yrs(t)}</th><th>Gain over the row above</th></tr></thead><tbody>`
+      + rows.map((x) => `<tr><td>${cap(nm(x))}</td><td>${x.n === 'c' ? '' : x.n}</td><td><b>${m2(x.A)}</b></td><td>${x.extra === null ? '' : '+ ' + tiny(x.extra)}</td></tr>`).join('') + '</tbody>';
+    const ex = rows.find((x) => x.n === '12') || rows[rows.length - 1];
+    ofCalc.innerHTML = `Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b>` + tiLine(M.tiCompound(P, r, t, ex.n));
+    const last = rows[rows.length - 1];
+    ofSay.textContent = `Compounding more often always helps, but less each time: ${nm(last)} beats yearly by only ${tiny(last.A - rows[0].A)}.`;
   }
 
   /* ---------- tab 3: percent change ---------- */
