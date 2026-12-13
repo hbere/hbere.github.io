@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TI-84 quadratic formula program · Hal Beresford</title>
-<meta name="description" content="A six-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
+<meta name="description" content="A five-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-program/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="TI-84 quadratic formula program: your first program" />
-<meta property="og:description" content="A six-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
+<meta property="og:description" content="A five-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-program/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -47,7 +47,7 @@
     <div class="hero-in">
       <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
       <h1>Your first TI-84 program: <em>the quadratic formula</em></h1>
-      <p class="lede">Six lines to type into your own calculator, with every line explained.</p>
+      <p class="lede">Five lines to type into your own calculator, with every line explained.</p>
     </div>
   </header>
 
@@ -56,7 +56,7 @@
       <div class="marg"><span class="no">I.</span> Why type it in</div>
       <div class="col">
         <p>For a lot of students, a TI-84 program is the first program they ever write. Typing one in yourself, line by line, and watching it work teaches you two things at once: how the quadratic formula works, and how a program does exactly what you tell it to, nothing more.</p>
-        <p>This one is six lines and takes a few minutes to type. It works in either Real or a+bi mode and never changes your calculator's settings.</p>
+        <p>This one is five lines and takes a few minutes to type. It works in either Real or a+bi mode and never changes your calculator's settings.</p>
       </div>
     </section>
     <section class="band">
@@ -66,17 +66,15 @@
 <pre class="prog">PROGRAM:QUAD1
 :Prompt A,B,C
 :B²-4AC→D
-:If D≥0
-:Disp (-B+√(D))/(2A),(-B-√(D))/(2A)
-:If D&lt;0
-:Disp (-B+√(D+0i))/(2A),(-B-√(D+0i))/(2A)</pre>
+:If D&lt;0:D+0i→D
+:Disp (-B+√(D))/(2A)
+:Disp (-B-√(D))/(2A)</pre>
         <p>What each part does:</p>
         <ul class="plain">
           <li><code>Prompt A,B,C</code> asks for the three numbers in <i>ax</i>&sup2; + <i>bx</i> + <i>c</i> = 0.</li>
           <li><code>B²-4AC→D</code> works out the discriminant and stores it in <code>D</code>.</li>
-          <li>Each <code>Disp</code> line is the quadratic formula, once with + and once with &minus;. The parentheses around <code>2A</code> matter: without them, the calculator divides by 2 and then multiplies by A.</li>
-          <li>The two <code>If</code> lines pick which <code>Disp</code> runs. An <code>If</code> with no <code>Then</code> controls just the one line after it.</li>
-          <li>The <code>+0i</code> is the trick for a negative discriminant. On its own, the square root of a negative number is an error in the calculator's usual Real mode. Adding 0<i>i</i> doesn't change the number, but it tells the calculator you're working with complex numbers, so it answers with <i>i</i> instead. It's used only when it's needed, so real answers show without a stray +0<i>i</i>.</li>
+          <li>The two <code>Disp</code> lines are the quadratic formula, once with + and once with &minus;. The parentheses around <code>2A</code> matter: without them, the calculator divides by 2 and then multiplies by A.</li>
+          <li><code>If D&lt;0:D+0i→D</code> is the trick. On its own, the square root of a negative number is an error in the calculator's usual Real mode. Adding 0<i>i</i> doesn't change the number, but it tells the calculator you're working with complex numbers, so it answers with <i>i</i> instead. The <code>If</code> adds it only when it's needed, so real answers show without a stray +0<i>i</i>.</li>
         </ul>
         <p>To run it, press <code>PRGM</code>, choose <code>QUAD1</code>, and press <code>ENTER</code> twice. Try <code>A=1</code>, <code>B=2</code>, <code>C=-4</code>: you should see 1.236067977 and -3.236067977. Then try <code>A=1</code>, <code>B=2</code>, <code>C=5</code>: you should see -1+2<i>i</i> and -1-2<i>i</i>. Last, try <code>A=2</code>, <code>B=4</code>, <code>C=-1</code>: you should see .2247448714 and -2.224744871. If you see .8989794856, check the parentheses around <code>2A</code>.</p>
         <p>Want answers like &minus;1 + &radic;5 instead of 1.236067977? The <a href="/tutoring/resources/ti-84-quadratic-formula-exact-answers/">exact-answer version</a> is the next step.</p>
@@ -93,8 +91,8 @@
             <tr><td><code>²</code> and <code>√(</code></td><td><kbd>x²</kbd> and <kbd>2nd</kbd> <kbd>x²</kbd></td></tr>
             <tr><td><code>i</code></td><td><kbd>2nd</kbd> <kbd>.</kbd></td></tr>
             <tr><td><code>If</code></td><td><kbd>PRGM</kbd> <span class="then">then</span> <kbd>CTL</kbd></td></tr>
-            <tr><td><code>≥</code> and <code>&lt;</code></td><td><kbd>2nd</kbd> <kbd>MATH</kbd> <span class="note">(the TEST menu)</span></td></tr>
-            <tr><td>The comma between the two answers</td><td><kbd>,</kbd></td></tr>
+            <tr><td><code>&lt;</code></td><td><kbd>2nd</kbd> <kbd>MATH</kbd> <span class="note">(the TEST menu)</span></td></tr>
+            <tr><td>The colon in the middle of <code>If D&lt;0:D+0i→D</code></td><td><kbd>ALPHA</kbd> <kbd>.</kbd></td></tr>
             <tr><td><code>Prompt</code>, <code>Disp</code></td><td><kbd>PRGM</kbd> <span class="then">then</span> <kbd>I/O</kbd></td></tr>
           </tbody>
         </table>
