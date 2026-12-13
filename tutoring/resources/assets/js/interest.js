@@ -346,7 +346,7 @@
     ofEq.innerHTML += `<div class="ofex">Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b></div>`; ofCalc.hidden = true; // the example lives in the formula box (Hal, 2026-12-13)
     const last = rows[rows.length - 1];
     const prevRow = rows[rows.length - 2];
-    ofSay.textContent = `Compounding frequency produces diminishing returns: going from ${nm(rows[0])} to ${nm(rows[1])} adds ${tiny(rows[1].extra)}, but going from ${nm(prevRow)} to ${nm(last)} adds only ${tiny(last.extra)}.`;
+    ofSay.textContent = `Compounding frequency produces diminishing returns. Going from ${nm(rows[0])} to ${nm(rows[1])} adds ${tiny(rows[1].extra)}, but going from ${nm(prevRow)} to ${nm(last)} adds only ${tiny(last.extra)}.`;
   }
 
   /* ---------- tab 3: percent change ---------- */
