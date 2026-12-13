@@ -18,6 +18,16 @@
 .hovermark line { stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1; stroke-dasharray: 3 3; }
 .hovermark rect { fill: none; stroke: var(--fg); stroke-opacity: 0.85; stroke-width: 1.5; }
 .hovermark circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
+.app.gq .gq-card { max-width: 36rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius, 8px); background: var(--surface); }
+.app.gq .gq-prog { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.app.gq .gq-word { margin: 0.5rem 0 0; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.app.gq .gq-gloss { margin: 0.1rem 0 1rem; color: var(--muted); }
+.app.gq .gq-choices button { min-width: 6.5rem; font-size: 1.15rem; }
+.app.gq button.right { background: var(--c3); border-color: var(--c3); color: #0b1a10; opacity: 1; }
+.app.gq button.wrong { border-color: var(--c2); color: var(--c2); opacity: 1; }
+.app.gq .gq-fb { margin: 1rem 0 0.9rem; line-height: 1.5; }
+.app.gq .gq-score { font-size: 1.3rem; font-weight: 600; margin: 0 0 0.6rem; }
+.gq-h { font-weight: 600; margin: 1.2rem 0 0.3rem; }
 .app .gtitle { font-size: 0.95rem; font-weight: 600; color: var(--fg); margin-top: 1.2rem; }
 .app .eq.small-eq { font-size: 0.85rem; }
 .app .ofsay { margin: 0 0 1rem; }
