@@ -30,6 +30,14 @@
   .cta { display: inline-block; margin-top: 0.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }
   .cta .arw { color: var(--contour); margin-left: 0.35rem; }
   .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
+  table.keys { border-collapse: collapse; width: 100%; max-width: 62ch; margin: 0 0 1.1rem; font-size: 0.95rem; }
+  table.keys th { text-align: left; font-family: var(--f-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); padding: 0 0.8rem 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  table.keys td { vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+  table.keys td:first-child { width: 42%; }
+  table.keys tr:last-child td { border-bottom: 0; }
+  kbd { font-family: var(--f-mono); font-size: 0.8rem; padding: 0.05rem 0.4rem; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; white-space: nowrap; }
+  .then { color: var(--ink-2); font-size: 0.85rem; }
+  .note { color: var(--ink-2); font-size: 0.88rem; }
   .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
 </style>
 </head>
@@ -76,13 +84,16 @@
     <section class="band">
       <div class="marg"><span class="no">III.</span> Typing tips</div>
       <div class="col">
-        <ul class="facts">
-          <li><span class="k">-B</span> Use the <code>(-)</code> key for a negative sign, not the minus key. This is the most common typo.</li>
-          <li><span class="k">→</span> The <code>STO→</code> key</li>
-          <li><span class="k">² and √(</span> The <code>x²</code> key, and <code>2nd</code> <code>x²</code></li>
-          <li><span class="k">i</span> <code>2nd</code> and the decimal point</li>
-          <li><span class="k">ClrHome</span> <code>PRGM</code>, then the <code>I/O</code> menu, along with <code>Prompt</code> and <code>Disp</code></li>
-        </ul>
+        <table class="keys">
+          <thead><tr><th>To type</th><th>Press</th></tr></thead>
+          <tbody>
+            <tr><td>A negative sign, as in <code>-B</code></td><td><kbd>(-)</kbd> <span class="note">Not the minus key. This is the most common typo.</span></td></tr>
+            <tr><td><code>→</code></td><td><kbd>STO→</kbd></td></tr>
+            <tr><td><code>²</code> and <code>√(</code></td><td><kbd>x²</kbd> and <kbd>2nd</kbd> <kbd>x²</kbd></td></tr>
+            <tr><td><code>i</code></td><td><kbd>2nd</kbd> <kbd>.</kbd></td></tr>
+            <tr><td><code>ClrHome</code>, <code>Prompt</code>, <code>Disp</code></td><td><kbd>PRGM</kbd> <span class="then">then</span> <kbd>I/O</kbd></td></tr>
+          </tbody>
+        </table>
         <p>If you get an error, choose <code>Goto</code> and the calculator jumps to the line to fix.</p>
       </div>
     </section>
