@@ -336,7 +336,7 @@
     const ex = rows.find((x) => x.n === '12') || rows[rows.length - 1];
     ofCalc.innerHTML = `Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b>` + tiLine(M.tiCompound(P, r, t, ex.n));
     const last = rows[rows.length - 1];
-    ofSay.textContent = `Compounding more often always helps, but less each time: ${nm(last)} beats yearly by only ${tiny(last.A - rows[0].A)}.`;
+    ofSay.textContent = `Compounding frequency produces diminishing returns: ${nm(last)} beats yearly by only ${tiny(last.A - rows[0].A)}.`;
   }
 
   /* ---------- tab 3: percent change ---------- */
