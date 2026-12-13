@@ -46,6 +46,8 @@
 }
 
 * { box-sizing: border-box; }
+.idea { margin: 0 0 14px; max-width: 70ch; }
+p.start { font-size: 0.95em; margin: 0 0 18px; max-width: 70ch; padding-left: 10px; border-left: 3px solid var(--accent); }
 
 /* Hub cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
@@ -375,3 +377,10 @@ details.exsubj ul { margin-top: 8px; }
 /* An element with the hidden attribute stays hidden even when a class gives it display: grid or flex
    (lab controls with a `when` condition rely on this). */
 [hidden] { display: none !important; }
+
+/* Hover readout shared by every graph (plot.js hoverTip): point at a graph, or tap it, for the values there. */
+.hovertip { position: fixed; z-index: 60; pointer-events: none; white-space: nowrap; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font-size: 0.82rem; line-height: 1.45; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.hovertip b { font-weight: 600; }
+.hovermark line { stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1; stroke-dasharray: 3 3; }
+.hovermark rect { fill: none; stroke: var(--fg); stroke-opacity: 0.85; stroke-width: 1.5; }
+.hovermark circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }

@@ -67,7 +67,12 @@
       const wrap = h('div', { class: 'ctl' }, parent || this.panel);
       const row = h('div', { class: 'row' }, wrap);
       h('label', { for: id }, row).innerHTML = o.label;
-      const out = h('input', { type: 'number', class: 'numbox', min: o.min, max: o.max, step: 'any', 'aria-label': o.label.replace(/<[^>]*>/g, '') }, row);
+      // A slider that shows its raw value gets a box you can type into. One that formats its value (units, a hidden
+      // readout) keeps the formatted text (Hal, 2026-12-13: every slider gets a box to type a number into).
+      const typed = !o.fmt;
+      const out = typed
+        ? h('input', { type: 'number', class: 'numbox', min: o.min, max: o.max, step: 'any', 'aria-label': o.label.replace(/<[^>]*>/g, '') }, row)
+        : h('output', { for: id }, row);
       const input = h('input', { type: 'range', id, min: o.min, max: o.max, step: o.step }, wrap);
       const show = o.fmt || ((v) => fmt(v));
       const self = this;
@@ -76,15 +81,20 @@
         sync() {
           input.value = self.state[key];
           self.state[key] = parseFloat(input.value); // browser clamps and snaps to step
-          if (document.activeElement !== out) out.value = self.state[key];
+          if (!typed) out.textContent = show(self.state[key]);
+          else if (document.activeElement !== out) out.value = self.state[key];
         },
         setRange(min, max, step) {
-          input.min = min; input.max = max; out.min = min; out.max = max; if (step !== undefined) input.step = step;
+          input.min = min; input.max = max; if (typed) { out.min = min; out.max = max; } if (step !== undefined) input.step = step;
           api.sync();
         },
       };
-      input.addEventListener('input', () => { this.state[key] = parseFloat(input.value); out.value = this.state[key]; this.changed(); });
-      out.addEventListener('change', () => {
+      input.addEventListener('input', () => {
+        this.state[key] = parseFloat(input.value);
+        if (typed) out.value = this.state[key]; else out.textContent = show(this.state[key]);
+        this.changed();
+      });
+      if (typed) out.addEventListener('change', () => {
         const x = parseFloat(out.value);
         if (isFinite(x)) { input.value = Math.min(parseFloat(input.max), Math.max(parseFloat(input.min), x)); this.state[key] = parseFloat(input.value); this.changed(); }
         api.sync();
@@ -129,8 +139,19 @@
 
     block(cls, parent) { return h('div', { class: cls }, parent || this.panel); }
 
-    /* Copy the current view's URL. Falls back to selecting a text field where the clipboard is blocked. */
+    /* Put every setting back to its starting value. A page with state of its own sets onReset to clear it. */
+    reset() {
+      Object.assign(this.state, this.defaults);
+      if (this.onReset) this.onReset();
+      for (const k in this.inputs) this.inputs[k].sync();
+      this.changed();
+    }
+
+    /* Copy the current view's URL. Falls back to selecting a text field where the clipboard is blocked. A Reset
+       button goes in front of it unless the page already has one (Hal, 2026-12-13: a Reset on every page). */
     copyLink(parent) {
+      const hasReset = [...document.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Reset');
+      if (Controls.autoReset && !hasReset) this.button('Reset', () => this.reset(), parent);
       const status = h('span', { class: 'small', 'aria-live': 'polite' });
       const b = this.button('Copy link to this view', async () => {
         this.save();
@@ -146,6 +167,8 @@
       return b;
     }
   }
+
+  Controls.autoReset = false;
 
   function readout(parent) {
     const dl = h('dl', { class: 'readout' }, parent);

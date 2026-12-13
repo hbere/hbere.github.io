@@ -54,6 +54,26 @@
       this.g = el('g', { 'clip-path': `url(#${id})` }, this.svg);
       this.gTop = el('g', null, this.svg);
       this.setWindow(opts.xmin, opts.xmax, opts.ymin, opts.ymax);
+      this.curves = [];
+      if (Plot.autoHover && opts.hover !== false) hoverTip(this.svg, (x, y) => this.curvePick(x, y));
+    }
+
+    /* The automatic readout: at the pointer's x, the value of every curve drawn with fn(), each with its colour. */
+    curvePick(px) {
+      if (!this.curves.length || px < this.L || px > this.R) return null;
+      const x = this.ix(px), rows = [], dots = [], seen = new Set();
+      for (const c of this.curves) {
+        if (x < c.a || x > c.b || !c.path.isConnected) continue;
+        const y = c.f(x);
+        if (!isFinite(y) || y < this.ymin || y > this.ymax) continue;
+        const col = getComputedStyle(c.path).stroke, key = col + num(y);
+        if (seen.has(key)) continue; // the same curve drawn twice (a trace over its own path) is listed once
+        seen.add(key);
+        rows.push(`<span style="color:${col && col !== 'none' ? col : 'inherit'}">●</span> y = ${num(y)}`);
+        dots.push({ x: this.sx(x), y: this.sy(y) });
+      }
+      if (!rows.length) return null;
+      return { html: `<b>x = ${num(x)}</b><br>` + rows.join('<br>'), guide: { x: this.sx(x), y1: this.T, y2: this.B }, dots };
     }
 
     setWindow(xmin, xmax, ymin, ymax) {
@@ -103,7 +123,7 @@
       if (this.xmin <= 0 && this.xmax >= 0) el('line', { x1: this.sx(0), x2: this.sx(0), y1: T, y2: B, class: 'axis' }, a);
     }
 
-    clear() { this.g.replaceChildren(); this.gTop.replaceChildren(); if (this.svg.__hideTip) this.svg.__hideTip(); }
+    clear() { this.g.replaceChildren(); this.gTop.replaceChildren(); this.curves = []; if (this.svg.__hideTip) this.svg.__hideTip(); }
 
     /* Plot y = f(x). Breaks the path at non-finite values and at asymptote jumps. */
     fn(f, cls, opts) {
@@ -124,7 +144,9 @@
           pen = true; prev = y;
         }
       }
-      return el('path', { d, class: cls }, opts.layer || this.g);
+      const path = el('path', { d, class: cls }, opts.layer || this.g);
+      if (n > 2 && opts.hover !== false) this.curves.push({ f, a, b, path });
+      return path;
     }
 
     line(x1, y1, x2, y2, cls, top) {
@@ -219,10 +241,19 @@
     }
   }
 
+  function num(v) {
+    const a = Math.abs(v);
+    const s = a !== 0 && (a < 1e-3 || a >= 1e6) ? v.toExponential(2) : String(Number(v.toPrecision(4)));
+    return s.replace('-', '−');
+  }
+
   /* Hover readout shared by every graph. pick(x, y) gets the pointer in the svg's own units and returns null or
-     { html, guide: { x, y1, y2 }, dots: [{ x, y }], box: { x, y, w, h } }, all in svg units. */
+     { html, guide: { x, y1, y2 }, dots: [{ x, y }], box: { x, y, w, h } }, all in svg units. Calling it again on the
+     same svg replaces the pick (a page's own readout replaces the automatic one). Point at a graph, or tap it. */
   let tipDiv = null;
   function hoverTip(svg, pick) {
+    svg.__tipPick = pick;
+    if (svg.__hideTip) return svg.__hideTip;
     let mark = null;
     const tip = () => {
       if (!tipDiv) { tipDiv = document.createElement('div'); tipDiv.className = 'hovertip'; tipDiv.hidden = true; document.body.appendChild(tipDiv); }
@@ -234,7 +265,7 @@
       if (!ctm) return;
       const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       const p = pt.matrixTransform(ctm.inverse());
-      const r = pick(p.x, p.y);
+      const r = svg.__tipPick(p.x, p.y);
       if (mark) { mark.remove(); mark = null; }
       const d = tip();
       if (!r) { if (d.__owner === svg) d.hidden = true; return; }
@@ -258,6 +289,9 @@
     svg.__hideTip = hide;
     return hide;
   }
+
+  /* Every Plot shows its curves' values under the pointer. A copy can switch this off before any Plot is built. */
+  Plot.autoHover = false;
 
   window.Explorer = window.Explorer || {};
   window.Explorer.hoverTip = hoverTip;
