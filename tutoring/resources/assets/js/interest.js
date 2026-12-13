@@ -690,7 +690,7 @@
     gWhich.hidden = !(mode === 'which' || (mode === 'check' && s.src === 'which'));
     gLong.hidden = mode !== 'long';
     gCheck.hidden = mode !== 'check';
-    cTi.input.parentElement.hidden = mode === 'check';
+    cTi.input.parentElement.hidden = true;
     cT.note.innerHTML = timeNote(); cR.note.innerHTML = rateNote();
     cP.note.textContent = '';
     cAr.note.innerHTML = `${fmt(S.ar, 4)}% = ${M.dec(S.ar / 100)}`; cBr.note.innerHTML = `${fmt(S.br, 4)}% = ${M.dec(S.br / 100)}`;
