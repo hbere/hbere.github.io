@@ -67,7 +67,7 @@
       const wrap = h('div', { class: 'ctl' }, parent || this.panel);
       const row = h('div', { class: 'row' }, wrap);
       h('label', { for: id }, row).innerHTML = o.label;
-      const out = h('output', { for: id }, row);
+      const out = h('input', { type: 'number', class: 'numbox', min: o.min, max: o.max, step: 'any', 'aria-label': o.label.replace(/<[^>]*>/g, '') }, row);
       const input = h('input', { type: 'range', id, min: o.min, max: o.max, step: o.step }, wrap);
       const show = o.fmt || ((v) => fmt(v));
       const self = this;
@@ -76,14 +76,19 @@
         sync() {
           input.value = self.state[key];
           self.state[key] = parseFloat(input.value); // browser clamps and snaps to step
-          out.textContent = show(self.state[key]);
+          if (document.activeElement !== out) out.value = self.state[key];
         },
         setRange(min, max, step) {
-          input.min = min; input.max = max; if (step !== undefined) input.step = step;
+          input.min = min; input.max = max; out.min = min; out.max = max; if (step !== undefined) input.step = step;
           api.sync();
         },
       };
-      input.addEventListener('input', () => { this.state[key] = parseFloat(input.value); out.textContent = show(this.state[key]); this.changed(); });
+      input.addEventListener('input', () => { this.state[key] = parseFloat(input.value); out.value = this.state[key]; this.changed(); });
+      out.addEventListener('change', () => {
+        const x = parseFloat(out.value);
+        if (isFinite(x)) { input.value = Math.min(parseFloat(input.max), Math.max(parseFloat(input.min), x)); this.state[key] = parseFloat(input.value); this.changed(); }
+        api.sync();
+      });
       this.inputs[key] = api;
       api.sync();
       return api;

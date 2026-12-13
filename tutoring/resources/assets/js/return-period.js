@@ -33,20 +33,22 @@
 
   /* ---------- controls ---------- */
   const retBox = C.block('retbox');
-  const eqR = C.block('eq small-eq', retBox);
-  C.slider('T', { label: 'Chance of a flood each year: 1 in T', min: 2, max: 500, step: 1 }, retBox);
+  const eqR = C.block('eq small-eq', retFig);
+  C.slider('T', { label: 'Yearly chance: 1 in T', min: 2, max: 500, step: 1 }, retBox);
   C.slider('n', { label: 'Number of years, n', min: 1, max: 200, step: 1 }, retBox);
   const bR = C.buttons(retBox);
   C.button('Simulate one random history', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
+  C.button('Reset', () => { const m = C.state.mode; Object.assign(C.state, C.defaults, { mode: m }); for (const k in C.inputs) C.inputs[k].sync(); C.changed(); }, bR);
   const outR = readout(retBox);
 
   const poisBox = C.block('poisbox');
-  const eqP = C.block('eq small-eq', poisBox);
+  const eqP = C.block('eq small-eq', poisFig);
   C.slider('nu', { label: 'Average events per year, ν', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
   C.slider('t', { label: 'Number of years, t', min: 1, max: 100, step: 1 }, poisBox);
   const sS = C.slider('s', { label: 'Years already passed with no event, s', min: 0, max: 100, step: 1 }, poisBox);
   const bP = C.buttons(poisBox);
   C.button('New random timelines', () => C.set('seed', C.state.seed + 1), bP, 'primary');
+  C.button('Reset', () => { const m = C.state.mode; Object.assign(C.state, C.defaults, { mode: m }); for (const k in C.inputs) C.inputs[k].sync(); C.changed(); }, bP);
   const outP = readout(poisBox);
   C.copyLink(C.buttons());
 
