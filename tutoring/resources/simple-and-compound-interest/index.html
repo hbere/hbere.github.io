@@ -41,9 +41,9 @@
     <section class="band">
       <div class="marg"><span class="no">I.</span> The idea</div>
       <div class="col">
-        <p><b>Simple interest</b> pays the same amount every year, figured on the starting amount only. At 4% a year, 100 earns 100 &times; 0.04 = 4 every year: 104, 108, 112, 116. After t years, that's 100 + 4t. In letters, with P the starting amount, r the yearly rate as a decimal (4% is 0.04, not 0.4), and t the years:</p>
+        <p><b>Simple interest</b> pays the same amount every year, figured on the starting amount only. At 4% a year, 100 earns 100 &times; 0.04 = 4 every year: 104, 108, 112, 116, etc. After t years, that's 100 + 4t. In letters, with P the starting amount, r the yearly rate as a decimal (4% is 0.04, not 0.4), and t the years:</p>
         <p class="formula">Simple: A = P + Prt</p>
-        <p><b>Compound interest</b> pays more every year because it also pays interest on interest. At 4% a year, the balance is multiplied by 1.04 every year: 104, 108.16, 112.49, 116.99. After t years, that's 100 &times; 1.04<sup>t</sup>. Over a few years the gap is small. Over decades it becomes most of the balance.</p>
+        <p><b>Compound interest</b> pays more every year because it also pays interest on interest. At 4% a year, the balance is multiplied by 1.04 every year: 104, 108.16, 112.49, 116.99, etc. After t years, that's 100 &times; 1.04<sup>t</sup>. Over a few years the gap is small. Over decades it becomes most of the balance. On a graph, simple interest is a straight line and compound interest curves upward.</p>
         <p class="formula">Compound: A = P(1 + r)<sup>t</sup></p>
       </div>
     </section>
@@ -55,11 +55,8 @@
 <div class="modes" role="group" aria-label="Choose a picture" id="modes">
     <button type="button" data-mode="sc">1. Simple vs compound</button>
     <button type="button" data-mode="often">2. How often?</button>
-    <button type="button" data-mode="change">3. Percent change</button>
+    <button type="button" data-mode="double">3. How long to double?</button>
     <button type="button" data-mode="check">4. Check my answer</button>
-    <button type="button" data-mode="long">5. The long run</button>
-    <button type="button" data-mode="double">6. Doubling time</button>
-    <button type="button" data-mode="which">7. Which is better?</button>
   </div>
   <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
@@ -86,32 +83,15 @@
       <li>Turn on continuous compounding. How much more than daily is it, for 1,000 over one year?</li>
       <li>Raise the rate to 12% and the time to 10 years. Does how-often matter more now? Why?</li>
     </ul>
-    <ul data-notes="change" hidden>
-      <li>A shirt marked 17.50 is on sale for 14.00. Is the change −20% or −25%? Which number do you divide by, and why?</li>
-      <li>A price goes up 20%, then down 20%. Is it back where it started? Use the chain to find out.</li>
-      <li>Try Sale price, then Sales tax. Write the multiplier for each: 25% off is × 0.75, 5% tax is × 1.05.</li>
-      <li>Test score 72 → 90 is a 25% increase. What is 90 → 72? Why are the two percents different?</li>
-      <li>Percent error: a student measures 9.6 m/s² for gravity (actual 9.8). Why does percent error use the absolute value?</li>
-    </ul>
     <ul data-notes="check" hidden>
       <li>Do the problem on paper first, then type your answer. Within 0.005 counts as right.</li>
       <li>If you get it wrong, read the steps and find the first line where your work is different.</li>
       <li>Change the settings on another tab and come back: the questions use those numbers.</li>
     </ul>
-    <ul data-notes="long" hidden>
-      <li>Which line is straight, and which curves up? Why is simple interest a straight line?</li>
-      <li>Switch the scale to "log". Now compound interest is the straight line: the same percent every year means the balance is multiplied by the same number every year.</li>
-      <li>At 4%, how many years until compound is 1,000 more than simple, starting from 1,000?</li>
-    </ul>
     <ul data-notes="double" hidden>
       <li>At 10% compounded yearly, how many whole years until 100 doubles? Find 194.87 and 214.36 in the table.</li>
       <li>Check the Rule of 72 at 6%: 72 ÷ 6 = 12 years. How close is the exact answer?</li>
       <li>Simple interest at 4% doubles in 1 ÷ 0.04 = 25 years. How long does compound take?</li>
-    </ul>
-    <ul data-notes="which" hidden>
-      <li>6% simple or 5.8% compounded yearly, for 2 years? Then make it 3 years. Does the winner change?</li>
-      <li>Find the crossover: the time when the two offers are worth the same.</li>
-      <li>Give both offers the same rate, one simple and one compounded. Is there ever a time when simple wins? (Look closely at times under one year.)</li>
     </ul>
       </div>
     </section>

@@ -172,7 +172,7 @@
 
   /* check-my-answer group */
   const gCheck = C.block('grp');
-  const SRC = [['sc', 'Simple vs compound'], ['often', 'How often?'], ['change', 'Percent change'], ['long', 'The long run'], ['double', 'Doubling time'], ['which', 'Which is better?']];
+  const SRC = [['sc', 'Simple vs compound'], ['often', 'How often?'], ['double', 'How long to double?']];
   selectCtl('src', 'Questions from the tab', SRC, gCheck);
   const qWrap = h('div', { class: 'ctl' }, gCheck);
   h('label', { for: 'qsel' }, qWrap, 'Question');
