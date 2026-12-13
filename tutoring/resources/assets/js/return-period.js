@@ -41,7 +41,7 @@
   C.slider('T', { label: 'Yearly chance: 1 in T', min: 2, max: 500, step: 1 }, retBox);
   C.slider('n', { label: 'Number of years, n', min: 1, max: 200, step: 1 }, retBox);
   const bR = C.buttons(retBox);
-  C.button('Simulate one random history', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
+  C.button('Simulate one random timeline', () => C.set('hseed', C.state.hseed + 1), bR, 'primary');
   C.button('Reset', () => { const m = C.state.mode; Object.assign(C.state, C.defaults, { mode: m }); for (const k in C.inputs) C.inputs[k].sync(); C.changed(); }, bR);
   const outR = readout(retBox);
 
@@ -67,6 +67,10 @@
   }
 
   /* ---------- return period ---------- */
+  let pickStrip = null, pickC = null, pickTl = null, pickH = null, pickW = null;
+  const tipOn = (svg, f) => Explorer.hoverTip(svg, (x, y) => f() && f()(x, y));
+  tipOn(strip, () => pickStrip); tipOn(pC.svg, () => pickC); tipOn(tl, () => pickTl); tipOn(pH.svg, () => pickH); tipOn(pW.svg, () => pickW);
+
   function renderRet(s) {
     const T = s.T, n = s.n, r = M.retper(T, n), p = r.p;
     // one simulated history (seeded, so the link reproduces it)
@@ -89,8 +93,13 @@
       E('rect', { x: x0, y: y0 + sl, width: bw - gap, height: bh - sl, class: 'f3', 'fill-opacity': 0.45 }, strip);
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
-    txt(strip, 10, H - 8, `This history: ${n} year${n > 1 ? 's' : ''} and ${k} flood${k === 1 ? '' : 's'}.`, 'labf');
-    stripCap.textContent = `Each box is one year of a simulated history, and a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
+    pickStrip = (x, y) => {
+      const col = Math.floor((x - 10) / bw), row = Math.floor((y - 8) / (bh + 4)), yr = row * perRow + col;
+      if (col < 0 || col >= perRow || row < 0 || row >= rows || yr >= n || y - 8 - row * (bh + 4) > bh) return null;
+      return { html: `<b>Year ${yr + 1}</b><br>${hit[yr] ? 'A flood' : 'No flood'}`, box: { x: 10 + col * bw - 1, y: 8 + row * (bh + 4) - 1, w: bw - gap + 2, h: bh + 2 } };
+    };
+    txt(strip, 10, H - 8, `This timeline: ${n} year${n > 1 ? 's' : ''} and ${k} flood${k === 1 ? '' : 's'}.`, 'labf');
+    stripCap.textContent = `Each box is one year of a simulated timeline, and a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
 
     // the curve against n
     const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);
@@ -112,6 +121,12 @@
     const xl = Math.min(1.1 * T, nmax * 0.92);
     if (pC.sx(xl) - pC.sx(n) > 60 || pC.sx(n) - pC.sx(xl) > 60) pC.text(xl, Math.min(xl / T, 1.12), 'n/T', 'label labm', { anchor: 'end', dx: -6, dy: -4 });
 
+    pickC = (x) => {
+      const yrs = Math.round(pC.ix(x));
+      if (yrs < 1 || yrs > nmax) return null;
+      const v = 1 - Math.pow(1 - p, yrs);
+      return { html: `<b>${fmt(yrs)} year${yrs === 1 ? '' : 's'}</b><br>Chance of at least one flood: ${sig(v)}`, guide: { x: pC.sx(yrs), y1: pC.T, y2: pC.B }, dots: [{ x: pC.sx(yrs), y: pC.sy(v) }] };
+    };
     eqR.innerHTML = `P(none) = (1 − 1/T)ⁿ = (1 − 1/${fmt(T)})<sup>${fmt(n)}</sup> = ${sig(r.none)}<br>P(at least one) = 1 − ${sig(r.none)} = ${sig(r.atLeast)}`;
     outR.set([
       ['Chance of a flood in any one year', sig(p)],
@@ -155,6 +170,12 @@
       E('line', { x1: L, x2: R, y1: y, y2: y, class: 'gridline' }, tl);
       for (const e of ev) E('line', { x1: X(e), x2: X(e), y1: y - 4.5, y2: y + 4.5, class: 'c2', 'stroke-width': 2.2 }, tl);
     }
+    pickTl = (x, y) => {
+      const i = Math.floor((y - top) / rowH);
+      if (i < 0 || i >= NDRAW || x < L - 4 || x > R + 4) return null;
+      const ev = lines[i], k = ev.length;
+      return { html: `<b>Timeline ${i + 1}</b><br>${k ? `${k} flood${k === 1 ? '' : 's'}, in year${k === 1 ? '' : 's'} ${ev.map((e) => fmt(Math.ceil(e))).join(', ')}` : 'No flood'}`, box: { x: L - 2, y: top + i * rowH, w: R - L + 4, h: rowH } };
+    };
     const yAx = top + NDRAW * rowH + 4, st = niceStep(t, 5);
     E('line', { x1: L, x2: R, y1: yAx, y2: yAx, class: 'axis' }, tl);
     for (let v = 0; v <= t + 1e-9; v += st) {
@@ -180,6 +201,12 @@
       pH.dot(k, pmf(k), 'f2', 4.5);
     }
 
+    pickH = (x) => {
+      const k = Math.round(pH.ix(x));
+      if (k < 0 || k > kmax) return null;
+      const yt = Math.max(counts[k] / NSIM, pmf(k));
+      return { html: `<b>${k} flood${k === 1 ? '' : 's'}</b><br>Simulated: ${sig(counts[k] / NSIM)}<br>Expected: ${sig(pmf(k))}`, box: { x: pH.sx(k - 0.44), y: pH.sy(yt) - 7, w: pH.sx(k + 0.44) - pH.sx(k - 0.44), h: pH.sy(0) - pH.sy(yt) + 7 } };
+    };
     // memoryless survival
     const umax = Math.max(t, Math.min(3 / nu, 4 * t), s.s + t);
     pW.xStep = niceStep(umax, 6); pW.setWindow(0, umax, 0, 1.1); pW.clear();
@@ -197,6 +224,14 @@
       pW.text(s.s, 1.04, `after ${fmt(s.s)} quiet years`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
     }
 
+    pickW = (x) => {
+      const u = Math.round(pW.ix(x));
+      if (u < 0 || u > umax) return null;
+      const a = Math.exp(-nu * u), dots = [{ x: pW.sx(u), y: pW.sy(a) }];
+      let html = `<b>${fmt(u)} year${u === 1 ? '' : 's'} from now</b><br>Chance of no flood yet${s.s > 0 ? ', starting now' : ''}: ${sig(a)}`;
+      if (s.s > 0 && u >= s.s) { const b = Math.exp(-nu * (u - s.s)); dots.push({ x: pW.sx(u), y: pW.sy(b) }); html += `<br>Starting after ${fmt(s.s)} quiet years: ${sig(b)}`; }
+      return { html, guide: { x: pW.sx(u), y1: pW.T, y2: pW.B }, dots };
+    };
     eqP.innerHTML = `Chance of no flood in the next ${fmt(t)} years: e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`
       + (s.s > 0 ? `<br>After ${fmt(s.s)} quiet years, the chance of no flood in the next ${fmt(t)} years is still ${sig(pNone)}. A flood is never &ldquo;due&rdquo;.` : '');
     outP.set([

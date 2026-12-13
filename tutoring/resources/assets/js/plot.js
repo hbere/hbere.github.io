@@ -103,7 +103,7 @@
       if (this.xmin <= 0 && this.xmax >= 0) el('line', { x1: this.sx(0), x2: this.sx(0), y1: T, y2: B, class: 'axis' }, a);
     }
 
-    clear() { this.g.replaceChildren(); this.gTop.replaceChildren(); }
+    clear() { this.g.replaceChildren(); this.gTop.replaceChildren(); if (this.svg.__hideTip) this.svg.__hideTip(); }
 
     /* Plot y = f(x). Breaks the path at non-finite values and at asymptote jumps. */
     fn(f, cls, opts) {
@@ -219,7 +219,48 @@
     }
   }
 
+  /* Hover readout shared by every graph. pick(x, y) gets the pointer in the svg's own units and returns null or
+     { html, guide: { x, y1, y2 }, dots: [{ x, y }], box: { x, y, w, h } }, all in svg units. */
+  let tipDiv = null;
+  function hoverTip(svg, pick) {
+    let mark = null;
+    const tip = () => {
+      if (!tipDiv) { tipDiv = document.createElement('div'); tipDiv.className = 'hovertip'; tipDiv.hidden = true; document.body.appendChild(tipDiv); }
+      return tipDiv;
+    };
+    const hide = () => { if (mark) { mark.remove(); mark = null; } if (tipDiv && tipDiv.__owner === svg) tipDiv.hidden = true; };
+    const show = (e) => {
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const p = pt.matrixTransform(ctm.inverse());
+      const r = pick(p.x, p.y);
+      if (mark) { mark.remove(); mark = null; }
+      const d = tip();
+      if (!r) { if (d.__owner === svg) d.hidden = true; return; }
+      mark = el('g', { class: 'hovermark', 'pointer-events': 'none' }, svg);
+      if (r.guide) el('line', { x1: r.guide.x, x2: r.guide.x, y1: r.guide.y1, y2: r.guide.y2 }, mark);
+      if (r.box) el('rect', { x: r.box.x, y: r.box.y, width: Math.max(1, r.box.w), height: Math.max(1, r.box.h) }, mark);
+      for (const q of r.dots || []) el('circle', { cx: q.x, cy: q.y, r: 4.5 }, mark);
+      d.innerHTML = r.html; d.__owner = svg; d.hidden = false;
+      const w = d.offsetWidth, hh = d.offsetHeight, vw = document.documentElement.clientWidth;
+      let x = e.clientX + 14, y = e.clientY - hh - 12;
+      if (x + w > vw - 6) x = e.clientX - w - 14;
+      if (x < 6) x = 6;
+      if (y < 6) y = e.clientY + 20;
+      d.style.left = x + 'px'; d.style.top = y + 'px';
+    };
+    svg.addEventListener('pointermove', show);
+    svg.addEventListener('pointerdown', show);
+    svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    window.addEventListener('scroll', hide, { passive: true });
+    document.addEventListener('pointerdown', (e) => { if (!svg.contains(e.target)) hide(); });
+    svg.__hideTip = hide;
+    return hide;
+  }
+
   window.Explorer = window.Explorer || {};
+  window.Explorer.hoverTip = hoverTip;
   window.Explorer.Plot = Plot;
   window.Explorer.svgEl = el;
   window.Explorer.niceStep = niceStep;

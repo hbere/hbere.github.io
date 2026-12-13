@@ -26,6 +26,8 @@
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'plot'); svg.setAttribute('role', 'img');
   fig.appendChild(svg);
+  let tipPick = null;
+  window.Explorer.hoverTip(svg, (x, y) => tipPick && tipPick(x, y));
   const add = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
 
   ctl.select('pop', { label: 'Population', options: [['normal', 'Normal, mean 50, SD 10'], ['skewed', 'Right-skewed (exponential), mean 50, SD 10']] });
@@ -72,6 +74,13 @@
       add('line', { x1, x2, y1: y, y2: y, class: c.hit ? 'c1' : 'c2', 'stroke-width': c.hit ? Math.max(1.5, rowH * 0.5) : Math.max(2.5, rowH * 0.8), opacity: i === 0 ? '1' : c.hit ? '0.7' : '1' });
       add('circle', { cx: sx(Math.max(XMIN, Math.min(XMAX, c.m))), cy: y, r: Math.max(1.5, rowH * 0.45), class: c.hit ? 'f1' : 'f2' });
     });
+    const rev = shown.slice().reverse();
+    tipPick = (x, y) => {
+      const i = Math.floor((y - T - 4) / rowH);
+      if (i < 0 || i >= rev.length || x < L || x > W - R) return null;
+      const c = rev[i];
+      return { html: `<b>${c.hit ? 'Caught' : 'Missed'} the true mean</b><br>Sample mean: ${fmt(c.m, 1)}<br>Interval: ${fmt(c.lo, 1)} to ${fmt(c.hi, 1)}`, box: { x: L, y: T + 4 + i * rowH, w: W - L - R, h: rowH } };
+    };
     svg.setAttribute('aria-label', `${shown.length} confidence intervals shown; ${shown.filter((c) => !c.hit).length} of them miss the true mean of 50.`);
     const lv = Number(ctl.state.level);
     const shownMiss = shown.filter((c) => !c.hit).length;

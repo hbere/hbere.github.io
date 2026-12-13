@@ -215,6 +215,8 @@
   const scTable = h('table', { class: 'engtable inttable' }, h('div', { class: 'tscroll' }, F.sc));
   h('p', { class: 'cap' }, F.sc, 'Each bar is the compound balance at the end of that year, split into its three parts.');
   const scSvg = svgEl('svg', { viewBox: '0 0 560 270', class: 'plot', role: 'img' }, F.sc);
+  let stackPick = null;
+  window.Explorer.hoverTip(scSvg, (x) => stackPick && stackPick(x));
   const zoomLab = h('label', { class: 'check' }, F.sc); const zoomBox = h('input', { type: 'checkbox' }, zoomLab); h('span', null, zoomLab, 'Zoom in on the interest (the axis starts near the starting amount instead of at 0)');
   zoomBox.addEventListener('change', () => { S.zoom = zoomBox.checked; C.changed(); });
   h('div', { class: 'legend' }, F.sc).innerHTML = `<span><span class="swatch sw bg1"></span>starting amount ${v('P')}</span><span><span class="swatch sw bg3"></span>simple interest (same every year)</span><span><span class="swatch sw bg2"></span>interest on interest (compound only)</span>`;
@@ -329,6 +331,12 @@
       if (i % every === 0 || i === cnt - 1) { const tx = svgEl('text', { x: x + bw / 2, y: H - bot + 16, class: 'tick', 'text-anchor': 'middle' }, svg); tx.textContent = fmt(b.t, 2); }
       if (vis && cnt <= 7) { const tx = svgEl('text', { x: x + bw / 2, y: sy(b.P + b.s + b.x) - 5, class: 'label small-lab', 'text-anchor': 'middle' }, svg); tx.textContent = m2(b.P + b.s + b.x); }
     });
+    stackPick = (px) => {
+      const i = Math.floor((px - l) / slot);
+      if (i < 0 || i >= cnt || i > shown) return null;
+      const b = all[i], x = l + slot * i + (slot - bw) / 2, yt = sy(b.P + b.s + Math.max(0, b.x));
+      return { html: `<b>Year ${fmt(b.t, 2)}</b><br>Simple balance: ${m2(b.P + b.s)}<br>Compound balance: ${m2(b.P + b.s + b.x)}`, box: { x: x - 2, y: yt - 2, w: bw + 4, h: H - bot - yt + 2 } };
+    };
     const xl = svgEl('text', { x: W - rgt, y: H - 4, class: 'tick', 'text-anchor': 'end' }, svg); xl.textContent = 'year';
     svg.setAttribute('aria-label', `Stacked bars of the compound balance by year. Final balance ${$(all[cnt - 1].P + all[cnt - 1].s + all[cnt - 1].x)}: starting amount ${$(P)}, simple interest ${$(all[cnt - 1].s)}, interest on interest ${$(all[cnt - 1].x)}.`);
   }
