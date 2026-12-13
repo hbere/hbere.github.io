@@ -66,16 +66,17 @@
       <div class="marg"><span class="no">III.</span> Questions to try</div>
       <div class="col">
 <ul class="qs" id="notes-ret">
-      <li>Set T = 100 and n = 100. Before you look: is the chance of at least one 100-year flood in 100 years equal to 1? Read the curve at n = T. Try T = 50 with n = 50: the answer is again about 63%. Why?</li>
-      <li>Set T = 100 and n = 30. The quick answer n/T = 0.30 is close to the true 0.26. Where on the curve does the dashed n/T line stop making sense?</li>
-      <li>Press "Simulate one design life" several times. Some histories have no flood, some have two. Does a flood in year 3 make one in year 4 less likely?</li>
-      <li>A culvert should last 50 years with at most a 10% chance of being overtopped. What return period should it be designed for? Check the readout.</li>
+      <li>Set the return period to 100 and the years to 100. Guess first: is a 100-year flood certain to happen in 100 years? Then read the curve.</li>
+      <li>Now set both to 50. The chance is about 63% again. Why is it the same?</li>
+      <li>Set the return period to 100 and the years to 30. A quick guess is 30 &divide; 100 = 0.30, and the real answer is 0.26. Keep raising the years. When does the dashed quick-guess line stop making sense?</li>
+      <li>Press <b>Simulate one design life</b> a few times. Some histories have no floods, some have two. Does a flood in year 3 make a flood in year 4 less likely?</li>
+      <li>A culvert (a pipe under a road) has to last 50 years with at most a 10% chance of flooding over. What return period should it be built for? Check the readout.</li>
     </ul>
     <ul class="qs" id="notes-pois" hidden>
-      <li>With ν = 0.04 per year, events average one every 25 years. Over t = 50 years the expected count is νt = 2. What share of timelines has no event at all? Compare with e<sup>−2</sup> = 0.135.</li>
-      <li>Look for two events in the same decade on the timelines. Is a rate a schedule?</li>
-      <li>Slide "already survived s". The remaining-life curve after s is the same shape as the original. Does a pump that has run 150 days have less life left than a new one, if failures arrive at a constant rate?</li>
-      <li>Change the window from 1 year to 10 years at the same ν. Why must the rate be scaled to the window before using e<sup>−νt</sup>?</li>
+      <li>Set the rate to 0.04 per year: one event every 25 years, on average. Over 50 years you'd expect 2. What share of the timelines have none at all? Compare with e<sup>&minus;2</sup> &asymp; 0.135.</li>
+      <li>Find two events close together on one timeline. Does &ldquo;one every 25 years&rdquo; mean evenly spaced?</li>
+      <li>Move the <b>Already survived</b> slider. The curve keeps the same shape. If failures happen at a steady rate, does an old pump have less life left than a new one?</li>
+      <li>Change the window from 1 year to 10 years without changing the rate. How does the expected number of events change, and why?</li>
     </ul>
       </div>
     </section>
