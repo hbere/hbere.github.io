@@ -198,6 +198,7 @@
   // 1. simple vs compound
   const scEq = h('div', { class: 'eq small-eq formulas' }, F.sc);
   const scSum = h('div', { class: 'sumcards' }, F.sc);
+  scEq.hidden = true; scSum.hidden = true;
   const stepBar = h('div', { class: 'buttons' }, F.sc);
   const bNext = C.button('Next year', () => { shown = Math.min(shown + 1, scRows.length); renderSC(); announce(); }, stepBar, 'primary');
   C.button('Show all', () => { shown = scRows.length; renderSC(); }, stepBar);
