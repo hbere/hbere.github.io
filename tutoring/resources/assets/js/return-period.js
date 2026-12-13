@@ -28,9 +28,9 @@
   const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with floods marked' }, poisFig);
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span><span class="swatch bg2"></span>a flood</span><span><span class="swatch bg3"></span>a timeline with no flood</span>';
   const tlCap = h('p', { class: 'cap' }, poisFig);
-  h('p', { class: 'cap gtitle' }, poisFig, 'Number of floods per timeline');
+  h('p', { class: 'cap gtitle' }, poisFig, 'Simulated versus expected share of timelines by number of floods');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
-  h('div', { class: 'legend' }, poisFig).innerHTML = '<span>bars: share of the 1,000 timelines</span><span>dots: Poisson probability, e<sup>−νt</sup>(νt)<sup>k</sup>/k!</span>';
+  h('div', { class: 'legend' }, poisFig).innerHTML = '<span>bars: simulated, 1,000 timelines</span><span>dots: expected, e<sup>−νt</sup>(νt)<sup>k</sup>/k!, where k is the number of floods</span>';
   h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next flood');
   const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span><span class="swatch bg1"></span>chance of no flood yet, e<sup>−νu</sup></span><span><span class="swatch bg2"></span>the same, after s quiet years (dashed)</span>';
