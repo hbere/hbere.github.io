@@ -329,7 +329,7 @@
   const tiny = (x) => (Math.abs(x) < 0.005 ? `${fmt(x, 4)} (less than 0.01)` : $(x));
   function renderOften() {
     const P = S.P, r = rd(), t = years(), rows = M.howOften(P, r, t, S.cont);
-    ofEq.innerHTML = `<b>Compound Interest:</b> ${compoundFormula('n')}${S.cont ? `; continuously, ${compoundFormula('c')}` : ''}<br><span class="small">${v('A')} is the balance after ${v('t')} years and ${v('n')} is how many times a year interest is added. Here ${v('P')} = ${amt(P)}, ${v('r')} = ${M.dec(r)}, ${v('t')} = ${fmt(t, 6)}.</span>`;
+    ofEq.innerHTML = `<b>Compound Interest:</b> ${compoundFormula('n')}${S.cont ? `<br><b>Continuous Compounding:</b> ${compoundFormula('c')}` : ''}<br><span class="small">${v('A')} is the balance after ${v('t')} years and ${v('n')} is how many times a year interest is added. Here ${v('P')} = ${amt(P)}, ${v('r')} = ${M.dec(r)}, ${v('t')} = ${fmt(t, 6)}.</span>`;
     const nm = (x) => (x.n === 'c' ? 'continuously' : M.freqName(x.n));
     const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
     ofTable.innerHTML = `<thead><tr><th>Compounded</th><th>${L.n}</th><th>Balance after ${yrs(t)}</th><th>Gain over the row above</th></tr></thead><tbody>`
