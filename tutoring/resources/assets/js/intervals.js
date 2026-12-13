@@ -84,7 +84,7 @@
     ]);
     if (!total) say.textContent = 'Press Draw to take a random sample. Each new interval appears at the top.';
     else if (total < 40) say.textContent = `So far ${missed} of ${total} missed. Keep drawing: the capture rate only settles near ${lv}% over many samples.`;
-    else say.textContent = `Over ${total} samples, ${fmt(100 * (total - missed) / total, 1)}% of the intervals caught the true mean. ${lv}% is a promise about the method in the long run. Any single interval either contains 50 or it does not; orange ones are the misses (${shownMiss} on screen).`;
+    else say.textContent = `Over ${total} samples, ${fmt(100 * (total - missed) / total, 1)}% of the intervals caught the true mean. ${lv}% is a promise about the method in the long run. Any single interval either contains 50 or it does not. Orange ones are the misses (${shownMiss} on screen).`;
   }
   draw();
 })();
