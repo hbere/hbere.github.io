@@ -18,7 +18,7 @@
   const stripCap = h('p', { class: 'cap' }, retFig);
   const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year' }, retFig);
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>a flood that year</span>';
-  h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood in n years');
+  h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood, by number of years');
   const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Chance of at least one flood against the number of years' });
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>quick guess n/T (dashed)</span>';
 
@@ -110,13 +110,13 @@
 
     eqR.innerHTML = `P(none) = (1 − 1/T)ⁿ = (1 − 1/${fmt(T)})<sup>${fmt(n)}</sup> = ${sig(r.none)}<br>P(at least one) = 1 − ${sig(r.none)} = ${sig(r.atLeast)}`;
     outR.set([
-      ['Chance each year, 1/T', sig(p)],
-      ['Chance of no flood in n years', sig(r.none)],
-      ['Chance of at least one flood in n years', sig(r.atLeast)],
-      ['Quick guess, n/T', sig(r.shortcut)],
-      ['Close approximation, 1 − e<sup>−n/T</sup>', sig(r.expApprox)],
+      ['Chance of a flood in any one year', sig(p)],
+      [`Chance of no flood in ${fmt(n)} years`, sig(r.none)],
+      [`Chance of at least one flood in ${fmt(n)} years`, sig(r.atLeast)],
+      [`Rough estimate, ${fmt(n)} ÷ ${fmt(T)}`, sig(r.shortcut)],
+      [`Closer estimate, 1 − e<sup>−${fmt(n)}/${fmt(T)}</sup>`, sig(r.expApprox)],
       ['Years until a flood is more likely than not', fmt(r.n50, 1)],
-      ['For only a 10% chance in n years: 1 in', fmt(r.T10, 0)],
+      [`Flood to plan for, to keep the ${fmt(n)}-year chance at 10%`, `${fmt(r.T10, 0)}-year`],
     ]);
   }
 
