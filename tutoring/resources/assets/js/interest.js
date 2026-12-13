@@ -329,13 +329,13 @@
   const tiny = (x) => (Math.abs(x) < 0.005 ? `${fmt(x, 4)} (less than 0.01)` : $(x));
   function renderOften() {
     const P = S.P, r = rd(), t = years(), rows = M.howOften(P, r, t, S.cont);
-    ofEq.innerHTML = `${compoundFormula('n')}${S.cont ? `; continuously, ${compoundFormula('c')}` : ''}<br><span class="small">${v('A')} is the balance after ${v('t')} years and ${v('n')} is how many times a year interest is added. Here ${v('P')} = ${amt(P)}, ${v('r')} = ${M.dec(r)}, ${v('t')} = ${fmt(t, 6)}.</span>`;
+    ofEq.innerHTML = `<b>Compound Interest:</b> ${compoundFormula('n')}${S.cont ? `; continuously, ${compoundFormula('c')}` : ''}<br><span class="small">${v('A')} is the balance after ${v('t')} years and ${v('n')} is how many times a year interest is added. Here ${v('P')} = ${amt(P)}, ${v('r')} = ${M.dec(r)}, ${v('t')} = ${fmt(t, 6)}.</span>`;
     const nm = (x) => (x.n === 'c' ? 'continuously' : M.freqName(x.n));
     const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
     ofTable.innerHTML = `<thead><tr><th>Compounded</th><th>${L.n}</th><th>Balance after ${yrs(t)}</th><th>Gain over the row above</th></tr></thead><tbody>`
       + rows.map((x) => `<tr><td>${cap(nm(x))}</td><td>${x.n === 'c' ? '' : x.n}</td><td><b>${m2(x.A)}</b></td><td>${x.extra === null ? '' : '+ ' + tiny(x.extra)}</td></tr>`).join('') + '</tbody>';
     const ex = rows.find((x) => x.n === '12') || rows[rows.length - 1];
-    ofCalc.innerHTML = `Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b>` + tiLine(M.tiCompound(P, r, t, ex.n));
+    ofEq.innerHTML += `<div class="ofex">Example, ${nm(ex)}: ${compoundFilled(P, r, t, ex.n)} = <b>${m2(ex.A)}</b></div>`; ofCalc.hidden = true; // the example lives in the formula box (Hal, 2026-12-13)
     const last = rows[rows.length - 1];
     const prevRow = rows[rows.length - 2];
     ofSay.textContent = `Compounding frequency produces diminishing returns: going from ${nm(rows[0])} to ${nm(rows[1])} adds ${tiny(rows[1].extra)}, but going from ${nm(prevRow)} to ${nm(last)} adds only ${tiny(last.extra)}.`;
