@@ -19,7 +19,7 @@
   const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year' }, retFig);
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>a flood that year</span>';
   retFig.insertBefore(stripCap, retFig.querySelector('.legend').nextSibling);
-  h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood, by number of years');
+  h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood by number of years');
   const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Chance of at least one flood against the number of years' });
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>quick guess n/T (dashed)</span>';
 
