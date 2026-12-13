@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TI-84 quadratic formula program, with exact answers · Hal Beresford</title>
-<meta name="description" content="Two TI-84 quadratic formula programs to type in yourself: a 5-line first program, and one that gives exact answers like (-1+√(3)i)/2 instead of decimals." />
+<title>TI-84 quadratic formula program · Hal Beresford</title>
+<meta name="description" content="A five-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-program/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="TI-84 quadratic formula program, with exact answers" />
-<meta property="og:description" content="Two TI-84 quadratic formula programs to type in yourself: a 5-line first program, and one that gives exact answers like (-1+√(3)i)/2 instead of decimals." />
+<meta property="og:title" content="TI-84 quadratic formula program: your first program" />
+<meta property="og:description" content="A five-line TI-84 quadratic formula program to type in yourself, with every line explained. Gives complex roots in Real mode without changing your settings." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-program/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -38,8 +38,8 @@
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
       <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
-      <h1>A TI-84 quadratic formula program, with <em>exact answers</em></h1>
-      <p class="lede">Two programs to type into your own calculator: a short first program, then one that answers in radicals and fractions instead of decimals.</p>
+      <h1>Your first TI-84 program: <em>the quadratic formula</em></h1>
+      <p class="lede">Five lines to type into your own calculator, with every line explained.</p>
     </div>
   </header>
 
@@ -48,14 +48,13 @@
       <div class="marg"><span class="no">I.</span> Why type it in</div>
       <div class="col">
         <p>For a lot of students, a TI-84 program is the first program they ever write. Typing one in yourself, line by line, and watching it work teaches you two things at once: how the quadratic formula works, and how a program does exactly what you tell it to, nothing more.</p>
-        <p>Start with Level 1. It takes a few minutes. Level 2 gives answers in the form your teacher and your answer key use, like <code>(-2+√(6))/2</code>, and takes about fifteen.</p>
+        <p>This one is five lines and takes a few minutes to type. It works in either Real or a+bi mode and never changes your calculator's settings.</p>
       </div>
     </section>
-
     <section class="band">
-      <div class="marg"><span class="no">II.</span> Level 1: your first program</div>
+      <div class="marg"><span class="no">II.</span> The program</div>
       <div class="col">
-        <p>To start a program, press <code>PRGM</code>, arrow over to <code>NEW</code>, press <code>ENTER</code>, type the name <code>QUAD1</code>, and press <code>ENTER</code>. Then type each line below, pressing <code>ENTER</code> at the end of each one. The colons appear on their own.</p>
+        <p>Press <code>PRGM</code>, arrow over to <code>NEW</code>, press <code>ENTER</code>, type the name <code>QUAD1</code>, and press <code>ENTER</code>. Then type each line below, pressing <code>ENTER</code> at the end of each one. The colons appear on their own.</p>
 <pre class="prog">PROGRAM:QUAD1
 :ClrHome
 :Prompt A,B,C
@@ -68,144 +67,34 @@
           <li><code>Prompt A,B,C</code> asks for the three numbers in <i>ax</i>&sup2; + <i>bx</i> + <i>c</i> = 0.</li>
           <li><code>B²-4AC→D</code> works out the discriminant and stores it in <code>D</code>.</li>
           <li>The two <code>Disp</code> lines are the quadratic formula, once with + and once with &minus;.</li>
-          <li>The <code>+0i</code> is the trick. On its own, the square root of a negative number is an error in the calculator's usual Real mode. Adding 0<i>i</i> doesn't change the number, but it tells the calculator you're working with complex numbers, so it answers with <i>i</i> instead. The program works the same in either mode and never changes your settings. Type <i>i</i> with <code>2nd</code> and the decimal point.</li>
+          <li>The <code>+0i</code> is the trick. On its own, the square root of a negative number is an error in the calculator's usual Real mode. Adding 0<i>i</i> doesn't change the number, but it tells the calculator you're working with complex numbers, so it answers with <i>i</i> instead.</li>
         </ul>
         <p>To run it, press <code>PRGM</code>, choose <code>QUAD1</code>, and press <code>ENTER</code> twice. Try <code>A=1</code>, <code>B=2</code>, <code>C=-4</code>: you should see 1.236067977 and -3.236067977. Then try <code>A=1</code>, <code>B=2</code>, <code>C=5</code>: you should see -1+2<i>i</i> and -1-2<i>i</i>.</p>
+        <p>Want answers like &minus;1 + &radic;5 instead of 1.236067977? The <a href="/tutoring/resources/ti-84-quadratic-formula-exact-answers/">exact-answer version</a> is the next step.</p>
       </div>
     </section>
-
     <section class="band">
-      <div class="marg"><span class="no">III.</span> Level 2: exact answers</div>
-      <div class="col">
-        <p>A decimal like 1.236067977 is hard to check against an answer key that says &minus;1 + &radic;5. Level 2 gives the exact answer, fully simplified, including complex roots.</p>
-        <ul class="facts">
-          <li><span class="k">x&sup2;+2x&minus;4</span> <code>X=-1+√(5)</code> and <code>X=-1-√(5)</code></li>
-          <li><span class="k">3x&sup2;&minus;5</span> <code>X=√(15)/3</code> and <code>X=-√(15)/3</code></li>
-          <li><span class="k">2x&sup2;+4x&minus;1</span> <code>X=(-2+√(6))/2</code> and <code>X=(-2-√(6))/2</code></li>
-          <li><span class="k">6x&sup2;&minus;5x&minus;6</span> <code>X=3/2</code> and <code>X=-2/3</code></li>
-          <li><span class="k">x&sup2;+x+1</span> <code>X=(-1+√(3)i)/2</code> and <code>X=(-1-√(3)i)/2</code></li>
-        </ul>
-        <p>Name this one <code>QUAD2</code>. It is longer, mostly because of the lines that lay the answer out neatly on the screen.</p>
-<pre class="prog">PROGRAM:QUAD2
-:ClrHome
-:Prompt A,B,C
-:If not(A) or fPart(A) or fPart(B) or fPart(C)
-:Then
-:Disp &quot;A,B,C: WHOLE&quot;,&quot;NUMBERS, A≠0&quot;
-:Stop
-:End
-:B²-4AC→D
-:D&lt;0→I
-:abs(D)→D
-:int(√(D))→K
-:1→R
-:If K
-:Then
-:While fPart(D/K²)
-:K-1→K
-:End
-:D/K²→R
-:End
-:If R=1 and not(I)
-:Then
-:Disp &quot;X=&quot;,(-B+K)/(2A)►Frac,&quot;X=&quot;,(-B-K)/(2A)►Frac
-:Stop
-:End
-:gcd(K,abs(2A))→G
-:If B:gcd(G,abs(B))→G
-:-B/G→P
-:K/G→Q
-:2A/G→E
-:If E&lt;0
-:Then
-:-P→P
-:-E→E
-:End
-:ClrHome
-:For(Y,1,2)
-:Output(Y,1,&quot;X=&quot;)
-:3→X
-:If P and E≠1
-:Then
-:Output(Y,X,&quot;(&quot;)
-:X+1→X
-:End
-:If P
-:Then
-:Output(Y,X,P)
-:X+1+int(log(abs(P)))+(P&lt;0)→X
-:End
-:If P or Y=2
-:Then
-:Output(Y,X,sub(&quot;+-&quot;,Y,1))
-:X+1→X
-:End
-:If Q≠1
-:Then
-:Output(Y,X,Q)
-:X+1+int(log(Q))→X
-:End
-:If R≠1
-:Then
-:Output(Y,X,&quot;√(&quot;)
-:Output(Y,X+2,R)
-:X+3+int(log(R))→X
-:Output(Y,X,&quot;)&quot;)
-:X+1→X
-:End
-:If I
-:Then
-:Output(Y,X,&quot;i&quot;)
-:X+1→X
-:End
-:If E≠1
-:Then
-:If P
-:Then
-:Output(Y,X,&quot;)&quot;)
-:X+1→X
-:End
-:Output(Y,X,&quot;/&quot;)
-:Output(Y,X+1,E)
-:End
-:End</pre>
-        <p>How it works:</p>
-        <ul class="plain">
-          <li><b>Simplify the radical.</b> The <code>While</code> loop finds the largest perfect square inside the discriminant, so &radic;72 becomes 6&radic;2.</li>
-          <li><b>Whole-number answers.</b> If nothing is left under the radical, the roots are fractions, and <code>►Frac</code> shows them that way.</li>
-          <li><b>Reduce.</b> <code>gcd(</code> divides out any factor shared by every part, so (&minus;4 + 2&radic;6)/4 becomes (&minus;2 + &radic;6)/2.</li>
-          <li><b>Lay it out.</b> The <code>For(</code> loop writes each root on its own line with <code>Output(</code>, moving across the screen one piece at a time and skipping any 1s and 0s you wouldn't write by hand.</li>
-        </ul>
-        <p>Level 2 needs whole numbers for A, B, and C. Every answer fits on a TI-84 Plus CE screen. On the older black-and-white TI-84 Plus, a few long answers with large numbers run past the edge.</p>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="marg"><span class="no">IV.</span> Typing tips</div>
+      <div class="marg"><span class="no">III.</span> Typing tips</div>
       <div class="col">
         <ul class="facts">
           <li><span class="k">-B</span> Use the <code>(-)</code> key for a negative sign, not the minus key. This is the most common typo.</li>
           <li><span class="k">→</span> The <code>STO→</code> key</li>
-          <li><span class="k">Prompt, Disp</span> <code>PRGM</code>, then the <code>I/O</code> menu, along with <code>Output(</code> and <code>ClrHome</code></li>
-          <li><span class="k">If, Then</span> <code>PRGM</code>, then the <code>CTL</code> menu, along with <code>End</code>, <code>Stop</code>, <code>For(</code>, and <code>While</code></li>
-          <li><span class="k">&lt; and ≠</span> <code>2nd</code> <code>MATH</code> (the <code>TEST</code> menu). <code>and</code>, <code>or</code>, and <code>not(</code> are under <code>LOGIC</code> there.</li>
-          <li><span class="k">fPart(, gcd(</span> <code>MATH</code>, then the <code>NUM</code> menu, along with <code>abs(</code> and <code>int(</code>. <code>►Frac</code> is under <code>MATH</code>.</li>
-          <li><span class="k">sub(</span> The catalog: <code>2nd</code> <code>0</code></li>
+          <li><span class="k">² and √(</span> The <code>x²</code> key, and <code>2nd</code> <code>x²</code></li>
           <li><span class="k">i</span> <code>2nd</code> and the decimal point</li>
+          <li><span class="k">ClrHome</span> <code>PRGM</code>, then the <code>I/O</code> menu, along with <code>Prompt</code> and <code>Disp</code></li>
         </ul>
         <p>If you get an error, choose <code>Goto</code> and the calculator jumps to the line to fix.</p>
       </div>
     </section>
-
     <section class="band">
-      <div class="marg"><span class="no">V.</span> On tests</div>
+      <div class="marg"><span class="no">IV.</span> On tests</div>
       <div class="col">
         <p>Rules on programs vary. Check your teacher's policy and the current rules for your exam before relying on a program. Either way, know how to do it by hand: the program is a way to check your work, not to replace it.</p>
       </div>
     </section>
 
     <section class="band">
-      <div class="marg"><span class="no">VI.</span> Want help?</div>
+      <div class="marg"><span class="no">V.</span> Want help?</div>
       <div class="col">
         <p>I tutor algebra, precalculus, and ACT and SAT math, and I'm happy to help with calculator skills along the way.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->

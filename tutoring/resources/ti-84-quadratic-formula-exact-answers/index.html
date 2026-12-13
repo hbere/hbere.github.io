@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TI-84 quadratic formula program with exact answers · Hal Beresford</title>
+<meta name="description" content="A TI-84 quadratic formula program that answers in simplified radicals and fractions, like (-1+√(3)i)/2, instead of decimals. Every part explained." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-exact-answers/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="TI-84 quadratic formula program with exact answers" />
+<meta property="og:description" content="A TI-84 quadratic formula program that answers in simplified radicals and fractions, like (-1+√(3)i)/2, instead of decimals. Every part explained." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/ti-84-quadratic-formula-exact-answers/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="/site.css?v=7" />
+<style>
+  pre.prog { font-family: var(--f-mono); font-size: 0.95rem; line-height: 1.55; background: var(--paper-2, rgba(127,127,127,0.08)); border-left: 3px solid var(--contour); padding: 1rem 1.2rem; margin: 0 0 1.3rem; overflow-x: auto; max-width: 62ch; }
+  code { font-family: var(--f-mono); font-size: 0.92em; }
+  .band > .col > ol, .band > .col > ul.plain { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
+  .band > .col li { margin-bottom: 0.35rem; }
+  .cta { display: inline-block; margin-top: 0.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }
+  .cta .arw { color: var(--contour); margin-left: 0.35rem; }
+  .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
+  .roots { display: inline-block; vertical-align: top; }
+  .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>A TI-84 quadratic formula program with <em>exact answers</em></h1>
+      <p class="lede">Answers in simplified radicals and fractions, the way your answer key writes them.</p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <div class="marg"><span class="no">I.</span> What it does</div>
+      <div class="col">
+        <p>A decimal like 1.236067977 is hard to check against an answer key that says &minus;1 + &radic;5. This program gives the exact answer, fully simplified, including complex roots. If it's your first program, start with the <a href="/tutoring/resources/ti-84-quadratic-formula-program/">five-line version</a>.</p>
+        <ul class="facts">
+          <li><span class="k">x&sup2;+2x&minus;4</span> <span class="roots"><code>X=-1+√(5)</code><br /><code>X=-1-√(5)</code></span></li>
+          <li><span class="k">3x&sup2;&minus;5</span> <span class="roots"><code>X=√(15)/3</code><br /><code>X=-√(15)/3</code></span></li>
+          <li><span class="k">2x&sup2;+4x&minus;1</span> <span class="roots"><code>X=(-2+√(6))/2</code><br /><code>X=(-2-√(6))/2</code></span></li>
+          <li><span class="k">6x&sup2;&minus;5x&minus;6</span> <span class="roots"><code>3/2</code><br /><code>-2/3</code></span></li>
+          <li><span class="k">x&sup2;+x+1</span> <span class="roots"><code>X=(-1+√(3)i)/2</code><br /><code>X=(-1-√(3)i)/2</code></span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">II.</span> The program</div>
+      <div class="col">
+        <p>Press <code>PRGM</code>, arrow over to <code>NEW</code>, and name it <code>QUAD2</code>. It takes about ten minutes to type. A, B, and C must be whole numbers, and A can't be 0.</p>
+<pre class="prog">PROGRAM:QUAD2
+:Prompt A,B,C
+:B²-4AC→D
+:D&lt;0→I
+:abs(D)→D
+:max(1,int(√(D)))→K
+:While fPart(D/K²)
+:K-1→K
+:End
+:D/K²→R
+:If R≤1 and not(I)
+:Then
+:Disp (-B+√(D))/(2A)►Frac,(-B-√(D))/(2A)►Frac
+:Stop
+:End
+:gcd(K,abs(2A))→G
+:If B:gcd(G,abs(B))→G
+:If A&lt;0:-G→G
+:-B/G→P
+:2A/G→E
+:{P,abs(K/G),R,E}→L1
+:ClrHome
+:For(Y,1,2)
+:&quot;X=&quot;→Str1
+:If P and E≠1:&quot;X=(&quot;→Str1
+:If P:Str1+&quot;P&quot;→Str1
+:If P or Y=2:Str1+sub(&quot;+-&quot;,Y,1)→Str1
+:If L1(2)≠1:Str1+&quot;Q&quot;→Str1
+:If R≠1:Str1+&quot;√(R)&quot;→Str1
+:If I:Str1+&quot;i&quot;→Str1
+:If P and E≠1:Str1+&quot;)&quot;→Str1
+:If E≠1:Str1+&quot;/E&quot;→Str1
+:1→X
+:For(K,1,length(Str1))
+:sub(Str1,K,1)→Str2
+:inString(&quot;PQRE&quot;,Str2)→J
+:If J
+:Then
+:L1(J)→N
+:Output(Y,X,N)
+:X+1+int(log(abs(N)))+(N&lt;0)→X
+:Else
+:Output(Y,X,Str2)
+:X+1+(Str2=&quot;√(&quot;)→X
+:End
+:End
+:End</pre>
+        <p>How it works:</p>
+        <ul class="plain">
+          <li><b>Simplify the radical.</b> The <code>While</code> loop finds the largest perfect square inside the discriminant, so &radic;72 becomes 6&radic;2.</li>
+          <li><b>Fractions.</b> If nothing is left under the radical, the roots are fractions, and <code>►Frac</code> shows them that way.</li>
+          <li><b>Reduce.</b> <code>gcd(</code> divides out any factor shared by every part, so (&minus;4 + 2&radic;6)/4 becomes (&minus;2 + &radic;6)/2.</li>
+          <li><b>Build a pattern, then print it once.</b> For each root, the program builds a pattern in <code>Str1</code>, like <code>X=(P+√(R))/E</code>, leaving out anything you wouldn't write by hand, such as a 1 in front of a radical or a denominator of 1. Then one loop reads the pattern a piece at a time. It prints the letters P, Q, R, and E as their numbers from list <code>L1</code>, and everything else as it is.</li>
+        </ul>
+        <p>That last step is a programming idea called DRY: don't repeat yourself. The first draft of this program wrote the code for printing a number four times, once for each letter, and ran 82 lines. Writing it once inside a loop brought it down to 46.</p>
+        <p>It works in either Real or a+bi mode. Every answer fits on a TI-84 Plus CE screen. On the older black-and-white TI-84 Plus, a few long answers with large numbers run past the edge.</p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">III.</span> Typing tips</div>
+      <div class="col">
+        <ul class="facts">
+          <li><span class="k">-B</span> Use the <code>(-)</code> key for a negative sign, not the minus key.</li>
+          <li><span class="k">Letters in quotes</span> Use <code>ALPHA</code>. For <code>E</code>, use <code>ALPHA</code> <code>SIN</code>, not the <code>EE</code> key.</li>
+          <li><span class="k">Str1, Str2</span> <code>VARS</code>, then <code>String</code></li>
+          <li><span class="k">L1, { }</span> <code>2nd</code> <code>1</code>; braces are <code>2nd</code> <code>(</code> and <code>2nd</code> <code>)</code></li>
+          <li><span class="k">sub(, inString(, length(</span> The catalog: <code>2nd</code> <code>0</code></li>
+          <li><span class="k">max(, gcd(</span> <code>MATH</code>, then <code>NUM</code>, along with <code>abs(</code>, <code>int(</code>, and <code>fPart(</code>. <code>►Frac</code> is under <code>MATH</code>.</li>
+          <li><span class="k">≤ and ≠</span> <code>2nd</code> <code>MATH</code> (<code>TEST</code>). <code>and</code>, <code>or</code>, and <code>not(</code> are under <code>LOGIC</code> there.</li>
+          <li><span class="k">For(, While</span> <code>PRGM</code>, then <code>CTL</code>, along with <code>If</code>, <code>Then</code>, <code>Else</code>, <code>End</code>, and <code>Stop</code>. <code>Output(</code>, <code>ClrHome</code>, <code>Prompt</code>, and <code>Disp</code> are under <code>I/O</code>.</li>
+          <li><span class="k">i</span> <code>2nd</code> and the decimal point</li>
+        </ul>
+        <p>If you get an error, choose <code>Goto</code> and the calculator jumps to the line to fix.</p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="marg"><span class="no">IV.</span> On tests</div>
+      <div class="col">
+        <p>Rules on programs vary. Check your teacher's policy and the current rules for your exam before relying on a program. Either way, know how to do it by hand: the program is a way to check your work, not to replace it.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="marg"><span class="no">V.</span> Want help?</div>
+      <div class="col">
+        <p>I tutor algebra, precalculus, and ACT and SAT math, and I'm happy to help with calculator skills along the way.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">More about tutoring is on the <a href="/tutoring/">tutoring page</a>, and more free material is on the <a href="/tutoring/resources/">resources page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+</body>
+</html>
