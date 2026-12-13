@@ -189,7 +189,15 @@
   const status = h('p', { class: 'status', 'aria-live': 'polite' }, gCheck);
 
   const cTi = C.checkbox('ti', { label: 'Show TI-84 keystrokes' });
-  C.copyLink(C.buttons());
+  const actBar = C.buttons();
+  C.button('Reset', () => {
+    Object.assign(S, { P: 100, r: 4, t: 4, tu: 'y', n: '1', cont: false, zoom: true });
+    setTimeRange();
+    for (const k of ['P', 'r', 't', 'tu', 'n', 'cont']) if (C.inputs[k]) C.inputs[k].sync();
+    shown = 0;
+    C.changed();
+  }, actBar);
+  C.copyLink(actBar);
 
   /* ---------- figures ---------- */
   const F = {};
@@ -209,7 +217,7 @@
   const scSvg = svgEl('svg', { viewBox: '0 0 560 270', class: 'plot', role: 'img' }, F.sc);
   const zoomLab = h('label', { class: 'check' }, F.sc); const zoomBox = h('input', { type: 'checkbox' }, zoomLab); h('span', null, zoomLab, 'Zoom in on the interest (the axis starts near the starting amount instead of at 0)');
   zoomBox.addEventListener('change', () => { S.zoom = zoomBox.checked; C.changed(); });
-  h('div', { class: 'legend' }, F.sc).innerHTML = `<span><span class="swatch sw bg1"></span>starting amount ${v('P')}</span><span><span class="swatch sw bg3"></span>simple interest (the same every year)</span><span><span class="swatch sw bg2"></span>interest on interest (compound only)</span>`;
+  h('div', { class: 'legend' }, F.sc).innerHTML = `<span><span class="swatch sw bg1"></span>starting amount ${v('P')}</span><span><span class="swatch sw bg3"></span>simple interest (same every year)</span><span><span class="swatch sw bg2"></span>interest on interest (compound only)</span>`;
   let shown = 0, scRows = [];
   F.sc.appendChild(zoomLab); // the legend sits directly below the graph (Hal, 2026-12-13)
   function announce() { stepSay.textContent = shown === 0 ? 'Back to the start.' : `Year ${fmt(scRows[shown - 1].t, 4)} filled in.`; }
