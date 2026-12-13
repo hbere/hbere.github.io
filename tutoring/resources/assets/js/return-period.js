@@ -31,7 +31,7 @@
   h('p', { class: 'cap gtitle' }, poisFig, 'Simulated versus expected share of timelines by number of floods');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
   h('div', { class: 'legend' }, poisFig).innerHTML = '<span>bars: simulated, 1,000 timelines</span><span>dots: expected, e<sup>−νt</sup>(νt)<sup>k</sup>/k!, where k is the number of floods</span>';
-  h('p', { class: 'cap gtitle' }, poisFig, 'Chance of no flood yet, by years from now');
+  h('p', { class: 'cap gtitle' }, poisFig, 'Chance of no flood yet over the years ahead');
   const pW = new Plot(poisFig, { width: 560, height: 236, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 42 }, label: 'Exponential survival curve and the same curve after surviving s' });
   const wLeg = h('div', { class: 'legend' }, poisFig);
 
