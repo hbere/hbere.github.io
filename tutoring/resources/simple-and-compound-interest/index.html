@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Simple and compound interest, step by step · Hal Beresford</title>
-<meta name="description" content="Simple and compound interest year by year: how often it compounds, how long it takes to double (and the Rule of 72), and practice questions with worked steps." />
+<meta name="description" content="Simple and compound interest year by year: how often it compounds, and how long it takes to double (and the Rule of 72)." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Simple and compound interest, step by step" />
-<meta property="og:description" content="Simple and compound interest year by year: how often it compounds, how long it takes to double (and the Rule of 72), and practice questions with worked steps." />
+<meta property="og:description" content="Simple and compound interest year by year: how often it compounds, and how long it takes to double (and the Rule of 72)." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/simple-and-compound-interest/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -56,7 +56,6 @@
     <button type="button" data-mode="sc">1. Simple vs compound</button>
     <button type="button" data-mode="often">2. How often?</button>
     <button type="button" data-mode="double">3. How long to double?</button>
-    <button type="button" data-mode="check">4. Practice</button>
   </div>
   <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
@@ -82,13 +81,8 @@
       <li>Turn on continuous compounding. How much more than daily is it, for 1,000 over one year?</li>
       <li>Raise the rate to 12% and the time to 10 years. Does how-often matter more now? Why?</li>
     </ul>
-    <ul data-notes="check" hidden>
-      <li>Do the problem on paper first, then type your answer. Within 0.005 counts as right.</li>
-      <li>If you get it wrong, read the steps and find the first line where your work is different.</li>
-      <li>Change the settings on another tab and come back: the questions use those numbers.</li>
-    </ul>
     <ul data-notes="double" hidden>
-      <li>At 10% compounded yearly, how many whole years until 100 doubles? Find 194.87 and 214.36 in the table.</li>
+      <li>Set the rate to 10%. What does the Rule of 72 say, and what is the exact answer?</li>
       <li>Check the Rule of 72 at 6%: 72 ÷ 6 = 12 years. How close is the exact answer?</li>
       <li>Simple interest at 4% doubles in 1 ÷ 0.04 = 25 years. How long does compound take?</li>
     </ul>
@@ -123,11 +117,7 @@
   var hints = {
     sc: 'The two kinds side by side, one year at a time.',
     often: 'Yearly, monthly, daily or continuous: how much does compounding more often add?',
-    change: 'Increases, decreases, discounts and tax, each as a multiplier.',
-    check: 'Practice questions on the numbers from the other tabs, with worked steps.',
-    long: 'Decades on one graph: why simple is a straight line and compound curves up.',
-    double: 'How long until the balance doubles, and how good the Rule of 72 is.',
-    which: 'Two offers compared: which one ends up ahead, and when.'
+    double: 'How long until the balance doubles, and how close the Rule of 72 comes.'
   };
   var out = document.getElementById('modehint');
   function show() {

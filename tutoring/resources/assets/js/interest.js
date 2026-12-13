@@ -236,10 +236,10 @@
   const lrTable = h('table', { class: 'engtable' }, h('div', { class: 'tscroll' }, F.long));
 
   // 6. doubling
-  const dbEq = h('div', { class: 'eq small-eq' }, F.double);
-  const dbTable = h('table', { class: 'engtable' }, h('div', { class: 'tscroll' }, F.double));
-  h('p', { class: 'cap' }, F.double, 'The Rule of 72 at other rates (same compounding):');
-  const dbRule = h('table', { class: 'engtable' }, h('div', { class: 'tscroll' }, F.double));
+  const dbHead = h('p', { class: 'ofsay dbhead' }, F.double);
+  const dbEq = h('ul', { class: 'dblines' }, F.double);
+  const dbRule = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.double));
+  const dbSay = h('p', { class: 'ofcalc' }, F.double);
 
   // 7. which is better
   const wbOut = h('div', { class: 'steps-box' }, F.which);
@@ -635,26 +635,19 @@
   /* ---------- tab 6: doubling time ---------- */
   function renderDouble() {
     const P = S.P, r = rd(), n = S.n;
-    if (r <= 0) { dbEq.innerHTML = 'At 0% the money never doubles. Raise the rate.'; dbTable.innerHTML = ''; dbRule.innerHTML = ''; return; }
-    const d = M.doubling(r, n), g = M.growth(r, n, 1);
-    dbEq.innerHTML = `Rule of 72: years to double ≈ 72 ÷ (the rate in percent) = 72 ÷ ${fmt(S.r, 4)} = <b>${fmt(d.rule72, 2)} years</b><br>`
-      + `Exact (compounded ${M.freqName(n)}): solve ${M.dec(g, 8)}<sup>${v('t')}</sup> = 2: ${v('t')} = ln 2 ÷ ln ${M.dec(g, 8)} = <b>${fmt(d.exact, 2)} years</b><br>`
-      + `Simple interest doubles when ${v('r')}${v('t')} = 1: ${v('t')} = 1 ÷ ${M.dec(r)} = ${fmt(d.simple, 2)} years`
-      + tiLine(`ln(2)/ln(${M.dec(g, 8)}) ENTER`) + tiLine(`72/${fmt(S.r, 4)} ENTER`);
-    const rows = [];
-    for (let k = 0; k <= Math.min(d.firstYear, 200); k++) {
-      const A = M.compoundA(P, r, k, n), done = A >= 2 * P - 1e-9;
-      if (d.firstYear > 12 && k > 3 && k < d.firstYear - 3) { if (k === 4) rows.push('<tr><td>…</td><td></td><td></td></tr>'); continue; }
-      rows.push(`<tr class="${done ? 'mine' : ''}"><td>${k}</td><td>${m2(A)}</td><td>${done ? 'doubled (2 × ' + amt(P) + ' = ' + m2(2 * P) + ')' : 'not yet'}</td></tr>`);
-    }
-    dbTable.innerHTML = `<caption class="small">${$(P)} compounded ${M.freqName(n)} at ${fmt(S.r, 4)}%: it first reaches double at the end of year ${d.firstYear}.</caption><thead><tr><th>Year</th><th>Balance</th><th>Double yet?</th></tr></thead><tbody>${rows.join('')}</tbody>`;
-    const rates = [1, 2, 3, 4, 6, 8, 9, 10, 12, 18, 24];
+    if (r <= 0) { dbHead.textContent = 'At 0% the balance never doubles. Raise the rate.'; dbEq.innerHTML = ''; dbRule.innerHTML = ''; dbSay.textContent = ''; return; }
+    const d = M.doubling(r, n), g = M.growth(r, n, 1), how = n === '1' ? '' : ` compounded ${M.freqName(n)}`;
+    dbHead.textContent = `At ${fmt(S.r, 4)}%${how}, ${amt(P)} doubles in about ${fmt(Math.round(d.exact), 0)} years.`;
+    dbEq.innerHTML = `<li><b>Rule of 72:</b> 72 ÷ ${fmt(S.r, 4)} = ${fmt(d.rule72, 2)} years${tiLine(`72/${fmt(S.r, 4)} ENTER`)}</li>`
+      + `<li><b>Exact:</b> ${M.dec(g, 8)}<sup>${v('t')}</sup> = 2, so ${v('t')} = ln 2 ÷ ln ${M.dec(g, 8)} = ${fmt(d.exact, 2)} years${tiLine(`ln(2)/ln(${M.dec(g, 8)}) ENTER`)}</li>`;
+    const rates = [2, 4, 6, 8, 12];
     if (!rates.includes(S.r)) rates.push(S.r);
     rates.sort((a, b) => a - b);
-    dbRule.innerHTML = `<thead><tr><th>Rate</th><th>72 ÷ rate</th><th>Exact</th><th>Off by</th></tr></thead><tbody>${rates.map((R) => {
+    dbRule.innerHTML = `<thead><tr><th>Rate</th><th>Rule of 72</th><th>Exact</th></tr></thead><tbody>${rates.map((R) => {
       const e = M.doubling(R / 100, n);
-      return `<tr class="${R === S.r ? 'mine' : ''}"><td>${fmt(R, 4)}%</td><td>${fmt(e.rule72, 2)}</td><td>${fmt(e.exact, 2)}</td><td>${fmt(e.rule72 - e.exact, 2)}</td></tr>`;
+      return `<tr class="${R === S.r ? 'mine' : ''}"><td>${fmt(R, 4)}%</td><td>${fmt(e.rule72, 1)}</td><td>${e.exact.toFixed(1)}</td></tr>`;
     }).join('')}</tbody>`;
+    dbSay.textContent = 'The Rule of 72 is close for everyday rates.';
   }
 
   /* ---------- tab 7: which is better? ---------- */
