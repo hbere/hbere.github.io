@@ -57,13 +57,12 @@
     <section class="band wide">
       <div class="marg"><span class="no">II.</span> Try it</div>
       <div class="col">
-        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one random history</b> to see one possible run of years. <b>2. Random Events Over Time</b> shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
+        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one random history</b> to see one possible run of years. <b>2. How Many Random Events, and When</b> shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
         <div class="app ">
 <div class="modes" role="group" aria-label="Choose a picture">
-    <button type="button" id="m-ret" class="primary" aria-pressed="true">1. Flood Risk Over Many Years</button>
-    <button type="button" id="m-pois" aria-pressed="false">2. Random Events Over Time</button>
+    <button type="button" id="m-ret" class="primary" aria-pressed="true">1. Chance of a Flood Over Many Years</button>
+    <button type="button" id="m-pois" aria-pressed="false">2. How Many Random Events, and When</button>
   </div>
-  <p class="modehint" id="modehint" aria-live="polite"></p>
   <div class="workspace">
     <div class="figure" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Controls"></aside>
@@ -112,18 +111,5 @@
 <script src="../assets/js/controls.js"></script>
 <script src="../assets/js/engmath.js"></script>
 <script src="../assets/js/return-period.js"></script>
-<script>
-/* One question under the two buttons saying what the chosen view answers (Hal, 2026-12-13). */
-(function () {
-  var out = document.getElementById('modehint'), ret = document.getElementById('m-ret');
-  function show() {
-    out.textContent = ret.getAttribute('aria-pressed') === 'true'
-      ? 'What are the chances of at least one flood in n years?'
-      : 'How many events happen in t years, and how long until the next one?';
-  }
-  document.querySelector('.modes').addEventListener('click', function () { setTimeout(show, 0); });
-  setTimeout(show, 0);
-})();
-</script>
 </body>
 </html>
