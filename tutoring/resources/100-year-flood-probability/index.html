@@ -57,11 +57,11 @@
     <section class="band wide">
       <div class="marg"><span class="no">II.</span> Try it</div>
       <div class="col">
-        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one random history</b> to see one possible run of years. <b>2. How Many Random Events, and When</b> shows the same idea for any events that arrive at a steady average rate (the Poisson model).</p>
+        <p class="start"><b>Start here:</b> move the two sliders and watch the curve, which shows the chance of at least one flood. Press <b>Simulate one random history</b> to see one possible run of years. <b>2. How Many Floods and When</b> shows floods as random arrivals at a steady average rate (the Poisson model).</p>
         <div class="app ">
 <div class="modes" role="group" aria-label="Choose a picture">
-    <button type="button" id="m-ret" class="primary" aria-pressed="true">1. Chance of a Flood Over Many Years</button>
-    <button type="button" id="m-pois" aria-pressed="false">2. How Many Random Events, and When</button>
+    <button type="button" id="m-ret" class="primary" aria-pressed="true">1. Chance of at Least One Flood</button>
+    <button type="button" id="m-pois" aria-pressed="false">2. How Many Floods and When</button>
   </div>
   <div class="workspace">
     <div class="figure" id="fig"></div>
@@ -81,10 +81,10 @@
       <li>A culvert (a pipe under a road) has to last 50 years with at most a 10% chance of flooding over. How rare a flood should it be built for? Check the last line of the readout.</li>
     </ul>
     <ul class="qs" id="notes-pois" hidden>
-      <li>Set the average to 0.04 events per year: one every 25 years, on average. Over 50 years you'd expect 2. What share of the timelines have none at all? Compare with e<sup>&minus;2</sup> &asymp; 0.135.</li>
-      <li>Find two events close together on one timeline. Does &ldquo;one every 25 years&rdquo; mean evenly spaced?</li>
-      <li>Move the <b>Years already passed</b> slider. The curve keeps the same shape. If failures happen at a steady rate, does an old pump have less life left than a new one?</li>
-      <li>Change the number of years from 1 to 10 without changing the average. How does the expected number of events change, and why?</li>
+      <li>Set the average to 0.04 floods per year: one every 25 years, on average. Over 50 years you'd expect 2. What share of the timelines have none at all? Compare with e<sup>&minus;2</sup> &asymp; 0.135.</li>
+      <li>Find two floods close together on one timeline. Does &ldquo;one every 25 years&rdquo; mean evenly spaced?</li>
+      <li>Move the <b>Years already passed</b> slider. The curve keeps the same shape. After a long quiet spell, is a flood &ldquo;due&rdquo;?</li>
+      <li>Change the number of years from 1 to 10 without changing the average. How does the expected number of floods change, and why?</li>
     </ul>
       </div>
     </section>

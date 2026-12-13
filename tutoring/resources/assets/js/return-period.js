@@ -18,6 +18,7 @@
   const stripCap = h('p', { class: 'cap' }, retFig);
   const strip = E('svg', { viewBox: '0 0 560 120', class: 'plot', role: 'img', 'aria-label': 'One box per year' }, retFig);
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg3"></span>no flood that year</span><span><span class="swatch bg2"></span>a flood that year</span>';
+  retFig.insertBefore(stripCap, retFig.querySelector('.legend').nextSibling);
   h('p', { class: 'cap gtitle' }, retFig, 'The chance of at least one flood, by number of years');
   const pC = new Plot(retFig, { width: 560, height: 260, xmin: 0, xmax: 200, ymin: 0, ymax: 1.15, yStep: 0.2, pad: { l: 40, r: 14, t: 12, b: 26 }, label: 'Chance of at least one flood against the number of years' });
   h('div', { class: 'legend' }, retFig).innerHTML = '<span><span class="swatch bg1"></span>1 − (1 − 1/T)ⁿ</span><span><span class="swatch bgm"></span>quick guess n/T (dashed)</span>';
@@ -25,10 +26,10 @@
   /* ---------- figure: Poisson process ---------- */
   const poisFig = h('div', { class: 'figure' }, fig);
   const tlCap = h('p', { class: 'cap' }, poisFig);
-  const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with events marked' }, poisFig);
-  h('p', { class: 'cap gtitle' }, poisFig, 'How many events in t years: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
+  const tl = E('svg', { viewBox: '0 0 560 400', class: 'plot', role: 'img', 'aria-label': 'Thirty random timelines with floods marked' }, poisFig);
+  h('p', { class: 'cap gtitle' }, poisFig, 'How many floods in t years: share of the 1,000 timelines (bars) and the Poisson probability e^(−νt)(νt)^k/k! (dots)');
   const pH = new Plot(poisFig, { width: 560, height: 220, xmin: -0.6, xmax: 8.6, ymin: 0, ymax: 1, xStep: 1, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Counts per window against the Poisson probabilities' });
-  h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next event: P(T > u) = e^(−νu) from new (blue), and the wait after s quiet years (orange, dashed)');
+  h('p', { class: 'cap gtitle' }, poisFig, 'Waiting time to the next flood: P(T > u) = e^(−νu) from new (blue), and the wait after s quiet years (orange, dashed)');
   const pW = new Plot(poisFig, { width: 560, height: 220, xmin: 0, xmax: 100, ymin: 0, ymax: 1.1, yStep: 0.2, pad: { l: 40, r: 12, t: 12, b: 26 }, label: 'Exponential survival curve and the same curve after surviving s' });
 
   /* ---------- controls ---------- */
@@ -43,9 +44,9 @@
 
   const poisBox = C.block('poisbox');
   const eqP = C.block('eq small-eq', poisFig);
-  C.slider('nu', { label: 'Average events per year, ν', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
+  C.slider('nu', { label: 'Average floods per year, ν', min: 0.005, max: 0.5, step: 0.005 }, poisBox);
   C.slider('t', { label: 'Number of years, t', min: 1, max: 100, step: 1 }, poisBox);
-  const sS = C.slider('s', { label: 'Years already passed with no event, s', min: 0, max: 100, step: 1 }, poisBox);
+  const sS = C.slider('s', { label: 'Years already passed with no flood, s', min: 0, max: 100, step: 1 }, poisBox);
   const bP = C.buttons(poisBox);
   C.button('New random timelines', () => C.set('seed', C.state.seed + 1), bP, 'primary');
   C.button('Reset', () => { const m = C.state.mode; Object.assign(C.state, C.defaults, { mode: m }); for (const k in C.inputs) C.inputs[k].sync(); C.changed(); }, bP);
@@ -157,7 +158,7 @@
       E('line', { x1: X(v), x2: X(v), y1: yAx, y2: yAx + 4, class: 'axis' }, tl);
       txt(tl, X(v), yAx + 18, fmt(v), 'tick', v === 0 ? 'start' : 'middle').setAttribute('class', 'tick');
     }
-    tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long. A tick is an event, and a green row has none. Expected events per timeline: νt = ${fmt(mu, 3)}.`;
+    tlCap.textContent = `The first ${NDRAW} of ${NSIM.toLocaleString('en-US')} random timelines, each ${fmt(t)} years long. A tick is a flood, and a green row has none. Expected floods per timeline: νt = ${fmt(mu, 3)}.`;
 
     // counts against the Poisson pmf
     const kmax = Math.max(4, Math.ceil(mu + 4 * Math.sqrt(mu)));
@@ -187,14 +188,14 @@
       pW.text(s.s, 1.04, `after ${fmt(s.s)} quiet years`, 'label lab2', { anchor: pW.sx(s.s) > pW.R - 160 ? 'end' : 'start', dx: pW.sx(s.s) > pW.R - 160 ? -4 : 4 });
     }
 
-    eqP.innerHTML = `P(no event in t) = e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`;
+    eqP.innerHTML = `P(no flood in t) = e<sup>−νt</sup> = e<sup>−${fmt(nu, 3)}·${fmt(t)}</sup> = e<sup>−${fmt(mu, 3)}</sup> = ${sig(pNone)}`;
     outP.set([
-      ['Expected number of events, νt', fmt(mu, 3)],
+      ['Expected number of floods, νt', fmt(mu, 3)],
       ['Chance of none, e<sup>−νt</sup>', sig(pNone)],
       ['Simulated timelines with none', `${none} / ${NSIM.toLocaleString('en-US')} = ${sig(none / NSIM)}`],
       ['Chance of at least one', sig(1 - pNone)],
       ['Chance of two or more', sig(1 - pNone * (1 + mu))],
-      ['Average years between events, 1/ν', fmt(1 / nu, 1)],
+      ['Average years between floods, 1/ν', fmt(1 / nu, 1)],
       ['Chance of none in the next t years, after s quiet years', sig(Math.exp(-nu * (s.s + t)) / Math.exp(-nu * s.s))],
     ]);
   }
