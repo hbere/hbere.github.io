@@ -214,8 +214,8 @@
   function announce() { stepSay.textContent = shown === 0 ? 'Back to the start.' : `Year ${fmt(scRows[shown - 1].t, 4)} filled in.`; }
 
   // 2. how often
-  const ofEq = h('div', { class: 'eq small-eq' }, F.often);
   const ofTable = h('table', { class: 'engtable oftable' }, h('div', { class: 'tscroll' }, F.often));
+  const ofEq = h('div', { class: 'eq small-eq' }, F.often);
   const ofCalc = h('p', { class: 'ofcalc' }, F.often);
   const ofSay = h('p', { class: 'ofsay' }, F.often);
 
