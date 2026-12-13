@@ -86,7 +86,7 @@
       E('rect', { x: x0, y: y0, width: bw - gap, height: sl, class: 'f2' }, strip);
     }
     txt(strip, 10, H - 8, `${n} year${n > 1 ? 's' : ''}; this history: ${k} flood${k === 1 ? '' : 's'}`, 'labf');
-    stripCap.textContent = `Each box is one year. Every year has the same chance of a flood, 1/T = ${sig(p)}, whatever happened before.`;
+    stripCap.textContent = `Each box is one year of a simulated history; a filled box is a year with a flood. The chance of a flood is 1/T = ${sig(p)} every year, no matter what happened in earlier years.`;
 
     // the curve against n
     const nmax = Math.min(Math.max(2.2 * T, 1.3 * n, 10), 1100);

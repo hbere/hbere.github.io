@@ -35,7 +35,7 @@
   ctl.button('Draw 1 sample', () => more(1), bar, 'primary');
   ctl.button('Draw 20', () => more(20), bar);
   ctl.button('Draw 100', () => more(100), bar);
-  ctl.button('Clear', () => { shown = []; total = 0; missed = 0; draw(); }, bar);
+  ctl.button('Reset', () => { Object.assign(ctl.state, ctl.defaults); for (const k in ctl.inputs) ctl.inputs[k].sync(); ctl.changed(); }, bar);
   const ro = Explorer.readout(panel);
   const say = h('p', { class: 'small', 'aria-live': 'polite' }, panel);
   ctl.copyLink();
