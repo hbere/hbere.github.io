@@ -38,7 +38,7 @@
   const left = h('div', null, fig), right = h('div', null, fig);
   const R = 1.45;
   const circ = new Plot(left, { width: 420, height: 420, xmin: -R, xmax: R, ymin: -R, ymax: R, pad: { l: 14, r: 14, t: 14, b: 14 },
-    xTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], yTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], label: 'Unit circle. Drag to change the angle.' });
+    xTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], yTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], label: 'Unit circle. Drag the point P, or tap the circle, to change the angle.' });
   /* The graphs share the circle's height (420) and y range (±R with 14 px pads), so with the two side by side
      (explorer.css, .figure.uc) a height on the circle is the same height on the graphs. */
   const wave = new Plot(right, { width: 672, height: 420, xmin: -0.15, xmax: 2 * PI + 0.15, ymin: -R, ymax: R, pad: { l: 40, r: 14, t: 14, b: 14 },
@@ -66,14 +66,44 @@
 
   let lastSnap = C.state.snap, lastUnits = null;
 
-  circ.onDrag((p) => {
+  function setFromCircle(p) {
     let d = Math.atan2(p.y, p.x) * 180 / PI;
     if (d < 0) d += 360;
     const step = C.state.snap ? 15 : 1;
     d = Math.round(d / step) * step;
     if (d === 360 && C.state.deg < 180) d = 0;
     if (d !== C.state.deg) C.set('deg', d);
-  });
+  }
+
+  /* The circle. A mouse or pen sets θ on press and drags anywhere. A touch drags only when it starts within
+     GRAB_PX screen pixels of P, so a swipe anywhere else on the circle scrolls the page, and a tap (a touch that
+     ends without scrolling) jumps θ to where you tapped. The circle is touch-action: manipulation (explorer.css),
+     and a touch that starts on P cancels the scroll in touchstart, which works in every browser. */
+  (function () {
+    const svg = circ.svg, GRAB_PX = 26;
+    let down = false, tap = false;
+    function nearP(pt) {
+      const t = rad(C.state.deg), r = svg.getBoundingClientRect();
+      const k = r.width / circ.W;
+      const dx = (circ.sx(Math.cos(t)) - circ.sx(pt.x)) * k, dy = (circ.sy(Math.sin(t)) - circ.sy(pt.y)) * k;
+      return Math.hypot(dx, dy) <= GRAB_PX;
+    }
+    svg.classList.add('circlepick');
+    svg.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      if (e.touches.length === 1 && nearP(circ.toData(t))) e.preventDefault();
+    }, { passive: false });
+    svg.addEventListener('pointerdown', (e) => {
+      const p = circ.toData(e);
+      if (e.pointerType === 'touch' && !nearP(p)) { tap = true; return; }
+      down = true;
+      try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ }
+      setFromCircle(p);
+    });
+    svg.addEventListener('pointermove', (e) => { if (down) setFromCircle(circ.toData(e)); });
+    svg.addEventListener('pointerup', (e) => { if (tap) setFromCircle(circ.toData(e)); down = false; tap = false; });
+    svg.addEventListener('pointercancel', () => { down = false; tap = false; });
+  })();
 
   /* Click or drag along the graphs to set θ. A touch that moves up or down still scrolls the page
      (touch-action: pan-y in explorer.css), so a phone can scroll past the graphs and scrub them sideways. */

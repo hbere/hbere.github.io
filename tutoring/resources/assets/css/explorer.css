@@ -456,6 +456,12 @@ main.concept { max-width: 900px; }
 .figure.uc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
 .figure.uc .plot .tick { paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3px; stroke-linejoin: round; }
 .plot.wavepick { cursor: pointer; touch-action: pan-y; }
+.plot.circlepick { cursor: pointer; }
+.trifig { margin: 12px 0 16px; }
+.trifig .trisvg { max-width: 520px; }
+.trifig .trisvg .label { font-size: 15px; }
+.trifig .trisvg .ra { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.trifig figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
 @media (min-width: 640px) {
   .workspace:has(> .figure.uc) > .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
   .workspace:has(> .figure.uc) > .panel > .readout { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
