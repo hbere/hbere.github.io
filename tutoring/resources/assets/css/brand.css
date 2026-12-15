@@ -33,6 +33,10 @@
 .gq-h { font-weight: 600; margin: 1.2rem 0 0.3rem; }
 .app .gtitle { font-size: 0.95rem; font-weight: 600; color: var(--fg); margin-top: 1.2rem; }
 .app .eq.small-eq { font-size: 0.85rem; }
+/* The conditions page's figures (Hal, 2026-12-15): the title reads as a heading, like the home page's card titles,
+   and the explanation under each figure is body-sized, not fine print. */
+.cfig .figtitle { font-family: var(--f-disp); font-variation-settings: "opsz" 20, "SOFT" 20; font-weight: 600; font-size: 1.22rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 0.4rem; }
+.cfig + .small { font-size: 0.95rem; line-height: 1.55; }
 .app .ofsay { margin: 0 0 1rem; }
 .app .inttable .sub, .app .inttable caption { display: none; }
 .app .buttons > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status note for screen readers only */ /* one calculation per cell (Hal, 2026-12-13) */
