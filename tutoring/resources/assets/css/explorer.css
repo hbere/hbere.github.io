@@ -384,3 +384,23 @@ details.exsubj ul { margin-top: 8px; }
 .hovermark line { stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1; stroke-dasharray: 3 3; }
 .hovermark rect { fill: none; stroke: var(--fg); stroke-opacity: 0.85; stroke-width: 1.5; }
 .hovermark circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
+
+/* Concept pages (explore/conditions.html): a reading page with a table, worked practice, and folded answers. */
+main.concept { max-width: 900px; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ctable { min-width: 620px; }
+.ctable td:first-child { white-space: nowrap; }
+.practice .prob { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 4px 14px 10px; margin-bottom: 10px; max-width: 75ch; }
+.practice details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.practice code, .concept .notes code { font: 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+.nw { white-space: nowrap; }
+/* On a phone each condition becomes a card, with the column name above each cell. */
+@media (max-width: 640px) {
+  .ctable { min-width: 0; }
+  .ctable thead { display: none; }
+  .ctable tr, .ctable td { display: block; }
+  .ctable tr { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-bottom: 10px; padding: 6px 4px; }
+  .ctable td { border-bottom: 0; padding: 4px 8px; }
+  .ctable td:first-child { font-size: 1.05rem; }
+  .ctable td:not(:first-child)::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+}
