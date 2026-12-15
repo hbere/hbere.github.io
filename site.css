@@ -77,12 +77,16 @@
     text-transform: uppercase; color: var(--ink-2); line-height: 1.7; padding-top: 0.5rem;
   }
   .marg .no { display: block; color: var(--ochre); }
+  h2.marg { margin: 0; font-weight: 400; }
+  /* resource pages: who made it, and the way to tutoring, right under the intro */
+  .byline { margin: 1rem 0 0; font-size: 0.95rem; color: var(--ink-2); max-width: 52ch; }
+  .byline a { color: inherit; font-weight: 600; text-decoration-color: var(--contour); white-space: nowrap; }
   .band > .col > p { margin: 0 0 1.1rem; max-width: 62ch; }
   .band > .col > p:last-child { margin-bottom: 0; }
   .col b { font-weight: 600; }
   .dim { color: var(--ink-2); }
   @media (max-width: 48rem) {
-    .band { grid-template-columns: 1fr; gap: 0.9rem; }
+    .band { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
     .marg { padding-top: 0; }
   }
 

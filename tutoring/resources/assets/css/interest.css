@@ -62,7 +62,6 @@
 .intpage .letters dd { margin: 0; color: var(--muted); }
 .intpage .modes button { font-weight: 600; }
 @media (max-width: 860px) {
-  .intpage .panel { order: -1; }
 }
 @media (max-width: 600px) {
   .intpage .hrow { grid-template-columns: minmax(0, 1fr) auto; }

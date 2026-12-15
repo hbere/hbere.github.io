@@ -24,12 +24,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-<link rel="stylesheet" href="/site.css?v=7" />
+<link rel="stylesheet" href="/site.css?v=8" />
 <style>
   .cta { display: inline-block; margin-top: 1.6rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }
   .cta .arw { color: var(--contour); margin-left: 0.35rem; }
   .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
   @media (max-width: 30rem) { .cta { font-size: 0.9rem; padding: 0.8rem 1rem; white-space: nowrap; } }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+  .ctas .cta { margin-top: 0; }
+  .cta.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .cta.alt:hover, .cta.alt:focus-visible { background: var(--contour-dp); color: var(--paper); box-shadow: none; }
   .phone { margin-top: 0.9rem; font-size: 0.95rem; }
   .phone a { color: inherit; font-weight: 600; text-decoration-color: var(--contour); }
   .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
@@ -42,14 +46,17 @@
       <p class="survey"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> Learning &amp; Coaching</p>
       <h1>Tutoring in math, statistics, French, and <em>test prep</em></h1>
       <p class="lede">One-on-one for students and professionals, online worldwide and in Pasadena. Now accepting new students.</p>
-      <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
-      <p class="phone">Or call or text <a href="tel:+16264600314">(626) 460-0314</a>. I reply within one business day.</p>
+      <div class="ctas">
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <a class="cta alt" href="tel:+16264600314">Call or text (626) 460-0314</a>
+      </div>
+      <p class="phone">I reply within one business day.</p>
     </div>
   </header>
 
   <main class="doc">
     <section class="band">
-      <div class="marg"><span class="no">I.</span> Teaching</div>
+      <h2 class="marg"><span class="no">I.</span> Teaching</h2>
       <div class="col">
         <p>I help students understand, not just memorize. I've taught high school math, led GRE classes for Kaplan, worked as a statistics teaching assistant at Duke University, tutored in Carleton College's math skills center, and trained more than 300 colleagues in SQL and Power BI. My students have ranged from elementary schoolers to adults, in classrooms and one-on-one. Read more about me on <a href="https://www.linkedin.com/in/halberesford/">LinkedIn</a>.</p>
         <ul class="facts">
@@ -62,7 +69,7 @@
     </section>
 
     <section class="band">
-      <div class="marg"><span class="no">II.</span> Subjects</div>
+      <h2 class="marg"><span class="no">II.</span> Subjects</h2>
       <div class="col">
         <ul class="facts">
           <li><span class="k">Math</span> Pre-algebra through calculus, finite math, and discrete math</li>
@@ -79,14 +86,14 @@
     </section>
 
     <section class="band">
-      <div class="marg"><span class="no">III.</span> Book a lesson</div>
+      <h2 class="marg"><span class="no">III.</span> Book a lesson</h2>
       <div class="col">
         <p>Email <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">tutoring@halberesford.com</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626) 460-0314</a> for rates and availability. It helps to include the course or topics of interest, your priorities and timeline, and whether you'd like to meet in person or online. I reply within one business day.</p>
       </div>
     </section>
 
     <section class="band">
-      <div class="marg"><span class="no">IV.</span> For teachers and counselors</div>
+      <h2 class="marg"><span class="no">IV.</span> For teachers and counselors</h2>
       <div class="col">
         <p>If you know a student who could use help, ask the family to mention your name when they write to <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">tutoring@halberesford.com</a><!--/email_off-->.</p>
       </div>

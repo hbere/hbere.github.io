@@ -65,13 +65,15 @@
   function advance() { i++; if (i < round.length) show(); else finish(); }
   function finish() {
     card.hidden = true; summary.hidden = false;
-    let h = `<p class="gq-score">${right} of ${round.length} right.</p>`;
+    let h = `<p class="gq-score" tabindex="-1">${right} of ${round.length} right.</p>`;
     if (missed.length) {
       // one line per missed noun, each with its own reason (two misses under one rule used to share a line)
       h += '<p>The ones you missed, and the rule behind each:</p><ul class="qs">'
         + missed.map((n) => `<li><b>${esc(art(n.g, n.w))}</b>, ${esc(n.gl)}: ${esc(reason(n))}</li>`).join('') + '</ul>';
     } else h += '<p>Every one right. Start a new quiz for a different set of nouns.</p>';
     sumBody.innerHTML = h;
+    // the Next button just hid, so keyboard and screen-reader focus moves to the score
+    sumBody.querySelector('.gq-score').focus({ preventScroll: true });
   }
   bUn.addEventListener('click', () => answer('m'));
   bUne.addEventListener('click', () => answer('f'));
