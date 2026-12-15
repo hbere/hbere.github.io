@@ -1,10 +1,10 @@
 /* halberesford.com resource pages: the explorer app inside the site's page. */
-.app {
+.app, .doc {
   --bg: var(--paper); --surface: var(--paper-2); --fg: var(--ink); --muted: var(--ink-2); --line: var(--rule);
   --grid: color-mix(in srgb, var(--rule) 55%, transparent); --plot-bg: var(--paper-2);
   --accent: var(--contour-dp); --accent-fg: var(--paper); --radius: 3px;
-  font-size: 1rem; line-height: 1.5;
 }
+.app { font-size: 1rem; line-height: 1.5; }
 .app .panel, .app .eq { border-radius: var(--radius); }
 .app button { border-radius: var(--radius); }
 .band.wide { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
@@ -43,6 +43,9 @@
 .formula { font-family: var(--f-mono); font-size: 0.95rem; background: var(--paper-2); border-left: 3px solid var(--contour); padding: 0.7rem 1rem; max-width: 62ch; }
 .band > .col > ul.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
 .band > .col > ul.qs li { margin-bottom: 0.6rem; }
+.band > .col > ol.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
+.band > .col > ol.qs li { margin-bottom: 0.6rem; }
+.band > .col > .tscroll { margin: 0.4rem 0 1rem; }
 .band > .col > h3 { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2); margin: 1.6rem 0 0.6rem; }
 .app .notes, .col dl.letters { max-width: 62ch; }
 .cta { display: inline-block; margin-top: 0.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }

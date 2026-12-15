@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The three conditions: Random, 10%, and Normal · Hal Beresford</title>
+<meta name="description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and six practice problems with answers." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The three conditions: Random, 10%, and Normal" />
+<meta property="og:description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and six practice problems with answers." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>The three conditions: <em>Random, 10%, Normal</em></h1>
+      <p class="lede">Before you use normalcdf on <span class="mv">p̂</span> or <span class="mv">x̄</span>, check three things: Random protects the center, 10% protects the spread, and Normal protects the shape.</p>
+      <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>A sampling distribution is the pattern a statistic makes over many samples of the same size. The two statistics here are <span class="mv">p̂</span>, the sample proportion, and <span class="mv">x̄</span>, the sample mean. They estimate p, the population proportion, and μ, the population mean. σ is the population standard deviation (SD), n is the sample size, and N is the population size. The normal model for <span class="mv">p̂</span> or <span class="mv">x̄</span> is only as good as the three checks below.</p>
+        <p class="start"><b>Start here:</b> Read the table, then work <a href="#practice-1">Practice 1</a> before you open its answer.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> The three conditions</h2>
+      <div class="col">
+        <div class="tscroll">
+    <table class="syltable ctable">
+      <thead><tr><th>Condition</th><th>What it checks</th><th>Why it matters</th><th>How to write it</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Condition"><b>Random</b></td><td data-label="What it checks">The data come from a random sample or a randomized experiment.</td><td data-label="Why it matters">The statistic is unbiased, so <span class="mv">p̂</span> centers on p and <span class="mv">x̄</span> centers on μ.</td><td data-label="How to write it">“The problem says the data come from an SRS (simple random sample).”</td></tr>
+        <tr><td data-label="Condition"><b>10%</b></td><td data-label="What it checks">The sample is at most 10% of the population: <span class="nw">n ≤ 0.10N</span>. It applies only when you sample without replacement. A randomized experiment has no 10% check.</td><td data-label="Why it matters">Sampling without replacement is then close enough to independent, so the SD formulas are accurate.</td><td data-label="How to write it">“60 is less than 10% of all voters in the city.”</td></tr>
+        <tr><td data-label="Condition"><b>Normal</b>, for <span class="mv">p̂</span></td><td data-label="What it checks">Large Counts: <span class="nw">np ≥ 10</span> and <span class="nw">n(1 − p) ≥ 10</span>.</td><td data-label="Why it matters">Enough expected successes and failures make the sampling distribution of <span class="mv">p̂</span> approximately normal.</td><td data-label="How to write it">“np = 24 and n(1 − p) = 36 are both at least 10.”</td></tr>
+        <tr><td data-label="Condition"><b>Normal</b>, for <span class="mv">x̄</span></td><td data-label="What it checks">The population is normal, or <span class="nw">n ≥ 30</span> (the central limit theorem, CLT).</td><td data-label="Why it matters">The sampling distribution of <span class="mv">x̄</span> is then normal, or approximately normal.</td><td data-label="How to write it">“The population is normal.” Or: “n = 40 is at least 30, so the CLT applies.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> The formulas they protect</h2>
+      <div class="col">
+        <ul class="qs">
+    <li><b>Sample proportion:</b> mean of <span class="mv">p̂</span> = p, and SD of <span class="mv">p̂</span> = <span class="nw">√(p(1 − p)/n)</span>.</li>
+    <li><b>Sample mean:</b> mean of <span class="mv">x̄</span> = μ, and SD of <span class="mv">x̄</span> = σ/√n.</li>
+    <li><b>TI-84:</b> normalcdf(lower, upper, mean, SD). Use 1E99 when there is no upper limit and −1E99 when there is no lower limit.</li>
+  </ul>
+  <p>Random makes the mean right, 10% makes the SD right, and Normal is what lets you use normalcdf at all.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> Proven result or rule of thumb</h2>
+      <div class="col">
+        <ul class="qs">
+    <li><b>Random is a proven result.</b> With random sampling, the mean of <span class="mv">p̂</span> is exactly p and the mean of <span class="mv">x̄</span> is exactly μ, at any sample size n.</li>
+    <li><b>The cutoffs 10%, 10, and 30 are rules of thumb.</b> Each marks where an approximation is close enough, and the number itself is a convention. Some textbooks use 5 or 15 instead of 10 for Large Counts.</li>
+    <li><b>10%:</b> sampling without replacement multiplies the true SD by <span class="nw">√((N − n)/(N − 1))</span>. At <span class="nw">n = 0.10N</span> that factor is 0.949, so the formula’s SD is about 5% too high. In Practice 5, 50 of 300, the factor is 0.914, so the formula’s SD is about 9% too high.</li>
+    <li><b>Normal, for <span class="mv">p̂</span>:</b> in Practice 1, Large Counts passes, yet the normal answer, 0.0569, is about 28% above the exact answer, 0.0445. The count of successes is a whole number, and the smooth normal curve does not know that.</li>
+    <li><b>Normal, for <span class="mv">x̄</span>:</b> in Practice 3, a computer simulation of skewed commute times gives about 0.145, close to the normal answer, 0.146. There, n ≥ 30 was enough.</li>
+  </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Common mistakes</h2>
+      <div class="col">
+        <ol class="qs">
+    <li>Using Large Counts for <span class="mv">x̄</span>, or n ≥ 30 for <span class="mv">p̂</span>. Large Counts is only for proportions. The CLT rule is only for means.</li>
+    <li>Thinking the CLT works for small samples. With n = 10 from a skewed population, <span class="mv">x̄</span> is not approximately normal.</li>
+    <li>Skipping the 10% condition when you sample from a small group, such as one school or one class.</li>
+    <li>Saying “the sample is normal.” The condition is about the population or the sampling distribution, not the sample.</li>
+    <li>Mixing up bias and variability. Bias is about the center. Variability is about the spread.</li>
+  </ol>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VI.</span> Practice</h2>
+      <div class="col">
+        <div class="practice">
+    <div class="prob" id="practice-1">
+      <p><b>1.</b> In a large city, 40% of voters support a ballot measure. A pollster takes an SRS of 60 voters. (a) Check all three conditions. (b) Find P(<span class="mv">p̂</span> &gt; 0.50).</p>
+      <details><summary>Show the answer</summary>
+        <p>(a) Random: the problem says SRS. 10%: 60 is less than 10% of the city’s voters. Large Counts: <span class="nw">np = 60 × 0.4 = 24</span> and <span class="nw">n(1 − p) = 60 × 0.6 = 36</span>, both at least 10.</p>
+        <p>(b) SD of <span class="mv">p̂</span> = <span class="nw">√(0.4 × 0.6 / 60) ≈ 0.0632</span>, so <span class="nw">z = (0.50 − 0.40) / 0.0632 ≈ 1.58</span>.<br>
+        <code>normalcdf(0.5, 1E99, 0.4, √(0.4*0.6/60))</code> ≈ <b>0.0569</b>.</p>
+        <p class="small">Type the square root into the calculator. The rounded SD, 0.0632, gives 0.0568.</p>
+        <p class="small">The exact answer, from the binomial distribution, is 0.0445. Let X be the number of supporters in the sample. Then <span class="mv">p̂</span> &gt; 0.50 means X ≥ 31, and <code>1 − binomcdf(60, 0.4, 30)</code> ≈ 0.0445. Your test expects the normal answer, 0.0569. The gap is why Large Counts is a rule of thumb.</p>
+      </details>
+    </div>
+    <div class="prob">
+      <p><b>2.</b> About 4% of a factory’s parts are defective. An inspector takes a random sample of 100 parts. Can you use a normal model for <span class="mv">p̂</span>?</p>
+      <details><summary>Show the answer</summary>
+        <p>No. <span class="nw">np = 100 × 0.04 = 4</span>, which is less than 10, so Large Counts fails. <span class="nw">n(1 − p) = 96</span> is fine, but both counts must be at least 10.</p>
+      </details>
+    </div>
+    <div class="prob">
+      <p><b>3.</b> Commute times in a city are strongly right-skewed, with mean 28 minutes and SD 12 minutes. A random sample of 40 commuters is selected. (a) Is <span class="mv">x̄</span> approximately normal? Why? (b) Find P(<span class="mv">x̄</span> &gt; 30).</p>
+      <details><summary>Show the answer</summary>
+        <p>(a) Yes. The population is skewed, but n = 40 is at least 30, so the CLT applies. Random and 10% also hold: the sample is random, and 40 is less than 10% of the city’s commuters.</p>
+        <p>(b) SD of <span class="mv">x̄</span> = <span class="nw">12/√40 ≈ 1.897</span>, so <span class="nw">z = (30 − 28) / 1.897 ≈ 1.05</span>.<br>
+        <code>normalcdf(30, 1E99, 28, 12/√(40))</code> ≈ <b>0.146</b>.</p>
+      </details>
+    </div>
+    <div class="prob">
+      <p><b>4.</b> Same commute population, but the sample is only 10 commuters. Can you use normalcdf for <span class="mv">x̄</span>?</p>
+      <details><summary>Show the answer</summary>
+        <p>No. The population is skewed and n = 10 is less than 30, so neither the normal-population rule nor the CLT applies.</p>
+      </details>
+    </div>
+    <div class="prob">
+      <p><b>5.</b> A school has 300 seniors. A random sample of 50 seniors is surveyed without replacement. Which condition fails?</p>
+      <details><summary>Show the answer</summary>
+        <p>The 10% condition. 10% of 300 is 30, and 50 is more than 30.</p>
+      </details>
+    </div>
+    <div class="prob">
+      <p><b>6.</b> Match each condition (Random, 10%, Normal) to what it protects (center, spread, shape).</p>
+      <details><summary>Show the answer</summary>
+        <p>Random protects the center, 10% protects the spread, and Normal protects the shape.</p>
+      </details>
+    </div>
+  </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VII.</span> Checklist</h2>
+      <div class="col">
+        <ol class="qs">
+    <li>Name the statistic: <span class="mv">p̂</span> or <span class="mv">x̄</span>.</li>
+    <li>Check Random, 10%, and Normal (Large Counts for <span class="mv">p̂</span>, a normal population or n ≥ 30 for <span class="mv">x̄</span>).</li>
+    <li>Write the mean and SD, then use normalcdf with each input labeled.</li>
+  </ol>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VIII.</span> Want help?</h2>
+      <div class="col">
+        <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

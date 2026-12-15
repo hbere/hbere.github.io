@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unit circle explorer: sine, cosine and tangent · Hal Beresford</title>
+<meta name="description" content="Drag an angle around the unit circle and watch cos θ and sin θ trace out their graphs. Reference angles, tan θ, and a table of exact values at the 16 special angles." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/unit-circle-and-trig-graphs/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Unit circle explorer: sine, cosine and tangent" />
+<meta property="og:description" content="Drag an angle around the unit circle and watch cos θ and sin θ trace out their graphs. Reference angles, tan θ, and a table of exact values at the 16 special angles." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/unit-circle-and-trig-graphs/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>The unit circle and the <em>trig graphs</em></h1>
+      <p class="lede">The cosine and sine of θ are the x and y coordinates of a point on a circle of radius 1.</p>
+      <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>θ is the angle from the positive x-axis, measured counterclockwise. The point is P = (cos θ, sin θ), and the cos and sin graphs are those two numbers unrolled as θ grows. tan θ = sin θ / cos θ. With Show tan θ on, the purple bar is tan θ: the height where the line through the center O and the point P crosses the vertical line x = 1.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <div class="col">
+        <p class="start"><b>Start here:</b> Drag the <b>Angle θ</b> slider and watch both graphs trace out.</p>
+        <div class="app ">
+<div class="workspace">
+    <div class="figure pair" id="fig"></div>
+    <aside class="panel" id="panel" aria-label="Controls"></aside>
+  </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Exact values</h2>
+      <div class="col">
+        <p>The exact values the readout shows, for the 16 angles you meet most. tan θ is undefined where cos θ = 0.</p>
+        <div class="tscroll">
+    <table class="syltable uctable">
+      <thead><tr><th>θ (degrees)</th><th>θ (radians)</th><th>cos θ</th><th>sin θ</th><th>tan θ</th></tr></thead>
+      <tbody id="exact-body">
+        <tr><td>0°</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>30°</td><td>π/6</td><td>√3/2</td><td>1/2</td><td>√3/3</td></tr>
+        <tr><td>45°</td><td>π/4</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+        <tr><td>60°</td><td>π/3</td><td>1/2</td><td>√3/2</td><td>√3</td></tr>
+        <tr><td>90°</td><td>π/2</td><td>0</td><td>1</td><td>undefined</td></tr>
+        <tr><td>120°</td><td>2π/3</td><td>−1/2</td><td>√3/2</td><td>−√3</td></tr>
+        <tr><td>135°</td><td>3π/4</td><td>−√2/2</td><td>√2/2</td><td>−1</td></tr>
+        <tr><td>150°</td><td>5π/6</td><td>−√3/2</td><td>1/2</td><td>−√3/3</td></tr>
+        <tr><td>180°</td><td>π</td><td>−1</td><td>0</td><td>0</td></tr>
+        <tr><td>210°</td><td>7π/6</td><td>−√3/2</td><td>−1/2</td><td>√3/3</td></tr>
+        <tr><td>225°</td><td>5π/4</td><td>−√2/2</td><td>−√2/2</td><td>1</td></tr>
+        <tr><td>240°</td><td>4π/3</td><td>−1/2</td><td>−√3/2</td><td>√3</td></tr>
+        <tr><td>270°</td><td>3π/2</td><td>0</td><td>−1</td><td>undefined</td></tr>
+        <tr><td>300°</td><td>5π/3</td><td>1/2</td><td>−√3/2</td><td>−√3</td></tr>
+        <tr><td>315°</td><td>7π/4</td><td>√2/2</td><td>−√2/2</td><td>−1</td></tr>
+        <tr><td>330°</td><td>11π/6</td><td>√3/2</td><td>−1/2</td><td>−√3/3</td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> Questions to try</h2>
+      <div class="col">
+<ul class="qs">
+      <li>What are the signs of cos θ and sin θ at 150°, 210° and 330°?</li>
+      <li>Stop at 30°, 150°, 210° and 330°. What stays the same, and what changes sign?</li>
+      <li>Turn on Show the reference angle. Can you find sin 240° without a calculator?</li>
+      <li>At what angle is the vertical orange leg longest, and where is the sin graph highest?</li>
+      <li>What happens to tan θ as you walk toward 90°? Turn on Show tan θ, turn off snapping, and walk from 80° to 89°.</li>
+      <li>Why is tan 90° undefined?</li>
+    </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <div class="col">
+        <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/unit-circle.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

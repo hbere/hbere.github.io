@@ -228,6 +228,7 @@
     onDrag(handler) {
       let down = false;
       const svg = this.svg;
+      svg.classList.add('drag'); // a touch that starts here drags (explorer.css), so the page does not scroll
       svg.addEventListener('pointerdown', (e) => {
         down = true;
         try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ }

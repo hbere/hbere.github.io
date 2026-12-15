@@ -9,8 +9,8 @@
   --axis: #8a93a5;
   --plot-bg: #ffffff;
   --c1: #2364c8;   /* primary curve, cos */
-  --c2: #d2541b;   /* secondary, sin, secant */
-  --c3: #1f9d6b;   /* target, tangent */
+  --c2: #c24e19;   /* secondary, sin, secant (4.6:1 on --bg, so it can be text) */
+  --c3: #1a835a;   /* target, tangent (4.5:1 on --bg) */
   --c4: #8a4fd0;   /* derivative */
   --hit: rgba(35, 100, 200, 0.16);
   --accent: #2364c8;
@@ -101,7 +101,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); }
 
 /* SVG plots */
-.plot { width: 100%; height: auto; display: block; border-radius: 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* A swipe that starts on a graph scrolls the page. Only a graph you drag on (class drag, set by Plot.onDrag and by
+   the pages with their own drag code) keeps the touch for itself. */
+.plot { width: 100%; height: auto; display: block; border-radius: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.plot.drag { touch-action: none; }
 .plot .frame { fill: var(--plot-bg); stroke: var(--line); }
 .plot .gridline { stroke: var(--grid); stroke-width: 1; }
 .plot .axis { stroke: var(--axis); stroke-width: 1.4; }
@@ -189,6 +192,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .plot .arrow.small line { stroke-width: 1.6; }
 .plot .axisline { stroke-width: 2.5; opacity: 1; }
 .plot .labarea { opacity: 0.3; }
+.plot .halo { paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4px; stroke-linejoin: round; }
+.plot .axname { font-style: italic; }
 
 /* Hub and goal pages */
 .goalcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
@@ -248,7 +253,7 @@ details.skill > summary { cursor: pointer; font-weight: 600; }
 .unitrow { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(80px, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .unitrow.worst { border-color: var(--c2); box-shadow: 0 0 0 1px var(--c2); }
 .ubar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--grid); }
-.useg.solid { background: var(--c3); } .useg.shaky { background: #e8cc3a; } .useg.gap { background: var(--c2); }
+.useg.solid { background: var(--c3); } .useg.shaky { background: #e8cc3a; box-shadow: inset 0 0 0 1px #8a6d00; } .useg.gap { background: var(--c2); }
 @media (max-width: 560px) { .unitrow { grid-template-columns: 1fr; } }
 
 /* Molecule viewer */
@@ -268,6 +273,8 @@ details.skill > summary { cursor: pointer; font-weight: 600; }
 .pcell .pval { font-size: 0.68em; font-variant-numeric: tabular-nums; }
 .pcell.sel { outline: 3px solid var(--c2); outline-offset: 1px; }
 .plegend { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.pnow { display: none; margin: 4px 0 0; font-size: 0.95rem; }
+@media (max-width: 860px) { .pnow { display: block; } }
 .lewis { width: 120px; height: 120px; display: block; }
 .lewis .lsym { font: 700 34px system-ui, sans-serif; fill: var(--fg); }
 .lewis .ldot { fill: var(--c2); }
@@ -286,7 +293,7 @@ details.skill > summary { cursor: pointer; font-weight: 600; }
 .ctl .numbox { width: 5.5em; font: inherit; font-weight: 600; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) {
   button, a.button { min-height: 44px; }
-  .check { min-height: 36px; }
+  .check { min-height: 44px; }
   .check input { width: 22px; height: 22px; }
 }
 .factgrid .gc { cursor: pointer; }
@@ -333,8 +340,9 @@ details.exsubj ul { margin-top: 8px; }
 .pswipe { display: none; }
 @media (max-width: 640px) {
   .pscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-  .pscroll .ptable { min-width: 640px; }
-  .pscroll .pcell { font-size: 11px; }
+  .pscroll .ptable { min-width: 780px; }
+  .pscroll .pcell { font-size: 12px; }
+  .pscroll .pcell .pz, .pscroll .pcell .pval { font-size: 11px; }
   .pswipe { display: block; }
 }
 
@@ -394,8 +402,12 @@ main.concept { max-width: 900px; }
 .practice details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .practice code, .concept .notes code { font: 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
 .nw { white-space: nowrap; }
-/* On a phone each condition becomes a card, with the column name above each cell. */
-@media (max-width: 640px) {
+/* a letter with a combining hat or bar (p̂, x̄): the system font puts the mark beside the letter, a math font puts it over */
+.mv { font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; }
+.practice .prob { scroll-margin-top: 12px; }
+/* On a phone each condition becomes a card, with the column name above each cell. The cards start at 700 px, so the
+   620 px table plus the page padding never scrolls sideways. */
+@media (max-width: 700px) {
   .ctable { min-width: 0; }
   .ctable thead { display: none; }
   .ctable tr, .ctable td { display: block; }
@@ -403,4 +415,37 @@ main.concept { max-width: 900px; }
   .ctable td { border-bottom: 0; padding: 4px 8px; }
   .ctable td:first-child { font-size: 1.05rem; }
   .ctable td:not(:first-child)::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+}
+
+/* Unit circle: the radius OP and the angle θ arc in a neutral colour, so no line reads as cos or sin. */
+.plot .radius { stroke: var(--muted); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.uctable td, .uctable th { text-align: center; }
+@media (max-width: 640px) { .uctable th, .uctable td { padding: 6px 3px; font-size: 0.88rem; } }
+
+/* UX pass 2026-12-14 (the phone review): the way back, wide tables, link rows, and tap sizes on touch screens. */
+.crumb { max-width: 1120px; margin: 0 auto; padding: 10px 16px 0; font-size: 0.92rem; }
+.crumb + main { padding-top: 12px; }
+.ctl .snapnote { margin: 2px 0 0; }
+.tlabel { display: block; margin-bottom: 4px; font-weight: 600; }
+/* the atomic number at full strength: at 0.75 opacity it fell under 4.5:1 on the mid shades */
+.pcell .pz { opacity: 1; }
+.links a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.links a:hover, .links a:focus-visible { text-decoration-color: currentColor; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.detail .tscroll { margin-top: 10px; }
+.detail .tscroll table { min-width: 680px; margin-top: 0; }
+.buttons.again { margin-top: 20px; }
+.review { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 760px; }
+.review li { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 14px; }
+.review .q { margin: 4px 0; font: 600 1.05rem/1.4 "Cambria Math", "STIX Two Math", Georgia, serif; }
+.review p { margin: 4px 0; }
+.review .right { color: var(--c3); font-weight: 650; }
+@media (pointer: coarse) {
+  summary { padding-block: 10px; }
+  a.chip { min-height: 44px; display: inline-flex; align-items: center; }
+  .ctl .numbox, .ctl select, .ctl input[type="range"], select, input.tin, textarea.tin { min-height: 44px; }
+  .top .brand { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  /* an inline link gets a taller touch area; inline padding does not move the lines around it */
+  p a:not(.button), li a:not(.chip), td a, dd a, .crumb a, main > a, h3 > a, footer a { padding-block: 12px; }
+  ul.links li > a { padding-block: 10px; }
 }
