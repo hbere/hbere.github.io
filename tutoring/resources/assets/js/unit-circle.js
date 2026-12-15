@@ -39,7 +39,11 @@
   const R = 1.45;
   const circ = new Plot(left, { width: 420, height: 420, xmin: -R, xmax: R, ymin: -R, ymax: R, pad: { l: 14, r: 14, t: 14, b: 14 },
     xTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], yTicks: [{ v: -1, label: '' }, { v: 1, label: '' }], label: 'Unit circle. Drag to change the angle.' });
-  const wave = new Plot(right, { width: 640, height: 300, xmin: -0.15, xmax: 2 * PI + 0.15, ymin: -1.35, ymax: 1.35, label: 'Graphs of sin and cos' });
+  /* The graphs share the circle's height (420) and y range (±R with 14 px pads), so with the two side by side
+     (explorer.css, .figure.uc) a height on the circle is the same height on the graphs. */
+  const wave = new Plot(right, { width: 672, height: 420, xmin: -0.15, xmax: 2 * PI + 0.15, ymin: -R, ymax: R, pad: { l: 40, r: 14, t: 14, b: 14 },
+    yTicks: [1, 0.5, -0.5, -1].map((v) => ({ v, label: String(v).replace('-', '−') })),
+    label: 'Graphs of sin and cos. Click or drag along them to change the angle.' });
   const legend = h('div', { class: 'legend' }, right);
   function setLegend(s) {
     legend.innerHTML = '<span><span class="swatch bg1"></span>cos θ (x)</span><span><span class="swatch bg2"></span>sin θ (y)</span>'
@@ -70,6 +74,25 @@
     if (d === 360 && C.state.deg < 180) d = 0;
     if (d !== C.state.deg) C.set('deg', d);
   });
+
+  /* Click or drag along the graphs to set θ. A touch that moves up or down still scrolls the page
+     (touch-action: pan-y in explorer.css), so a phone can scroll past the graphs and scrub them sideways. */
+  (function () {
+    const svg = wave.svg;
+    let down = false;
+    svg.classList.add('wavepick');
+    const pick = (e) => {
+      const step = C.state.snap ? 15 : 1;
+      let d = Math.round((wave.toData(e).x * 180 / PI) / step) * step;
+      d = Math.min(360, Math.max(0, d));
+      if (d !== C.state.deg) C.set('deg', d);
+    };
+    svg.addEventListener('pointerdown', (e) => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ } pick(e); });
+    svg.addEventListener('pointermove', (e) => { if (down) pick(e); });
+    const up = () => { down = false; };
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+  })();
 
   function waveTicks(units) {
     const labs = units === 'deg' ? ['0°', '90°', '180°', '270°', '360°'] : ['0', 'π/2', 'π', '3π/2', '2π'];
@@ -115,6 +138,7 @@
     circ.line(0, 0, c, sn, 'radius');
     circ.line(0, 0, c, 0, 'c1 thick');
     circ.line(c, 0, c, sn, 'c2 thick');
+    circ.line(c, sn, R, sn, 'map across');
     const hdl = circ.dot(c, sn, 'f1 handle', 9);
     hdl.setAttribute('aria-hidden', 'true');
     circ.text(-R, R, `P = (${f2(c)}, ${f2(sn)})`, 'label', { dx: 8, dy: 18 });
@@ -131,7 +155,8 @@
     wave.fn(Math.sin, 'c2 thin faint', { from: 0, to: 2 * PI });
     wave.fn(Math.cos, 'c1 thick', { from: 0, to: T });
     wave.fn(Math.sin, 'c2 thick', { from: 0, to: T });
-    wave.line(T, -1.35, T, 1.35, 'map');
+    wave.line(-0.15, sn, T, sn, 'map across');
+    wave.line(T, -R, T, R, 'map');
     wave.dot(T, c, 'f1', 6);
     wave.dot(T, sn, 'f2', 6);
 

@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
 <link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/conditions.css" />
 <link rel="stylesheet" href="/site.css?v=8" />
 <link rel="stylesheet" href="../assets/css/brand.css" />
 </head>
@@ -58,6 +59,40 @@
       </tbody>
     </table>
   </div>
+
+  <div class="workspace cfig app">
+    <div class="figure" id="fig-phat">
+      <p class="figtitle">The sampling distribution of <span class="mv">p̂</span> and Large Counts</p>
+      <div class="plotslot"></div>
+      <p class="status" id="st-phat" aria-live="polite"></p>
+      <div class="legend"><span><span class="swatch bg1"></span>exact distribution of <span class="mv">p̂</span> (bars)</span><span><span class="swatch bg2"></span>normal model</span><span><span class="swatch bgm"></span>the mean, p</span></div>
+    </div>
+    <aside class="panel" id="panel-phat" aria-label="Controls for the p̂ figure"></aside>
+  </div>
+  <p class="small">You take a random sample of n from a population in which a proportion p are successes. Let k be the number of successes in the sample. Then <span class="mv">p̂</span> = k/n, and k can be any whole number from 0 to n. Each bar sits at one value k/n, and its area is the exact probability of that value, from the binomial distribution. Its height is that probability times n, so the bars and the curve share one scale. The orange curve is the normal model, with mean p and SD √(p(1 − p)/n). The two counts np and n(1 − p) are the expected numbers of successes and failures. Large Counts asks for both to be at least 10.</p>
+  <p class="trylead"><b>Try this</b></p>
+  <ul class="qs">
+    <li>Set p to 0.03 and turn on Zoom in on the bars. Why do the bars pile up against 0 and lean to the right?</li>
+    <li>Set p to 0.05 and n to 200, so np = 10. How well does the orange curve fit the bars now?</li>
+    <li>Set n = 60 and p = 0.4, as in Practice 1. Which bars make up P(<span class="mv">p̂</span> &gt; 0.50)?</li>
+  </ul>
+
+  <div class="workspace cfig app">
+    <div class="figure" id="fig-xbar">
+      <p class="figtitle">The sampling distribution of <span class="mv">x̄</span> and the CLT</p>
+      <div class="plotslot"></div>
+      <p class="status" id="st-xbar" aria-live="polite"></p>
+      <div class="legend"><span><span class="swatch bg1"></span>exact distribution of <span class="mv">x̄</span></span><span><span class="swatch bg2"></span>normal model (dashed)</span><span><span class="swatch bg4"></span>the population (faint)</span><span><span class="swatch bgm"></span>the mean, μ</span></div>
+    </div>
+    <aside class="panel" id="panel-xbar" aria-label="Controls for the x̄ figure"></aside>
+  </div>
+  <p class="small">The population is right-skewed, with mean μ = 10 and SD σ = √50 ≈ 7.07. <span class="mv">x̄</span> is the mean of a random sample of n values from it. The blue curve is the exact distribution of <span class="mv">x̄</span>, worked out from the population’s formula (a gamma distribution with shape 2 and scale 5). The orange dashed curve is the normal model, with mean μ and SD σ/√n. The purple curve is the population on the same scale, so it looks flatter as the blue curve grows taller. The shape is what matters, and 30 is a convention: the curves get closer a little at every step of n, with no jump at 30.</p>
+  <p class="trylead"><b>Try this</b></p>
+  <ul class="qs">
+    <li>Start at n = 1. Why do the blue and purple curves match?</li>
+    <li>Move n from 1 to 10. Is <span class="mv">x̄</span> approximately normal yet? Compare the two tail chances in the panel.</li>
+    <li>Move n from 25 to 35. Does anything special happen at 30?</li>
+  </ul>
       </div>
     </section>
     <section class="band">
@@ -72,15 +107,13 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Proven result or rule of thumb</h2>
+      <h2 class="marg"><span class="no">IV.</span> Checklist</h2>
       <div class="col">
-        <ul class="qs">
-    <li><b>Random is a proven result.</b> With random sampling, the mean of <span class="mv">p̂</span> is exactly p and the mean of <span class="mv">x̄</span> is exactly μ, at any sample size n.</li>
-    <li><b>The cutoffs 10%, 10, and 30 are rules of thumb.</b> Each marks where an approximation is close enough, and the number itself is a convention. Some textbooks use 5 or 15 instead of 10 for Large Counts.</li>
-    <li><b>10%:</b> sampling without replacement multiplies the true SD by <span class="nw">√((N − n)/(N − 1))</span>. At <span class="nw">n = 0.10N</span> that factor is 0.949, so the formula’s SD is about 5% too high. In Practice 5, 50 of 300, the factor is 0.914, so the formula’s SD is about 9% too high.</li>
-    <li><b>Normal, for <span class="mv">p̂</span>:</b> in Practice 1, Large Counts passes, yet the normal answer, 0.0569, is about 28% above the exact answer, 0.0445. The count of successes is a whole number, and the smooth normal curve does not know that.</li>
-    <li><b>Normal, for <span class="mv">x̄</span>:</b> in Practice 3, a computer simulation of skewed commute times gives about 0.145, close to the normal answer, 0.146. There, n ≥ 30 was enough.</li>
-  </ul>
+        <ol class="qs">
+    <li>Name the statistic: <span class="mv">p̂</span> or <span class="mv">x̄</span>.</li>
+    <li>Check Random, 10%, and Normal (Large Counts for <span class="mv">p̂</span>, a normal population or n ≥ 30 for <span class="mv">x̄</span>).</li>
+    <li>Write the mean and SD, then use normalcdf with each input labeled.</li>
+  </ol>
       </div>
     </section>
     <section class="band">
@@ -144,14 +177,34 @@
   </div>
       </div>
     </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VII.</span> Checklist</h2>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">VII.</span> Proven result or rule of thumb</h2>
       <div class="col">
-        <ol class="qs">
-    <li>Name the statistic: <span class="mv">p̂</span> or <span class="mv">x̄</span>.</li>
-    <li>Check Random, 10%, and Normal (Large Counts for <span class="mv">p̂</span>, a normal population or n ≥ 30 for <span class="mv">x̄</span>).</li>
-    <li>Write the mean and SD, then use normalcdf with each input labeled.</li>
-  </ol>
+        <ul class="qs">
+    <li><b>Random is a proven result.</b> With random sampling, the mean of <span class="mv">p̂</span> is exactly p and the mean of <span class="mv">x̄</span> is exactly μ, at any sample size n.</li>
+    <li><b>The cutoffs 10%, 10, and 30 are rules of thumb.</b> Each marks where an approximation is close enough, and the number itself is a convention. Some textbooks use 5 or 15 instead of 10 for Large Counts.</li>
+    <li><b>10%:</b> sampling without replacement multiplies the true SD by <span class="nw">√((N − n)/(N − 1))</span>. At <span class="nw">n = 0.10N</span> that factor is 0.949, so the formula’s SD is about 5% too high. In Practice 5, 50 of 300, the factor is 0.914, so the formula’s SD is about 9% too high.</li>
+  </ul>
+
+  <div class="workspace cfig app">
+    <div class="figure" id="fig-fpc">
+      <p class="figtitle">How much the 10% condition changes the SD, for N = 300</p>
+      <div class="plotslot"></div>
+      <p class="status" id="st-fpc" aria-live="polite"></p>
+      <div class="legend"><span><span class="swatch bg1"></span>the factor for N = 300</span><span><span class="swatch bg3"></span>n = 30, exactly 10%: factor 0.950</span><span><span class="swatch bg4"></span>n = 50, Practice 5: factor 0.914</span><span><span class="swatch bg2"></span>your n</span></div>
+    </div>
+    <aside class="panel" id="panel-fpc" aria-label="Controls for the 10% figure"></aside>
+  </div>
+  <p class="small">You sample n of the N = 300 members of a population without replacement. The blue curve is the factor √((N − n)/(N − 1)): the true SD is the formula’s SD times this factor. For a very large population the factor is √(1 − n/N), which is 0.949 at n/N = 0.10. For N = 300 the curve is almost the same: at n = 30 the factor is 0.950. The shaded part is where the sample is more than 10% of the population, so the 10% condition fails there.</p>
+  <p class="trylead"><b>Try this</b></p>
+  <ul class="qs">
+    <li>Set n = 30, exactly 10% of 300. How far off is the formula’s SD?</li>
+    <li>Set n = 150, half of the population. How far off is it now?</li>
+  </ul>
+  <ul class="qs">
+    <li><b>Normal, for <span class="mv">p̂</span>:</b> in Practice 1, Large Counts passes, yet the normal answer, 0.0569, is about 28% above the exact answer, 0.0445. The count of successes is a whole number, and the smooth normal curve does not know that.</li>
+    <li><b>Normal, for <span class="mv">x̄</span>:</b> in Practice 3, a computer simulation of skewed commute times gives about 0.145, close to the normal answer, 0.146. There, n ≥ 30 was enough.</li>
+  </ul>
       </div>
     </section>
     <section class="band">
@@ -175,6 +228,7 @@
 <script src="/site.js"></script>
 <script src="../assets/js/plot.js"></script>
 <script src="../assets/js/controls.js"></script>
+<script src="../assets/js/conditions.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

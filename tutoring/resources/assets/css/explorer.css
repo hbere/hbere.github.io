@@ -449,3 +449,19 @@ main.concept { max-width: 900px; }
   p a:not(.button), li a:not(.chip), td a, dd a, .crumb a, main > a, h3 > a, footer a { padding-block: 12px; }
   ul.links li > a { padding-block: 10px; }
 }
+
+/* Unit circle: the circle and the graphs side by side at one height and one y scale, so the dotted line carries
+   the height of P straight across. The controls sit below them in two columns. */
+.workspace:has(> .figure.uc) { grid-template-columns: minmax(0, 1fr); }
+.figure.uc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+.figure.uc .plot .tick { paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3px; stroke-linejoin: round; }
+.plot.wavepick { cursor: pointer; touch-action: pan-y; }
+@media (min-width: 640px) {
+  .workspace:has(> .figure.uc) > .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
+  .workspace:has(> .figure.uc) > .panel > .readout { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
+  .workspace:has(> .figure.uc) > .panel > .buttons { grid-column: 2; grid-row: 6; align-self: end; }
+}
+@media (max-width: 860px) {
+  .figure.uc { grid-template-columns: minmax(0, 1fr); }
+  .figure.uc .plot .across { display: none; }
+}

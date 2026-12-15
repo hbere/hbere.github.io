@@ -40,16 +40,16 @@
     <section class="band">
       <h2 class="marg"><span class="no">I.</span> The idea</h2>
       <div class="col">
-        <p>θ is the angle from the positive x-axis, measured counterclockwise. The point is P = (cos θ, sin θ), and the cos and sin graphs are those two numbers unrolled as θ grows. tan θ = sin θ / cos θ. With Show tan θ on, the purple bar is tan θ: the height where the line through the center O and the point P crosses the vertical line x = 1.</p>
+        <p>θ is the angle from the positive x-axis, measured counterclockwise. The point is P = (cos θ, sin θ), and the cos and sin graphs are those two numbers unrolled as θ grows. The dotted line carries the height of P straight across to the sin graph. tan θ = sin θ / cos θ. With Show tan θ on, the purple bar is tan θ: the height where the line through the center O and the point P crosses the vertical line x = 1.</p>
       </div>
     </section>
     <section class="band wide">
       <h2 class="marg"><span class="no">II.</span> Try it</h2>
       <div class="col">
-        <p class="start"><b>Start here:</b> Drag the <b>Angle θ</b> slider and watch both graphs trace out.</p>
+        <p class="start"><b>Start here:</b> Drag the point P around the circle, or click anywhere along the graphs, and watch the circle and the graphs move together.</p>
         <div class="app ">
 <div class="workspace">
-    <div class="figure pair" id="fig"></div>
+    <div class="figure pair uc" id="fig"></div>
     <aside class="panel" id="panel" aria-label="Controls"></aside>
   </div>
         </div>
@@ -85,7 +85,26 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Questions to try</h2>
+      <h2 class="marg"><span class="no">IV.</span> Right-triangle shortcuts</h2>
+      <div class="col">
+        <p>Set θ between 0° and 90°. The radius OP and the two colored legs make a right triangle with the angle θ at O. Its hypotenuse is the radius, length 1. Its adjacent side, the leg next to θ, is the blue leg, length cos θ. Its opposite side, the leg across from θ, is the orange leg, length sin θ. Every right triangle with an angle θ is this triangle scaled by its hypotenuse, so each shortcut below works in any right triangle.</p>
+    <ul class="qs">
+      <li><b><span class="nw">opposite = hypotenuse × sin θ</span></b> and <b><span class="nw">adjacent = hypotenuse × cos θ</span></b>. Scale the orange and blue legs by the hypotenuse. A 10-foot ladder that makes a 30° angle with the ground reaches 10 × sin 30° = 5 feet up the wall, and its foot sits 10 × cos 30° ≈ 8.66 feet from the wall.</li>
+      <li><b><span class="nw">opposite = adjacent × tan θ</span></b>. Turn on Show tan θ. The purple bar is the opposite side of a bigger right triangle whose adjacent side runs from O to the line x = 1, length 1. Scale that triangle by the adjacent side. For the ladder, 8.66 × tan 30° ≈ 8.66 × 0.577 ≈ 5.00 feet, the same height.</li>
+      <li><b>tan θ is a slope.</b> Slope is rise over run, which is opposite over adjacent. So a line that makes an angle θ with the x-axis has slope tan θ. A 45° line has slope 1. A 90° line is vertical and has no slope, which is another way to see why tan 90° is undefined.</li>
+      <li><b><span class="nw">hypotenuse = opposite / sin θ</span> <span class="nw">= adjacent / cos θ</span></b>. Solve the first two shortcuts for the hypotenuse. Because sin θ and cos θ are never more than 1, the hypotenuse is never shorter than either leg.</li>
+      <li><b><span class="nw">sin²θ + cos²θ = 1</span> is the Pythagorean theorem.</b> Divide <span class="nw">opposite² + adjacent² = hypotenuse²</span> by hypotenuse². Here sin²θ means (sin θ)².</li>
+      <li><b><span class="nw">tan θ = sin θ / cos θ</span></b>. Divide opposite by adjacent and the hypotenuse cancels: <span class="nw">(hypotenuse × sin θ) /</span> <span class="nw">(hypotenuse × cos θ)</span>.</li>
+      <li><b><span class="nw">1 + tan²θ = 1 / cos²θ</span></b>. The bigger triangle with the purple bar is the small one scaled by 1/cos θ, so its hypotenuse, from O to the top of the bar, is 1/cos θ. Its legs are 1 and tan θ, and the Pythagorean theorem does the rest. At 60°, <span class="nw">1 + (√3)² = 4</span> and <span class="nw">1 / (1/2)² = 4</span>.</li>
+      <li><b><span class="nw">sin θ = cos(90° − θ)</span></b>. The other acute angle of the triangle is 90° − θ, and the side opposite θ is the side adjacent to that angle. That is where the name comes from: cosine is the sine of the complementary angle. For example, sin 30° = cos 60° = 1/2.</li>
+      <li><b><span class="nw">area = ½ab sin C</span></b>. In any triangle with two sides a and b and the angle C between them, the height drawn to side a is b sin C, which is the first shortcut with hypotenuse b. With a = 6, b = 8 and C = 30°, the area is <span class="nw">½ × 6 × 8 × ½ = 12</span>.</li>
+      <li><b>A point at distance r from O, at angle θ, is <span class="nw">(r cos θ, r sin θ)</span></b>. This is the first two shortcuts on a circle of radius r instead of 1.</li>
+      <li><b>For a small angle in radians, <span class="nw">sin θ ≈ θ ≈ tan θ</span></b>. On a circle of radius 1, an angle of θ radians cuts off an arc of length θ. When θ is small, the orange leg, that arc, and the purple bar are almost the same length. For example, sin 0.1 ≈ 0.0998 and tan 0.1 ≈ 0.1003.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Questions to try</h2>
       <div class="col">
 <ul class="qs">
       <li>What are the signs of cos θ and sin θ at 150°, 210° and 330°?</li>
@@ -94,11 +113,12 @@
       <li>At what angle is the vertical orange leg longest, and where is the sin graph highest?</li>
       <li>What happens to tan θ as you walk toward 90°? Turn on Show tan θ, turn off snapping, and walk from 80° to 89°.</li>
       <li>Why is tan 90° undefined?</li>
+      <li>Set θ = 30° and turn on Show tan θ. Multiply the blue leg by the purple bar. Which leg do you get, and why?</li>
     </ul>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
       <div class="col">
         <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
