@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The three conditions: Random, 10%, and Normal · Hal Beresford</title>
-<meta name="description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and six practice problems with answers." />
+<title>The three conditions: Random, 10%, Normal · Hal Beresford</title>
+<meta name="description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="The three conditions: Random, 10%, and Normal" />
-<meta property="og:description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and six practice problems with answers." />
+<meta property="og:title" content="The three conditions: Random, 10%, Normal" />
+<meta property="og:description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -33,7 +33,7 @@
       <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
       <h1>The three conditions: <em>Random, 10%, Normal</em></h1>
       <p class="lede">Before you use normalcdf on <span class="mv">p̂</span> or <span class="mv">x̄</span>, check three things: Random protects the center, 10% protects the spread, and Normal protects the shape.</p>
-      <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
+      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. <a href="/tutoring/">About tutoring &rarr;</a></p>
     </div>
   </header>
 
@@ -42,7 +42,7 @@
       <h2 class="marg"><span class="no">I.</span> The idea</h2>
       <div class="col">
         <p>A sampling distribution is the pattern a statistic makes over many samples of the same size. The two statistics here are <span class="mv">p̂</span>, the sample proportion, and <span class="mv">x̄</span>, the sample mean. They estimate p, the population proportion, and μ, the population mean. σ is the population standard deviation (SD), n is the sample size, and N is the population size. The normal model for <span class="mv">p̂</span> or <span class="mv">x̄</span> is only as good as the three checks below.</p>
-        <p class="start"><b>Start here:</b> Read the table, then work <a href="#practice-1">Practice 1</a> before you open its answer.</p>
+        <p class="start"><b>Start here:</b> Read the table and try the figure under it, then work <a href="#practice-1">Practice 1</a> before you open its answer.</p>
       </div>
     </section>
     <section class="band wide">
@@ -69,29 +69,12 @@
     </div>
     <aside class="panel" id="panel-phat" aria-label="Controls for the p̂ figure"></aside>
   </div>
-  <p class="small">You take a random sample of n from a population in which a proportion p are successes. Let k be the number of successes in the sample. Then <span class="mv">p̂</span> = k/n, and k can be any whole number from 0 to n. Each bar sits at one value k/n, and its area is the exact probability of that value, from the binomial distribution. Its height is that probability times n, so the bars and the curve share one scale. The orange curve is the normal model, with mean p and SD √(p(1 − p)/n). The two counts np and n(1 − p) are the expected numbers of successes and failures. Large Counts asks for both to be at least 10.</p>
+  <p class="small">You take a random sample of n from a population in which a proportion p are successes. Let k be the number of successes in the sample. Then <span class="mv">p̂</span> = k/n, and k can be any whole number from 0 to n. Each bar sits at one value k/n, and its area is the exact probability of that value. Its height is that probability times n, so the bars and the curve share one scale. The orange curve is the normal model, with mean p and SD √(p(1 − p)/n). The two counts np and n(1 − p) are the expected numbers of successes and failures. Large Counts asks for both to be at least 10.</p>
   <p class="trylead"><b>Try this</b></p>
   <ul class="qs">
     <li>Set p to 0.03 and turn on Zoom in on the bars. Why do the bars pile up against 0 and lean to the right?</li>
     <li>Set p to 0.05 and n to 200, so np = 10. How well does the orange curve fit the bars now?</li>
     <li>Set n = 60 and p = 0.4, as in Practice 1. Which bars make up P(<span class="mv">p̂</span> &gt; 0.50)?</li>
-  </ul>
-
-  <div class="workspace cfig app">
-    <div class="figure" id="fig-xbar">
-      <p class="figtitle">The sampling distribution of <span class="mv">x̄</span> and the CLT</p>
-      <div class="plotslot"></div>
-      <p class="status" id="st-xbar" aria-live="polite"></p>
-      <div class="legend"><span><span class="swatch bg1"></span>exact distribution of <span class="mv">x̄</span></span><span><span class="swatch bg2"></span>normal model (dashed)</span><span><span class="swatch bg4"></span>the population (faint)</span><span><span class="swatch bgm"></span>the mean, μ</span></div>
-    </div>
-    <aside class="panel" id="panel-xbar" aria-label="Controls for the x̄ figure"></aside>
-  </div>
-  <p class="small">The population is right-skewed, with mean μ = 10 and SD σ = √50 ≈ 7.07. <span class="mv">x̄</span> is the mean of a random sample of n values from it. The blue curve is the exact distribution of <span class="mv">x̄</span>, worked out from the population’s formula (a gamma distribution with shape 2 and scale 5). The orange dashed curve is the normal model, with mean μ and SD σ/√n. The purple curve is the population on the same scale, so it looks flatter as the blue curve grows taller. The shape is what matters, and 30 is a convention: the curves get closer a little at every step of n, with no jump at 30.</p>
-  <p class="trylead"><b>Try this</b></p>
-  <ul class="qs">
-    <li>Start at n = 1. Why do the blue and purple curves match?</li>
-    <li>Move n from 1 to 10. Is <span class="mv">x̄</span> approximately normal yet? Compare the two tail chances in the panel.</li>
-    <li>Move n from 25 to 35. Does anything special happen at 30?</li>
   </ul>
       </div>
     </section>
@@ -107,27 +90,17 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Checklist</h2>
-      <div class="col">
-        <ol class="qs">
-    <li>Name the statistic: <span class="mv">p̂</span> or <span class="mv">x̄</span>.</li>
-    <li>Check Random, 10%, and Normal (Large Counts for <span class="mv">p̂</span>, a normal population or n ≥ 30 for <span class="mv">x̄</span>).</li>
-    <li>Write the mean and SD, then use normalcdf with each input labeled.</li>
-  </ol>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">V.</span> Practice</h2>
+      <h2 class="marg"><span class="no">IV.</span> Practice</h2>
       <div class="col">
         <div class="practice">
     <div class="prob" id="practice-1">
       <p><b>1.</b> In a large city, 40% of voters support a ballot measure. A pollster takes an SRS of 60 voters. (a) Check all three conditions. (b) Find P(<span class="mv">p̂</span> &gt; 0.50).</p>
       <details><summary>Show the answer</summary>
         <p>(a) Random: the problem says SRS. 10%: 60 is less than 10% of the city’s voters. Large Counts: <span class="nw">np = 60 × 0.4 = 24</span> and <span class="nw">n(1 − p) = 60 × 0.6 = 36</span>, both at least 10.</p>
-        <p>(b) SD of <span class="mv">p̂</span> = <span class="nw">√(0.4 × 0.6 / 60) ≈ 0.0632</span>, so <span class="nw">z = (0.50 − 0.40) / 0.0632 ≈ 1.58</span>.<br>
+        <p>(b) SD of <span class="mv">p̂</span> = <span class="nw">√(0.4 × 0.6 / 60) ≈ 0.0632</span>, so the z-score, the number of SDs 0.50 sits above the mean, is <span class="nw">z = (0.50 − 0.40) / 0.0632 ≈ 1.58</span>.<br>
         <code>normalcdf(0.5, 1E99, 0.4, √(0.4*0.6/60))</code> ≈ <b>0.0569</b>.</p>
         <p class="small">Type the square root into the calculator. The rounded SD, 0.0632, gives 0.0568.</p>
-        <p class="small">The exact answer, from the binomial distribution, is 0.0445. Let X be the number of supporters in the sample. Then <span class="mv">p̂</span> &gt; 0.50 means X ≥ 31, and <code>1 − binomcdf(60, 0.4, 30)</code> ≈ 0.0445. Your test expects the normal answer, 0.0569. The gap is why Large Counts is a rule of thumb.</p>
+        <p class="small">The exact answer, from the binomial distribution, is 0.0445. Let X be the number of supporters in the sample. Then <span class="mv">p̂</span> &gt; 0.50 means X ≥ 31, and <code>1 − binomcdf(60, 0.4, 30)</code> ≈ 0.0445. A question that asks for the normal model expects 0.0569. The gap is why Large Counts is a rule of thumb.</p>
       </details>
     </div>
     <div class="prob">
@@ -156,19 +129,40 @@
         <p>The 10% condition. 10% of 300 is 30, and 50 is more than 30.</p>
       </details>
     </div>
-    <div class="prob">
-      <p><b>6.</b> Match each condition (Random, 10%, Normal) to what it protects (center, spread, shape).</p>
-      <details><summary>Show the answer</summary>
-        <p>Random protects the center, 10% protects the spread, and Normal protects the shape.</p>
-      </details>
-    </div>
   </div>
   <p class="small">To check a probability, open the <a href="https://dist.xalnova.io/#normal" target="_blank" rel="noopener">normal distribution page ↗</a> of the Distributions Workbench (another site, it opens in a new tab) and enter the mean and SD of <span class="mv">p̂</span> or <span class="mv">x̄</span>.</p>
+        <p class="ask">Stuck on a problem like these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
+        <p>Next: <a href="/tutoring/resources/correlation-coefficient-from-z-scores/">where the correlation r comes from</a>, the start of regression.</p>
       </div>
     </section>
     <section class="band wide">
-      <h2 class="marg"><span class="no">VI.</span> More</h2>
+      <h2 class="marg"><span class="no">V.</span> More</h2>
       <div class="col">
+        <details class="more"><summary>The sampling distribution of x̄ and the CLT</summary>
+<div class="workspace cfig app">
+    <div class="figure" id="fig-xbar">
+      <p class="figtitle">The sampling distribution of <span class="mv">x̄</span> and the CLT</p>
+      <div class="plotslot"></div>
+      <p class="status" id="st-xbar" aria-live="polite"></p>
+      <div class="legend"><span><span class="swatch bg1"></span>exact distribution of <span class="mv">x̄</span></span><span><span class="swatch bg2"></span>normal model (dashed)</span><span><span class="swatch bg4"></span>the population (faint)</span><span><span class="swatch bgm"></span>the mean, μ</span></div>
+    </div>
+    <aside class="panel" id="panel-xbar" aria-label="Controls for the x̄ figure"></aside>
+  </div>
+  <p class="small">The population is right-skewed, with mean μ = 10 and SD σ = √50 ≈ 7.07. <span class="mv">x̄</span> is the mean of a random sample of n values from it. The blue curve is the exact distribution of <span class="mv">x̄</span>, worked out from the population’s formula. The orange dashed curve is the normal model, with mean μ and SD σ/√n. The purple curve is the population on the same scale, so it looks flatter as the blue curve grows taller. The shape is what matters, and 30 is a convention: the curves get closer a little at every step of n, with no jump at 30.</p>
+  <p class="trylead"><b>Try this</b></p>
+  <ul class="qs">
+    <li>Start at n = 1. Why do the blue and purple curves match?</li>
+    <li>Move n from 1 to 10. Is <span class="mv">x̄</span> approximately normal yet? Compare the two tail chances in the panel.</li>
+    <li>Move n from 25 to 35. Does anything special happen at 30?</li>
+  </ul>
+        </details>
+        <details class="more"><summary>Checklist</summary>
+<ol class="qs">
+    <li>Name the statistic: <span class="mv">p̂</span> or <span class="mv">x̄</span>.</li>
+    <li>Check Random, 10%, and Normal (Large Counts for <span class="mv">p̂</span>, a normal population or n ≥ 30 for <span class="mv">x̄</span>).</li>
+    <li>Write the mean and SD, then use normalcdf with each input labeled.</li>
+  </ol>
+        </details>
         <details class="more"><summary>Common mistakes</summary>
 <ol class="qs">
     <li>Using Large Counts for <span class="mv">x̄</span>, or n ≥ 30 for <span class="mv">p̂</span>. Large Counts is only for proportions. The CLT rule is only for means.</li>
@@ -202,16 +196,17 @@
   </ul>
   <ul class="qs">
     <li><b>Normal, for <span class="mv">p̂</span>:</b> in Practice 1, Large Counts passes, yet the normal answer, 0.0569, is about 28% above the exact answer, 0.0445. The count of successes is a whole number, and the smooth normal curve does not know that.</li>
-    <li><b>Normal, for <span class="mv">x̄</span>:</b> in Practice 3, a computer simulation of skewed commute times gives about 0.145, close to the normal answer, 0.146. There, n ≥ 30 was enough.</li>
+    <li><b>Normal, for <span class="mv">x̄</span>:</b> the x̄ figure above shows the exact curve closing in on the normal model as n grows, with no jump at 30.</li>
   </ul>
         </details>
       </div>
     </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VII.</span> Want help?</h2>
+    <section class="band" id="help">
+      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
       <div class="col">
-        <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
+        <p>Not sure which conditions a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p class="callus">Or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>.</p>
         <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
       </div>
     </section>

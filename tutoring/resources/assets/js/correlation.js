@@ -99,7 +99,7 @@
   sum1.setAttribute('aria-live', 'polite');
   const legend = h('div', { class: 'legend' }, fig);
   const echo = h('p', { class: 'small crecho' }, fig);
-  echo.innerHTML = 'Like the squares on the <a href="least-squares.html">least-squares page</a>, each rectangle is a real area: in z-scores its area is exactly z<sub>x</sub>·z<sub>y</sub>, so r is the total signed area divided by n − 1.';
+  echo.innerHTML = 'Like the squares on the <a href="/tutoring/resources/least-squares-regression-line/">least-squares page</a>, each rectangle is a real area: in z-scores its area is exactly z<sub>x</sub>·z<sub>y</sub>, so r is the total signed area divided by n − 1.';
   const znote = h('p', { class: 'crznote' }, fig);
   const tableWrap = h('div', { class: 'crtable' }, fig);
   const tableNote = h('p', { class: 'small crtnote' }, fig);

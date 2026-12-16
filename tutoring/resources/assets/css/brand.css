@@ -67,4 +67,9 @@ details.more > :last-child { margin-bottom: 1.1rem; }
 .cta { display: inline-block; margin-top: 0.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }
 .cta .arw { color: var(--contour); margin-left: 0.35rem; }
 .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
+/* Section numbers: the site's ochre is 3.6:1 on the light paper, under the 4.5:1 AA needs at this size. Mixed toward
+   the ink it passes in light (darker) and dark (lighter) themes alike (review, 2026-12-16). */
+.doc .marg .no { color: color-mix(in srgb, var(--ochre) 72%, var(--ink)); }
+.callus { margin: 1rem 0 0; }
+.ask { margin: 1.4rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--rule); max-width: 62ch; }
 .foot-logo { display: block; width: 56px; height: 56px; margin: 0 0 0.9rem; }
