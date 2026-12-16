@@ -1,0 +1,90 @@
+/* Correlation from z-scores (explore/correlation.html, js/correlation.js). Loaded after explorer.css.
+   Blue (--c1) marks a positive product z_x·z_y, orange (--c2) a negative one. */
+.crtitle { margin: 0 0 4px; font-weight: 600; }
+.crsum { margin: 4px 0 2px; font-size: 0.95rem; }
+.crecho { margin: 0; }
+.crznote { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c3); font-size: 0.95rem; }
+.crabout { margin: -4px 0 0; line-height: 1.45; }
+
+/* the graph */
+.plot .crrect { stroke-width: 1; }
+.plot .crrect.pos { fill: var(--c1); fill-opacity: 0.12; stroke: var(--c1); stroke-opacity: 0.55; }
+.plot .crrect.neg { fill: var(--c2); fill-opacity: 0.14; stroke: var(--c2); stroke-opacity: 0.6; }
+.plot .crrect.sel { fill-opacity: 0.32; stroke-opacity: 1; stroke-width: 2; }
+.plot .crpt { stroke: var(--plot-bg); stroke-width: 2; cursor: grab; }
+.plot .crpt.pos { fill: var(--c1); }
+.plot .crpt.neg { fill: var(--c2); }
+.plot .crpt.zero { fill: var(--muted); }
+.plot .selring { fill: none; stroke: var(--fg); stroke-width: 2; stroke-dasharray: 3 3; }
+.plot .qline { stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.plot .sdline { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; fill: none; }
+.plot .qsign { font: 700 22px system-ui, sans-serif; opacity: 0.75; }
+.plot .qsign.pos { fill: var(--c1); }
+.plot .qsign.neg { fill: var(--c2); }
+.plot .axtitle { fill: var(--muted); font-size: 13px; font-family: system-ui, sans-serif; }
+
+/* legend marks that are not plain swatches */
+.legend .dotkey { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+.legend .dotkey.pos { background: var(--c1); }
+.legend .dotkey.neg { background: var(--c2); }
+.swatch.dashkey { background: repeating-linear-gradient(90deg, var(--fg) 0 4px, transparent 4px 7px); opacity: 0.7; height: 2px; }
+.swatch.sdkey { background: repeating-linear-gradient(90deg, var(--muted) 0 2px, transparent 2px 6px); height: 3px; }
+
+/* the z-score table: scrolls inside its own box on a narrow screen, never the page */
+.crtable { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.crtable table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.crtable th, .crtable td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.crtable thead th { font-weight: 650; vertical-align: bottom; line-height: 1.2; }
+.crtable thead .small { font-weight: 400; }
+.crtable tbody th { font-weight: 400; color: var(--muted); }
+.crtable tbody tr { cursor: pointer; }
+.crtable tr.pos .prod { color: var(--c1); font-weight: 650; }
+.crtable tr.neg .prod { color: var(--c2); font-weight: 650; }
+.crtable tr.sel { background: var(--hit); }
+.crtable tr.sel th { color: var(--fg); font-weight: 650; }
+.crtable tfoot th, .crtable tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--line); }
+.crtable tfoot th { text-align: left; }
+.crtnote { margin: 0; }
+@media (max-width: 420px) { .crtable th, .crtable td { padding: 4px 5px; font-size: 0.85rem; } }
+
+/* the formulas in the panel */
+.crbox { font-size: 0.9rem; line-height: 1.45; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: break-word; }
+.crbox > div + div { margin-top: 3px; }
+.crbox .crhead { margin: 0 0 4px; font-weight: 650; }
+
+/* the facts */
+.crfacts li { margin-bottom: 12px; }
+.crfacts .check, .crfacts .buttons { margin-top: 6px; }
+.crlive { margin: 4px 0 0; }
+
+/* the practice block */
+.crpbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin-bottom: 10px; }
+.crpbar .ctl { min-width: 0; flex: 1 1 220px; max-width: 340px; }
+.crprob { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 6px 16px 14px; }
+.crptype { margin: 6px 0 0; }
+.crgivens { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.crgivens table { border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.crgivens th, .crgivens td { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.crgivens thead th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.crgivens tbody th { font-weight: 650; white-space: nowrap; }
+.crgivens td:last-child { white-space: nowrap; font-weight: 600; }
+.crask { font-weight: 600; }
+.cranswers { display: grid; gap: 8px; }
+.crarow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.crarow label { min-width: 7.5em; }
+.crarow .tin { width: 8.5em; }
+.crarow .cru { color: var(--muted); font-size: 0.92rem; }
+.crmark { font-weight: 650; font-size: 0.92rem; }
+.crmark.yes { color: var(--c3); }
+.crmark.no { color: var(--c2); }
+.crfb { min-height: 1.5em; margin: 8px 0; color: var(--muted); }
+.crsol summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.crsol ol { margin: 8px 0 0; padding-left: 1.4em; }
+.crsol li { margin-bottom: 6px; overflow-wrap: break-word; }
+
+/* the one thing to take away, under the figure */
+p.notice { max-width: 70ch; margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c3); }
+.plot .mvl { font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+.legend .dotkey.zero { background: var(--muted); }
+/* on a phone each answer's label sits on its own line, with the box, the unit, and the mark below it */
+@media (max-width: 520px) { .crarow label { flex-basis: 100%; min-width: 0; } }

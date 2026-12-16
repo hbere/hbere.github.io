@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What least squares actually minimizes · Hal Beresford</title>
+<meta name="description" content="Drag a line through the data and see each residual drawn as a real square. The least-squares line is the one with the smallest total area, and one far-out point can swing it." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/least-squares-regression-line/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What least squares actually minimizes" />
+<meta property="og:description" content="Drag a line through the data and see each residual drawn as a real square. The least-squares line is the one with the smallest total area, and one far-out point can swing it." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/least-squares-regression-line/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/least-squares.css" />
+<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>What least squares <em>actually minimizes</em></h1>
+      <p class="lede">The least-squares line is the one line that makes the total area of the residual squares as small as possible.</p>
+      <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>Every line through a scatterplot leaves gaps between the points and the line. Least squares squares each gap and picks the line with the smallest total. Drawn to scale, each squared gap is a real square, so the best line is the one with the least total square area.</p>
+        <p>Why squares and not the gaps themselves? Gaps above the line are positive and gaps below are negative, so they cancel. Every line through the point of means has gaps that add to exactly 0, so a sum of 0 cannot pick out the best line. Squares never cancel.</p>
+        <p>Squaring has a cost. A point twice as far from the line adds four times the area, so a point far from the others in the x direction pulls the line hardest. In the One far point in x example, the slope is 0.912 without the circled point and 0.050 with it.</p>
+        <p>A line is written <span class="mv">ŷ</span> = a + bx, where a is the intercept, b is the slope, and <span class="mv">ŷ</span> is the predicted y. A residual is the vertical gap between a point and the line: residual = y − <span class="mv">ŷ</span>. Draw each residual as a real square, and the total area is the SSE, the sum of squared errors. n is the number of points, <span class="mv">x̄</span> and <span class="mv">ȳ</span> are the means of x and y, s<sub>x</sub> and s<sub>y</sub> are their standard deviations (SD), and (<span class="mv">x̄</span>, <span class="mv">ȳ</span>) is the point of means. r is the correlation, r² is the share of the spread in y that the line explains, and s is the SD of the residuals, √(SSE / (n − 2)). Drag the round handles to move your line, drag points to move the data, and tap empty space to add a point.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <div class="col">
+        <p class="start"><b>Start here:</b> drag one of the two round handles and watch the squares grow and shrink.</p>
+        <div class="app ">
+<div class="workspace">
+    <div class="figure" id="fig"></div>
+    <aside class="panel" id="panel" aria-label="Controls"></aside>
+  </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
+      <div class="col">
+        <ul class="qs">
+      <li>How close to the SSE of the least-squares line can you get by dragging the handles alone?</li>
+      <li>A point 1 unit off the line has a square of area 1. Move it 4 units off. Is the area 4 or 16?</li>
+      <li>Press Snap my line to best fit, then turn on Rotate my line about (<span class="mv">x̄</span>, <span class="mv">ȳ</span>). Does the sum of residuals stay 0 as you turn the line?</li>
+      <li>Turn on Rotate my line about (<span class="mv">x̄</span>, <span class="mv">ȳ</span>) and drag the handle. Where on the SSE parabola is the dot when your squares are smallest?</li>
+      <li>Choose One far point in x and turn on Compare: the least-squares line without the circled point. How much does the slope b change?</li>
+      <li>Drag the far point up and down, then drag a point near <span class="mv">x̄</span> the same distance. Which one moves the line more?</li>
+      <li>Choose One outlier. Which line moves more toward the outlier, least squares or least absolute deviations?</li>
+      <li>Turn on Show the point of means. Can you drag the data so the least-squares line misses it?</li>
+      <li>Choose Curved. What pattern shows up in the residual plot?</li>
+    </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> On a TI-84</h2>
+      <div class="col">
+        <p>Press STAT, choose 1:Edit, and type the x values in L1 and the y values in L2. Then press STAT, move to CALC, and choose 8:LinReg(a+bx) to get a and b for <span class="mv">ŷ</span> = a + bx. To see r and r² as well, run DiagnosticOn once from the catalog (2nd, then 0).</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Keep exploring</h2>
+      <div class="col">
+        <p>See also: <a href="/tutoring/resources/correlation-coefficient-from-z-scores/">Correlation from z-scores</a> shows where r comes from and why the least-squares slope is b = r·s<sub>y</sub>/s<sub>x</sub>.</p>
+    <p>Next: <a href="/tutoring/resources/regression-conditions-simulation/">The LINE conditions for regression inference</a> shows how often a 95% interval for the slope misses when a condition fails.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
+      <div class="col">
+        <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/least-squares.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

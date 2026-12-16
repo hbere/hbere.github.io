@@ -1,0 +1,45 @@
+/* The LINE conditions page (explore/regression-conditions.html, js/regression-conditions.js). Loaded after explorer.css. */
+.rctitle { margin: 0 0 4px; font-weight: 600; }
+.rcsum { margin: 4px 0 2px; font-size: 0.95rem; }
+.rcnext { margin-top: 6px; }
+.rcmech { margin: -4px 0 0; line-height: 1.45; }
+
+/* the graphs */
+.plot .truth { stroke: var(--c3); stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; }
+.plot .fitline { stroke-width: 3; fill: none; }
+.plot .dot.ptrc { fill: var(--fg); stroke: var(--plot-bg); stroke-width: 1.5; }
+.plot .timeline { fill: none; stroke: var(--c2); stroke-width: 1.2; opacity: 0.35; stroke-linejoin: round; }
+.plot .ivbar { stroke-width: 2.2; stroke-linecap: butt; opacity: 0.75; }
+.plot .ivbar.miss { stroke-width: 3; opacity: 1; }
+.plot .truthv { stroke: var(--c3); stroke-width: 2.5; }
+.plot .refv { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.plot .newy { fill: var(--plot-bg); stroke: var(--fg); stroke-width: 1.3; }
+.plot .pickrow { fill: var(--hit); }
+
+/* legend marks that are not plain swatches */
+.bgfgrc { background: var(--fg); width: 8px; height: 8px; border-radius: 50%; }
+.legend .ring { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fg); vertical-align: middle; margin-right: 6px; }
+.legend .dotk { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c1); vertical-align: middle; margin-right: 6px; }
+
+/* coverage cards in the panel */
+.rccov { display: grid; gap: 8px; }
+.rccov > p { margin: 0; }
+.rchead { margin: 0 0 4px; font-weight: 650; }
+.cov { border: 1px solid var(--line); border-left: 4px solid var(--c1); border-radius: 8px; padding: 6px 10px; background: var(--bg); }
+.cov.bad { border-left-color: var(--c2); }
+.cov.shown { box-shadow: 0 0 0 1px var(--accent); }
+.cov p { margin: 2px 0; font-size: 0.9rem; }
+.cov .covname { font-weight: 600; }
+.cov .covpct { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.cov.bad .covpct { color: var(--c2); }
+.cov .covpct .small { font-weight: 600; }
+
+/* the formulas and one sample's numbers */
+.rcbox { margin-top: 8px; font-size: 0.9rem; line-height: 1.45; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: break-word; }
+.rcbox > div + div { margin-top: 3px; }
+.rcbox .rchead { margin-top: 8px; }
+.rcbox .rchead:first-child { margin-top: 0; }
+.rcbox .small { margin-top: 4px; }
+
+/* the one thing to take away, under the figure */
+p.notice { max-width: 70ch; margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c3); }

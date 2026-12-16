@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Where the correlation r comes from · Hal Beresford</title>
+<meta name="description" content="Drag points and see each one's z-score rectangle push r up or pull it down. Why r has no units, why one point can flip its sign, and how r gives the least-squares slope." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/correlation-coefficient-from-z-scores/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Where the correlation r comes from" />
+<meta property="og:description" content="Drag points and see each one's z-score rectangle push r up or pull it down. Why r has no units, why one point can flip its sign, and how r gives the least-squares slope." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/correlation-coefficient-from-z-scores/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/correlation.css" />
+<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <h1>Where the correlation <em>r</em> comes from</h1>
+      <p class="lede">The correlation r adds up z<sub>x</sub>·z<sub>y</sub> over every point and divides by n − 1, so points in the upper-right and lower-left quadrants push r up and points in the other two pull it down.</p>
+      <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>Each point is one pair (x, y), and n is the number of points. <span class="mv">x̄</span> and <span class="mv">ȳ</span> are the means of x and y. s<sub>x</sub> and s<sub>y</sub> are their standard deviations (SD), found with n − 1: s<sub>x</sub> = √(Σ(x − <span class="mv">x̄</span>)² / (n − 1)), where Σ means add up over every point. A z-score counts how many SDs a value sits from its mean: z<sub>x</sub> = (x − <span class="mv">x̄</span>) / s<sub>x</sub> and z<sub>y</sub> = (y − <span class="mv">ȳ</span>) / s<sub>y</sub>. The dashed lines at <span class="mv">x̄</span> and <span class="mv">ȳ</span> split the graph into four quadrants. In the upper-right and lower-left quadrants z<sub>x</sub> and z<sub>y</sub> have the same sign, so the product z<sub>x</sub>·z<sub>y</sub> is positive (blue). In the other two it is negative (orange). The correlation is r = Σ z<sub>x</sub>·z<sub>y</sub> / (n − 1), and it is always between −1 and 1. The same numbers give the least-squares line <span class="mv">ŷ</span> = a + bx, where <span class="mv">ŷ</span> is the predicted y, b = r·s<sub>y</sub>/s<sub>x</sub> is the slope, and a = <span class="mv">ȳ</span> − b·<span class="mv">x̄</span> is the intercept. Drag a point to move it, and tap empty space to add one.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <div class="col">
+        <p class="start"><b>Start here:</b> drag one point across the dashed line at <span class="mv">x̄</span> and watch its rectangle change colour and its product change sign in the table.</p>
+        <div class="app ">
+<div class="workspace">
+    <div class="figure" id="fig"></div>
+    <aside class="panel" id="panel" aria-label="Controls"></aside>
+  </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Four facts about r</h2>
+      <div class="col">
+        <ul class="qs crfacts app">
+      <li id="fact-min"><b>r has no units.</b> Every z-score is a count of SDs, so changing the units of x or y leaves r the same. The slope b does change, because it is y units per x unit.</li>
+      <li id="fact-swap"><b>Swapping x and y leaves r the same but changes the line.</b> The product z<sub>x</sub>·z<sub>y</sub> does not care which variable comes first, but predicting x from y uses the slope r·s<sub>x</sub>/s<sub>y</sub>.</li>
+      <li id="fact-curve"><b>r measures only how well a straight line fits.</b> A strong curved pattern can have r near 0, so look at the scatterplot before you trust r.</li>
+      <li id="fact-flip"><b>One point can change the sign of r.</b> A point far out in a quadrant of the other sign adds a big product of its own.</li>
+    </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> Fill in the missing value</h2>
+      <div class="col">
+        <p>Each problem gives you some of <span class="mv">x̄</span>, s<sub>x</sub>, <span class="mv">ȳ</span>, s<sub>y</sub>, r, b, and a and asks for what is missing. Round to 2 decimal places. An answer counts as correct when it is within 0.01 of the exact answer, or within 0.1% of it when that is larger.</p>
+    <div id="practice" class="app crpractice"></div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Questions to try</h2>
+      <div class="col">
+        <ul class="qs">
+      <li>Choose Strong positive. Which points have the biggest rectangles, and where do they sit?</li>
+      <li>Drag one point toward (<span class="mv">x̄</span>, <span class="mv">ȳ</span>). Does its product in the table shrink or grow?</li>
+      <li>Choose One point flips the sign. What is r after you drag the point at 11.5 hours down into the lower-right quadrant?</li>
+      <li>Choose Curved. Is there a clear pattern, and what does r say about it?</li>
+      <li>Turn on Show in z-scores. Where did the dashed lines go?</li>
+      <li>In z-scores, how far above 0 does the least-squares line sit at z<sub>x</sub> = 1?</li>
+      <li>Turn on Measure the time in minutes instead of hours. Which numbers in the panel change, and which stay the same?</li>
+      <li>Turn on Swap x and y. Does the slope b stay the same?</li>
+      <li>Can you drag the points so that r is close to −1?</li>
+    </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VI.</span> On a TI-84</h2>
+      <div class="col">
+        <p>Press STAT, choose 1:Edit, and type the x values in L1 and the y values in L2. Then press STAT, move to CALC, and choose 2:2-Var Stats with L1 and L2 to get <span class="mv">x̄</span>, Sx, <span class="mv">ȳ</span>, and Sy (the calculator's Sx and Sy are s<sub>x</sub> and s<sub>y</sub>). STAT, CALC, 8:LinReg(a+bx) gives a and b, and r and r² as well once you run DiagnosticOn from the catalog (2nd, then 0).</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VII.</span> Keep exploring</h2>
+      <div class="col">
+        <p>See also: <a href="/tutoring/resources/least-squares-regression-line/">Least squares</a> draws each residual as a real square and finds the line with the smallest total area.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">VIII.</span> Want help?</h2>
+      <div class="col">
+        <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT and ACT are trademarks of their owners.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/correlation.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

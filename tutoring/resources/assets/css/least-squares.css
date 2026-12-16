@@ -1,0 +1,29 @@
+/* Least squares page (explore/least-squares.html, js/least-squares.js). Loaded after explorer.css. */
+.lsqtitle { margin: 0 0 4px; font-weight: 600; }
+.ssewrap .legend { margin-top: 6px; }
+.ssewrap .small { margin: 4px 0 0; }
+.plot .lab3 { fill: var(--c3); }
+.plot .without { stroke: var(--fg); stroke-width: 2.2; stroke-dasharray: 7 5; fill: none; }
+.plot .selring { fill: none; stroke: var(--fg); stroke-width: 2; stroke-dasharray: 3 3; }
+.plot .pivot { fill: var(--plot-bg); stroke: var(--c1); stroke-width: 3; }
+.bgfg { background: var(--fg); }
+
+/* your line beside the least-squares line */
+.lsqtable table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.lsqtable th, .lsqtable td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.lsqtable thead th { font-weight: 650; text-align: right; vertical-align: bottom; }
+.lsqtable tbody th { font-weight: 400; color: var(--muted); text-align: left; }
+.lsqtable td { text-align: right; font-weight: 600; }
+
+/* the AP formulas and the influence comparison */
+.lsqbox { font-size: 0.9rem; line-height: 1.45; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: break-word; }
+.lsqbox > div + div { margin-top: 3px; }
+.lsqbox .lsqhead { margin: 0 0 4px; font-weight: 650; }
+.lsqbox .small { margin-top: 4px; }
+
+/* the one thing to take away, under the figure */
+p.notice { max-width: 70ch; margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c3); }
+
+/* the least-squares line under yours, smaller */
+.eq .eqsub { font-size: 0.95rem; font-weight: 600; margin-top: 2px; }
+.lsqtable thead th { white-space: nowrap; }
