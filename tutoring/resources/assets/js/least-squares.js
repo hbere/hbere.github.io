@@ -92,6 +92,7 @@
   const plot = new Plot(fig, { width: 560, height: 560, xmin: LO, xmax: HI, ymin: LO, ymax: HI, pad: { l: 30, r: 12, t: 12, b: 26 }, xStep: 1, yStep: 1, label: 'Scatter plot with your line and its residual squares' });
   const legend = h('div', { class: 'legend' }, fig);
   const said = h('p', { class: 'vh', 'aria-live': 'polite' }, fig); // what a key press did, for a screen reader
+  h('p', { class: 'vh', id: 'ls-keys' }, fig, 'Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps. The sliders move your line.');
 
   /* SSE against the slope b, for lines through (x̄, ȳ). Shown in pivot mode. */
   const sseWrap = h('div', { class: 'ssewrap' }, fig);
@@ -234,6 +235,7 @@
      sliders. Tab leaves the graph as usual. */
   svg.setAttribute('tabindex', '0');
   svg.setAttribute('role', 'application');
+  svg.setAttribute('aria-describedby', 'ls-keys');
   const keyPick = () => (C.state.sel >= 0 && C.state.sel < points.length ? C.state.sel : 0);
   const pointWords = (i) => `Point ${i + 1} of ${points.length}, at (${fmt(points[i][0], 1)}, ${fmt(points[i][1], 1)})`;
   svg.addEventListener('keydown', (e) => {
@@ -359,9 +361,7 @@
     // the point the arrow keys move, ringed while the graph has keyboard focus
     const kp = s.sel >= 0 && s.sel < points.length ? s.sel : 0;
     if (points.length && svg.matches(':focus-visible')) plot.raw('circle', { cx: plot.sx(points[kp][0]), cy: plot.sy(points[kp][1]), r: 16, class: 'selring' }, true);
-    svg.setAttribute('aria-label', 'Scatter plot with your line and its residual squares. '
-      + (points.length ? `${pointWords(kp)} is picked. Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps. ` : '')
-      + 'The sliders move your line.');
+    svg.setAttribute('aria-label', 'Scatter plot with your line and its residual squares');
     if (piv) {
       const hp = pivotHandle(fit, s.b);
       plot.raw('circle', { cx: plot.sx(fit.mx), cy: plot.sy(fit.my), r: 6, class: 'pivot' }, true);

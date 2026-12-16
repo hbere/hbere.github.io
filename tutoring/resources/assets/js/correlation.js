@@ -98,6 +98,7 @@
   const sum1 = h('p', { class: 'crsum' }, fig);
   sum1.setAttribute('aria-live', 'polite');
   const said = h('p', { class: 'vh', 'aria-live': 'polite' }, fig); // what a key press did, for a screen reader
+  h('p', { class: 'vh', id: 'corr-keys' }, fig, 'Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps.');
   const legend = h('div', { class: 'legend' }, fig);
   const echo = h('p', { class: 'small crecho' }, fig);
   echo.innerHTML = 'Like the squares on the least-squares page, each rectangle is a real area: in z-scores its area is exactly z<sub>x</sub>·z<sub>y</sub>, so r is the total signed area divided by n − 1.';
@@ -228,6 +229,7 @@
      first. Tab leaves the graph as usual. */
   svg.setAttribute('tabindex', '0');
   svg.setAttribute('role', 'application');
+  svg.setAttribute('aria-describedby', 'corr-keys');
   const keyPick = () => (C.state.sel >= 0 && C.state.sel < points.length ? C.state.sel : 0);
   function pointWords(i) {
     const nm = names(CTX[C.state.ctx], C.state), [X, Y] = view([points[i]], C.state)[0];
@@ -348,8 +350,7 @@
     }
     if (s.sel >= 0 && disp[s.sel]) plot.raw('circle', { cx: disp[s.sel].X, cy: disp[s.sel].Y, r: 12, class: 'selring' }, true);
     else if (disp[0] && svg.matches(':focus-visible')) plot.raw('circle', { cx: disp[0].X, cy: disp[0].Y, r: 12, class: 'selring' }, true);
-    plot.svg.setAttribute('aria-label', (st.ok ? `Scatterplot of ${n} points split at the means. r = ${fx(st.r, 3)}. ` : `Scatterplot of ${n} points. `)
-      + `${pointWords(s.sel >= 0 && s.sel < n ? s.sel : 0)} is picked. Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps.`);
+    plot.svg.setAttribute('aria-label', 'Scatterplot split into four quadrants at the means');
 
     gtitle.textContent = zv ? `${nm.y.name} against ${nm.x.name.toLowerCase()}, in z-scores` : `${nm.y.name} against ${nm.x.name.toLowerCase()}`;
     about.textContent = ctx.about;

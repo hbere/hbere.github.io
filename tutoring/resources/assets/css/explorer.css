@@ -516,3 +516,10 @@ main.concept { max-width: 900px; }
   .workspace:has(> .figure.uc) > .panel.dock > .readout { grid-row: 2 / span 5; }
   .workspace:has(> .figure.uc) > .panel.dock > .buttons { grid-row: 7; }
 }
+
+/* A docked panel covers the bottom of a phone screen: keep a focused control above it (WCAG 2.4.11;
+   second site review, 2026-12-16). */
+@media (max-width: 860px) {
+  html:has(.panel.dock) { scroll-padding-bottom: 42svh; }
+  html:has(.panel.dock.folded) { scroll-padding-bottom: 48px; }
+}

@@ -267,6 +267,9 @@
     if (p.querySelector(':scope > .dockbtn')) continue;
     const b = h('button', { type: 'button', class: 'dockbtn', 'aria-expanded': 'true' }, null, 'Controls');
     p.prepend(b);
+    if (!p.id) p.id = 'dock-' + document.querySelectorAll('aside.panel.dock').length;
+    b.id = p.id + '-bar'; b.setAttribute('aria-controls', p.id);
+    p.removeAttribute('aria-label'); p.setAttribute('aria-labelledby', b.id);
     b.addEventListener('click', () => { b.setAttribute('aria-expanded', String(!p.classList.toggle('folded'))); });
   }
 
