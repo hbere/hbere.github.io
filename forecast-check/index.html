@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hal Beresford · Forecast check</title>
+<title>Forecast check · Hal Beresford</title>
 <meta name="description" content="Paste your forecasts and what actually happened. You’ll get an honest scorecard: bias, accuracy, and calibration. Runs entirely in your browser." />
 <link rel="canonical" href="https://halberesford.com/forecast-check/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Hal Beresford · Forecast check" />
+<meta property="og:title" content="Forecast check · Hal Beresford" />
 <meta property="og:description" content="Paste your forecasts and what actually happened. You’ll get an honest scorecard: bias, accuracy, and calibration. Runs entirely in your browser." />
 <meta property="og:url" content="https://halberesford.com/forecast-check/" />
 <meta property="og:site_name" content="Hal Beresford" />
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Hal Beresford — forecast check, set over a faint field of contour lines." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Hal Beresford · Forecast check" />
+<meta name="twitter:title" content="Forecast check · Hal Beresford" />
 <meta name="twitter:description" content="Paste your forecasts and what actually happened. You’ll get an honest scorecard: bias, accuracy, and calibration. Runs entirely in your browser." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-<link rel="stylesheet" href="/site.css?v=9" />
+<link rel="stylesheet" href="/site.css?v=10" />
 <style>
 :root{
   /* The tool's own tokens, mapped onto the site palette in site.css. Chart
@@ -33,38 +33,39 @@
   --grid:color-mix(in srgb, var(--rule) 55%, transparent); --band:color-mix(in srgb, var(--rule) 45%, transparent);
   --accent:var(--contour-dp); --on-accent:#ffffff;
   --s1:#2a78d6; --s2:#eb6834; --bar-muted:#b7c6cb;
+  --s1-t:#1d63b8; --s2-t:#a83f0c; --ctl:var(--ink-2); /* text and control edges at 4.5:1 and 3:1 (review, 2026-12-16) */
   --tip-bg:var(--ink); --tip-ink:var(--paper); --focus:var(--contour-dp); --note-bg:var(--paper-2);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --s1:#4f97ec; --s2:#ef7a45; --bar-muted:#3b6176; --on-accent:#08202e; }
+  :root:not([data-theme="light"]){ --s1:#4f97ec; --s2:#ef7a45; --s1-t:#4f97ec; --s2-t:#ef7a45; --bar-muted:#3b6176; --on-accent:#08202e; }
 }
-:root[data-theme="dark"]{ --s1:#4f97ec; --s2:#ef7a45; --bar-muted:#3b6176; --on-accent:#08202e; }
+:root[data-theme="dark"]{ --s1:#4f97ec; --s2:#ef7a45; --s1-t:#4f97ec; --s2-t:#ef7a45; --bar-muted:#3b6176; --on-accent:#08202e; }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 fieldset.modes{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
 fieldset.modes legend{font-weight:600;margin-bottom:8px;padding:0}
-.modes label{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--surface)}
+.modes label{display:flex;align-items:center;gap:8px;border:1px solid var(--ctl);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--surface)}
 .modes label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .modes .hint{color:var(--ink-3);font-size:14px}
 .help{color:var(--ink-2);font-size:15px;margin:4px 0 8px}
-textarea{width:100%;min-height:200px;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:14px/1.5 var(--f-mono);resize:vertical}
+textarea{width:100%;min-height:200px;padding:12px;border:1px solid var(--ctl);border-radius:8px;background:var(--surface);color:var(--ink);font:14px/1.5 var(--f-mono);resize:vertical}
 textarea:focus,button:focus-visible,input:focus-visible,select:focus-visible,.filebtn:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-button,.filebtn{font:inherit;font-size:15px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button,.filebtn{font:inherit;font-size:15px;border:1px solid var(--ctl);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 button.quiet{border-color:transparent;background:transparent;color:var(--ink-2);padding-left:6px;padding-right:6px}
 .filebtn input{position:absolute;opacity:0;width:1px;height:1px}
 .filebtn{position:relative}
 .nowrap{white-space:nowrap}
-.tol input{width:64px;font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tol input{width:64px;font:inherit;padding:6px 8px;border:1px solid var(--ctl);border-radius:6px;background:var(--surface);color:var(--ink)}
 .mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px;padding:12px;border:1px solid var(--rule);border-radius:8px}
 .mapping label{display:block;font-size:14px;color:var(--ink-2);margin-bottom:4px}
-.mapping select{width:100%;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink)}
+.mapping select{width:100%;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--ctl);border-radius:6px;background:var(--surface);color:var(--ink)}
 .mapping .cap{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink-2)}
 .msg{min-height:1.5em;margin:12px 0 0;color:var(--ink-2)}
-.msg.err{color:var(--s2);font-weight:600}
+.msg.err{color:var(--s2-t);font-weight:600}
 .sample-note{background:var(--note-bg);border-left:3px solid var(--ochre);padding:8px 12px;margin:0 0 16px;font-size:15px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media (max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}}
@@ -87,7 +88,7 @@ svg.chart text{font-family:inherit}
 .ln{fill:none;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round}
 .ln-a{stroke:var(--s1)} .ln-f{stroke:var(--s2)}
 .lbl{font-size:13px;font-weight:600}
-.lbl-a{fill:var(--s1)} .lbl-f{fill:var(--s2)}
+.lbl-a{fill:var(--s1-t)} .lbl-f{fill:var(--s2-t)}
 .cross{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
 .dot-a{fill:var(--s1);stroke:var(--surface);stroke-width:2}
 .dot-f{fill:var(--s2);stroke:var(--surface);stroke-width:2}
@@ -127,7 +128,7 @@ h2.marg{margin:0;font-weight:400}
   <header class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/forecasting/" class="home">Forecasting</a></nav>
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/forecasting/" class="home">Forecasting</a></nav>
       <h1>Forecast <em>check</em></h1>
       <p class="lede">Paste your forecasts and what actually happened. You’ll get an honest scorecard: bias, accuracy, and calibration.</p>
     </div>
@@ -871,9 +872,20 @@ h2.marg{margin:0;font-weight:400}
     var tol = Math.max(0, num($('tol').value) || 0) / 100;
     var r = state.mode === 'amounts' ? scoreAmounts(state.parsed, state.map, tol) : scoreProbs(state.parsed, state.map);
     if (r.error) { setMsg(r.error, true); $('results').hidden = true; return; }
-    setMsg('Scored ' + r.items.length + ' forecasts' + (r.skipped ? '; skipped ' + r.skipped + (r.skipped === 1 ? ' row' : ' rows') + ' I couldn’t read.' : '.'), false);
+    setMsg('Scored ' + r.items.length + ' forecasts.' + (r.skipped ? ' Skipped ' + r.skipped + (r.skipped === 1 ? ' row' : ' rows') + ' I couldn’t read.' : '') + ' Your scorecard is below.', false);
     state.last = r;
     render(r);
+    return true;
+  }
+  /* After an explicit score, bring the scorecard into view if it is below the fold (phones). */
+  function showResults(ok) {
+    if (!ok) return;
+    var h = $('h-score');
+    if (h.getBoundingClientRect().top < window.innerHeight * 0.75) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.setAttribute('tabindex', '-1');
+    h.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    h.focus({ preventScroll: true });
   }
   function setMode(mode) {
     state.mode = mode;
@@ -890,8 +902,8 @@ h2.marg{margin:0;font-weight:400}
       if ($('data').value.trim()) run(false); else { $('results').hidden = true; $('mapping').hidden = true; setMsg(''); }
     });
   });
-  $('score').addEventListener('click', function () { run(true); });
-  $('sample').addEventListener('click', function () { $('data').value = SAMPLE[state.mode].text(); state.sample = true; state.parsed = null; run(false); });
+  $('score').addEventListener('click', function () { showResults(run(true)); });
+  $('sample').addEventListener('click', function () { $('data').value = SAMPLE[state.mode].text(); state.sample = true; state.parsed = null; showResults(run(false)); });
   $('clear').addEventListener('click', function () {
     $('data').value = ''; state.sample = false; state.parsed = null; state.last = null;
     $('results').hidden = true; $('mapping').hidden = true; setMsg('');
@@ -903,7 +915,7 @@ h2.marg{margin:0;font-weight:400}
     if (!f) return;
     if (f.size > 5e6) { setMsg('That file is over 5 MB. Paste a smaller extract instead.', true); return; }
     var rd = new FileReader();
-    rd.onload = function () { $('data').value = String(rd.result || ''); state.sample = false; state.parsed = null; run(false); e.target.value = ''; };
+    rd.onload = function () { $('data').value = String(rd.result || ''); state.sample = false; state.parsed = null; showResults(run(false)); e.target.value = ''; };
     rd.onerror = function () { setMsg('I couldn’t read that file.', true); };
     rd.readAsText(f);
   });

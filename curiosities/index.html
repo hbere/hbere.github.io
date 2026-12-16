@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hal Beresford · A cabinet of curiosities</title>
+<title>A cabinet of curiosities · Hal Beresford</title>
 <meta name="description" content="Exhibits collected while building forecasting systems, from a six-dimensional cube to a 24.8°F June morning in Denver." />
 <link rel="canonical" href="https://halberesford.com/curiosities/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Hal Beresford · A cabinet of curiosities" />
+<meta property="og:title" content="A cabinet of curiosities · Hal Beresford" />
 <meta property="og:description" content="Exhibits collected while building forecasting systems, from a six-dimensional cube to a 24.8°F June morning in Denver." />
 <meta property="og:url" content="https://halberesford.com/curiosities/" />
 <meta property="og:site_name" content="Hal Beresford" />
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A cabinet of curiosities — Hal Beresford. A wireframe tesseract above the title, with the line: hypercubes, compounding, instruments that lie, cloud bills." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Hal Beresford · A cabinet of curiosities" />
+<meta name="twitter:title" content="A cabinet of curiosities · Hal Beresford" />
 <meta name="twitter:description" content="Exhibits collected while building forecasting systems, from a six-dimensional cube to a 24.8°F June morning in Denver." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -34,7 +34,7 @@
     --accent:     #0d6f68;
     --accent-2:   #0b5b55;
     --series-1:   #0d6f68;
-    --series-2:   #b4671f;
+    --series-2:   #94521a;
     --flag:       #a8332a;
     --grid:       #d3e0e5;
     --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -42,6 +42,8 @@
     --font-mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --measure:    38rem;
   }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--paper); padding: 0.7rem 1rem; font-weight: 600; }
+  .skip:focus { left: 1rem; top: 1rem; }
   @media (prefers-color-scheme: dark) {
     :root {
       --paper:    #08202e;
@@ -300,9 +302,10 @@
 </style>
 </head>
 <body>
-  <main class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <main class="wrap" id="main">
 
-    <p class="eyebrow"><a href="/">Hal Beresford</a> · Curiosities</p>
+    <nav class="eyebrow" aria-label="Breadcrumb"><a href="/">Hal Beresford</a> <span aria-hidden="true">·</span> <span aria-current="page">Curiosities</span></nav>
 
     <h1>A cabinet of curiosities</h1>
 
