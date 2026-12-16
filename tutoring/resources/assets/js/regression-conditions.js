@@ -263,7 +263,7 @@
     if (M.cond === 'none') return `All four conditions hold. The true mean is the line μ<sub>y</sub> = 2 + 3x, and the errors are Normal and independent with the same SD σ = 3 at every x.`;
     if (k === 0) return 'At strength 0 the condition is met, so this is the same model as None.';
     if (M.cond === 'linear') return `The true mean is a curve, μ<sub>y</sub> = 2 + 3x + ${fx(K_CURVE * k, 2)}(x − 5.5)², which bends up at both ends. A curve has no single true slope, so this case scores the intervals at x = 10, where the curve's mean is μ<sub>y</sub> = ${fx(M.mu0, 2)}.`;
-    if (M.cond === 'independent') return `Each error keeps ${fx(M.rho, 2)} of the one before it (ρ = ${fx(M.rho, 2)}, the correlation between neighbours in time order), plus fresh noise, so errors come in runs. Each error still has SD σ = 3.`;
+    if (M.cond === 'independent') return `Each error keeps ${fx(M.rho, 2)} of the one before it (ρ = ${fx(M.rho, 2)}, the correlation between neighbors in time order), plus fresh noise, so errors come in runs. Each error still has SD σ = 3.`;
     if (M.cond === 'normal') return `The errors are right-skewed with SD σ = 3. Each error mixes a Normal part with an exponential part that carries ${fmt(100 * k * k, 0)}% of its variance, so most errors sit a little below the line and a few land far above it.`;
     return `The error SD grows with x, from ${fx(M.sd[0], 2)} at x = 1 to ${fx(M.sd0, 2)} at x = 10, a fan. The average variance is still σ² = 9.`;
   }
