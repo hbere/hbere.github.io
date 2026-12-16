@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="/site.css?v=9" />
 <style>
 :root{
   /* The tool's own tokens, mapped onto the site palette in site.css. Chart
@@ -123,16 +123,17 @@ h2.marg{margin:0;font-weight:400}
 </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <p class="survey"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/forecasting/" class="home">Finance &amp; forecasting</a></p>
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/forecasting/" class="home">Forecasting</a></nav>
       <h1>Forecast <em>check</em></h1>
       <p class="lede">Paste your forecasts and what actually happened. You’ll get an honest scorecard: bias, accuracy, and calibration.</p>
     </div>
   </header>
 
-<main class="doc">
+<main class="doc" id="main">
 
   <section class="band" aria-labelledby="h-input">
     <h2 class="marg" id="h-input"><span class="no">I.</span> Your numbers</h2>

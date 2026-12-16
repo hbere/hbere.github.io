@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-<link rel="stylesheet" href="/site.css?v=8" />
+<link rel="stylesheet" href="/site.css?v=9" />
 <style>
   pre.prog { font-family: var(--f-mono); font-size: 0.95rem; line-height: 1.55; background: var(--paper-2, rgba(127,127,127,0.08)); border-left: 3px solid var(--contour); padding: 1rem 1.2rem; margin: 0 0 1.3rem; overflow-x: auto; max-width: 62ch; }
   code { font-family: var(--f-mono); font-size: 0.92em; }
@@ -48,17 +48,18 @@
 </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <p class="survey"><a href="/tutoring/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></p>
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em>&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
       <h1>Your first TI-84 program: <em>the quadratic formula</em></h1>
       <p class="lede">Five lines to type into your own calculator, each line explained.</p>
       <p class="byline">By Hal Beresford, who tutors math, statistics, French, and test prep online and in Pasadena. <a href="/tutoring/">About tutoring &rarr;</a></p>
     </div>
   </header>
 
-  <main class="doc">
+  <main class="doc" id="main">
     <section class="band">
       <h2 class="marg"><span class="no">I.</span> Why type it in</h2>
       <div class="col">

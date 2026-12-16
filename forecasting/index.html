@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hal Beresford · Finance &amp; forecasting</title>
-<meta name="description" content="A one-person automated forecasting system that trades Kalshi prediction markets: data pipelines, calibrated models, and live execution." />
+<title>Forecasting for businesses · Hal Beresford</title>
+<meta name="description" content="Forecasts and planning models for businesses, built on point-in-time data and scored honestly against what actually happened. Check your own forecasts for free." />
 <link rel="canonical" href="https://halberesford.com/forecasting/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Hal Beresford · Finance &amp; forecasting" />
-<meta property="og:description" content="A one-person automated forecasting system that trades Kalshi prediction markets: data pipelines, calibrated models, and live execution." />
+<meta property="og:title" content="Forecasting for businesses · Hal Beresford" />
+<meta property="og:description" content="Forecasts and planning models for businesses, built on point-in-time data and scored honestly against what actually happened. Check your own forecasts for free." />
 <meta property="og:url" content="https://halberesford.com/forecasting/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/forecasting/og.png?v=4" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="There's a class of question with a real answer we just don't know yet — Hal Beresford, finance &amp; forecasting. Set over a faint field of isobar contours." />
+<meta property="og:image:alt" content="There's a class of question with a real answer we just don't know yet — Hal Beresford, forecasting for businesses. Set over a faint field of isobar contours." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Hal Beresford · Finance &amp; forecasting" />
-<meta name="twitter:description" content="A one-person automated forecasting system that trades Kalshi prediction markets: data pipelines, calibrated models, and live execution." />
+<meta name="twitter:title" content="Forecasting for businesses · Hal Beresford" />
+<meta name="twitter:description" content="Forecasts and planning models for businesses, built on point-in-time data and scored honestly against what actually happened. Check your own forecasts for free." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -33,7 +33,7 @@
     --rule:    #bfd0d6;
     --contour: #6fd3c7;   /* the avatar mint */
     --contour-dp: #0d6f68;
-    --ochre:   #b4671f;
+    --ochre:   #94521a;   /* 5.1:1 on paper (review, 2026-12-16) */
     --f-disp:  "Fraunces", "Iowan Old Style", Georgia, serif;
     --f-body:  "Public Sans", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     --f-mono:  "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -76,7 +76,9 @@
     text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.6rem;
   }
   .survey em { font-style: normal; color: var(--contour-dp); }
-  .survey a.home { color: inherit; text-decoration: none; }
+  .survey a.home { color: inherit; text-decoration: none; display: inline-block; padding: 0.45rem 0; }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--paper); padding: 0.7rem 1rem; font-weight: 600; }
+  .skip:focus { left: 1rem; top: 1rem; }
   .survey a.home:hover { text-decoration: underline; }
   h1 {
     font-family: var(--f-disp);
@@ -158,21 +160,47 @@
 </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <p class="survey"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> Finance &amp; forecasting</p>
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em>&middot;</em> Forecasting</nav>
       <h1>There's a class of question with a real answer we just don't know <em>yet.</em></h1>
-      <p class="lede">Will some measurable event happen and by when?</p>
+      <p class="lede">Will some measurable event happen, and by when? I build forecasts for businesses and score every one against what actually happened.</p>
     </div>
   </header>
 
-  <main class="doc">
+  <main class="doc" id="main">
     <section class="band">
-      <h2 class="marg"><span class="no">I.</span> The system</h2>
+      <h2 class="marg"><span class="no">I.</span> What I do</h2>
       <div class="col">
-        <p>Since the end of 2025 I've been building a system that competes in prediction markets. It gathers public data across a range of domains, turns it into calibrated probabilities, and, where its estimate disagrees with the market's probability, places a trade. Then it settles up, scores how it did, and learns from the record.</p>
-        <p>It runs by itself: <b>dozens of forecasting pipelines</b> operate unattended on a single server all day and alert me only when something breaks. Building it touched everything — data engineering, statistical modeling, live financial execution, and the unglamorous reliability work that keeps an automated system from quietly going wrong.</p>
+        <p><b>Forecasting and analytics.</b> Forecasts of the numbers you plan around, built on data that only uses what was known at the time, and scored honestly against what actually happened.</p>
+        <p><b>Finance teams.</b> Scorecards, planning models, and the automation that keeps them current.</p>
+        <p><b>Data pipelines.</b> Pipelines that run unattended, reconcile to the source of truth, and fail safely.</p>
+        <p>Not sure how good your current forecasts are? The <a href="/forecast-check/">forecast check</a> scores them for bias, accuracy, and calibration, right in your browser.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">II.</span> How I work</h2>
+      <div class="col">
+        <div class="stages">
+          <div>
+            <span class="ln"></span>
+            <h3>Gather</h3>
+            <p>Data from many sources, cleaned and made <b>point-in-time honest</b> so a backtest can't peek at the future.</p>
+          </div>
+          <div>
+            <span class="ln"></span>
+            <h3>Forecast</h3>
+            <p>Probabilistic models, <b>calibrated</b> and scored against real outcomes rather than trusted on faith.</p>
+          </div>
+          <div>
+            <span class="ln"></span>
+            <h3>Run</h3>
+            <p>Pipelines that update on their own and are <b>built to fail safely</b> when something goes wrong.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -184,7 +212,7 @@
             <canvas id="calib" width="600" height="470" role="img" aria-label="An illustrative calibration curve: predicted probabilities plotted against how often events actually happened, hugging the diagonal line of perfect calibration."></canvas>
           </div>
           <figcaption>
-            <b>Honest scorekeeping.</b> When the system says <span class="pc">70%</span>, the event should happen about <span class="pc">70%</span> of the time. Making the evaluation trustworthy is half the work.
+            <b>Honest scorekeeping.</b> When a forecast says <span class="pc">70%</span>, the event should happen about <span class="pc">70%</span> of the time. Making the evaluation trustworthy is half the work.
             <span class="cav">Chart illustrative &mdash; the result below is a real score</span>
           </figcaption>
         </figure>
@@ -193,32 +221,10 @@
     </section>
 
     <section class="band">
-      <h2 class="marg"><span class="no">II.</span> What it involves</h2>
+      <h2 class="marg"><span class="no">III.</span> The proof</h2>
       <div class="col">
-        <div class="stages">
-          <div>
-            <span class="ln"></span>
-            <h3>Gather</h3>
-            <p>Public data from many sources, cleaned and made <b>point-in-time honest</b> so a backtest can't peek at the future.</p>
-          </div>
-          <div>
-            <span class="ln"></span>
-            <h3>Forecast</h3>
-            <p>Probabilistic models, <b>calibrated</b> and scored against real outcomes rather than trusted on faith.</p>
-          </div>
-          <div>
-            <span class="ln"></span>
-            <h3>Execute</h3>
-            <p>Live orders placed and reconciled automatically, <b>built to fail safely</b> when something goes wrong.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <h2 class="marg"><span class="no">III.</span> Why it carries over</h2>
-      <div class="col">
-        <p>These are the same disciplines a finance team relies on. Point-in-time data so a forecast or a backtest only uses what was known at the time. Calibrated forecasts so a stated probability means what it says. Honest scoring so the record shows how the forecasts actually did.</p>
+        <p>Since the end of 2025 I&rsquo;ve built and run a forecasting system of my own. It gathers public data across a range of domains, turns it into calibrated probabilities, tests them against live prediction markets, and scores every forecast against what actually happened.</p>
+        <p>It runs by itself: <b>dozens of forecasting pipelines</b> operate unattended on a single server and alert me only when something breaks.</p>
       </div>
     </section>
 
@@ -226,35 +232,25 @@
       <h2 class="marg"><span class="no">IV.</span> Published</h2>
       <div class="col">
         <a class="hold" href="/forecast-check/">
-          <h3>forecast check <span class="arw">&rarr;</span></h3>
+          <h3>Forecast check <span class="arw">&rarr;</span></h3>
           <p>Paste your forecasts and actuals to get a scorecard on bias, accuracy, and calibration. It runs entirely in your browser.</p>
         </a>
         <a class="hold" href="https://github.com/hbere/kalshi-transport">
           <h3>kalshi-transport <span class="arw">&rarr;</span></h3>
-          <p>The forecasting stays private — the engineering underneath it is open. An exchange client handling authentication, correct fee math, and crash-safe order submission. A clean, well-tested sample of how I build production systems.</p>
+          <p>The forecasting stays private, but the engineering underneath it is open: an exchange client handling authentication, correct fee math, and crash-safe order submission. A clean, well-tested sample of how I build production systems.</p>
         </a>
         <a class="hold" href="/curiosities/">
-          <h3>cabinet of curiosities <span class="arw">&rarr;</span></h3>
-          <p>Things I've run into along the way that were interesting enough to mount and label — the ladder from a point to a six-dimensional cube, why compounding ignores the size of your fortune, and the June morning a Denver thermometer reported 24.8&deg;F.</p>
+          <h3>Cabinet of curiosities <span class="arw">&rarr;</span></h3>
+          <p>Things I&rsquo;ve run into along the way that were interesting enough to mount and label: the ladder from a point to a six-dimensional cube, why compounding ignores the size of your fortune, and the June morning a Denver thermometer reported 24.8&deg;F.</p>
         </a>
       </div>
     </section>
 
     <section class="band">
-      <h2 class="marg"><span class="no">V.</span> Work with me</h2>
+      <h2 class="marg"><span class="no">V.</span> Contact</h2>
       <div class="col">
-        <p>I'm available for full-time roles and contract work.</p>
-        <p><b>Forecasting and analytics.</b> Building forecasts that are scored honestly, and the point-in-time data underneath them.</p>
-        <p><b>Data and trading infrastructure.</b> Pipelines that run unattended, reconcile to the source of truth, and fail safely.</p>
-        <p><b>Finance teams.</b> Scorecards, planning models, and the automation that keeps them current.</p>
-        <p>The fastest way to see how I work is a 30-minute walkthrough of the live system. Write to <!--email_off--><a href="mailto:hello@halberesford.com">hello@halberesford.com</a><!--/email_off-->.</p>
-      </div>
-    </section>
-
-    <section class="band">
-      <h2 class="marg"><span class="no">VI.</span> Contact</h2>
-      <div class="col">
-        <div class="contact" style="margin-top:0">
+        <p>Tell me the number you need to forecast. To see how I work, ask for a 30-minute walkthrough of a live system.</p>
+        <div class="contact">
           <!--email_off--><a href="mailto:hello@halberesford.com">hello@halberesford.com</a><!--/email_off-->
           <a href="https://www.linkedin.com/in/halberesford">linkedin.com/in/halberesford</a>
         </div>
@@ -264,7 +260,8 @@
 
   <footer>
     <div class="foot-in">
-      Built and operated solo. Not affiliated with or endorsed by Kalshi. Figures marked illustrative are reconstructions, not records. Views here are my own and not those of any employer. Shared for educational purposes only — nothing on this site is investment advice.<br />
+      Built and operated solo. kalshi-transport is not affiliated with or endorsed by Kalshi. Figures marked illustrative are reconstructions, not records. Views here are my own and not those of any employer. Shared for educational purposes only — nothing on this site is investment advice.<br />
+      Looking for a tutor? See <a href="/tutoring/">tutoring</a>.<br />
       &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
     </div>
   </footer>

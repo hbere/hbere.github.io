@@ -6,7 +6,7 @@
     --rule:    #bfd0d6;
     --contour: #6fd3c7;   /* the avatar mint */
     --contour-dp: #0d6f68;
-    --ochre:   #b4671f;
+    --ochre:   #94521a;   /* 5.1:1 on paper; #b4671f was 3.6:1 (review, 2026-12-16) */
     --f-disp:  "Fraunces", "Iowan Old Style", Georgia, serif;
     --f-body:  "Public Sans", system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
     --f-mono:  "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -49,7 +49,9 @@
     text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.6rem;
   }
   .survey em { font-style: normal; color: var(--contour-dp); }
-  .survey a.home { color: inherit; text-decoration: none; }
+  .survey a.home { color: inherit; text-decoration: none; display: inline-block; padding: 0.45rem 0; }  /* a 24px tap target */
+  .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--paper); padding: 0.7rem 1rem; font-weight: 600; }
+  .skip:focus { left: 1rem; top: 1rem; }
   .survey a.home:hover { text-decoration: underline; }
   h1 {
     font-family: var(--f-disp);
