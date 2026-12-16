@@ -38,8 +38,8 @@
 .crtable thead .small { font-weight: 400; }
 .crtable tbody th { font-weight: 400; color: var(--muted); }
 .crtable tbody tr { cursor: pointer; }
-.crtable tr.pos .prod { color: var(--c1); font-weight: 650; }
-.crtable tr.neg .prod { color: var(--c2); font-weight: 650; }
+.crtable tr.pos .prod { color: var(--c1-text); font-weight: 650; }
+.crtable tr.neg .prod { color: var(--c2-text); font-weight: 650; }
 .crtable tr.sel { background: var(--hit); }
 .crtable tr.sel th { color: var(--fg); font-weight: 650; }
 .crtable tfoot th, .crtable tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--line); }
@@ -75,8 +75,8 @@
 .crarow .tin { width: 8.5em; }
 .crarow .cru { color: var(--muted); font-size: 0.92rem; }
 .crmark { font-weight: 650; font-size: 0.92rem; }
-.crmark.yes { color: var(--c3); }
-.crmark.no { color: var(--c2); }
+.crmark.yes { color: var(--c3-text); }
+.crmark.no { color: var(--c2-text); }
 .crfb { min-height: 1.5em; margin: 8px 0; color: var(--muted); }
 .crsol summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .crsol ol { margin: 8px 0 0; padding-left: 1.4em; }

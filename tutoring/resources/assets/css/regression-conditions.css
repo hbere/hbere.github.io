@@ -31,7 +31,7 @@
 .cov p { margin: 2px 0; font-size: 0.9rem; }
 .cov .covname { font-weight: 600; }
 .cov .covpct { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.cov.bad .covpct { color: var(--c2); }
+.cov.bad .covpct { color: var(--c2-text); }
 .cov .covpct .small { font-weight: 600; }
 
 /* the formulas and one sample's numbers */

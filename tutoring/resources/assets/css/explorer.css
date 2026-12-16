@@ -12,6 +12,9 @@
   --c2: #c24e19;   /* secondary, sin, secant (4.6:1 on --bg, so it can be text) */
   --c3: #1a835a;   /* target, tangent (4.5:1 on --bg) */
   --c4: #8a4fd0;   /* derivative */
+  /* The same four colours for TEXT (readouts, marks, status lines), darker so they reach 4.5:1 on every page and panel
+     background, the public site's paper and a selected table row included. Graph strokes and fills keep --c1 to --c4. */
+  --c1-text: #1f5ab4; --c2-text: #a34210; --c3-text: #136b49; --c4-text: #7a42bd;
   --hit: rgba(35, 100, 200, 0.16);
   --accent: #2364c8;
   --accent-fg: #ffffff;
@@ -32,6 +35,7 @@
     --c2: #ff8a52;
     --c3: #4fd39c;
     --c4: #b88cff;
+    --c1-text: #82b0ff; --c2-text: #ff9a68; --c3-text: #4fd39c; --c4-text: #c29cff;
     --hit: rgba(111, 163, 255, 0.2);
     --accent: #6fa3ff;
     --accent-fg: #0d1018;
@@ -43,7 +47,12 @@
   --grid: #232835; --axis: #6f788b; --plot-bg: #161a22; --c1: #6fa3ff; --c2: #ff8a52;
   --c3: #4fd39c; --c4: #b88cff; --hit: rgba(111, 163, 255, 0.2); --accent: #6fa3ff;
   --accent-fg: #0d1018; color-scheme: dark;
+  --c1-text: #82b0ff; --c2-text: #ff9a68; --c3-text: #4fd39c; --c4-text: #c29cff;
 }
+/* The border of a form control (a select, a number box, a text box): at least 3:1 against the panel and the page in
+   both themes (WCAG 1.4.11). Grid lines and card borders keep the faint --line. Declared again on .app, so a page that
+   sets its own --fg and --surface there (the public copies) mixes from its own colours. */
+:root, .app { --ctl-line: color-mix(in srgb, var(--fg) 58%, var(--surface)); }
 
 * { box-sizing: border-box; }
 .idea { margin: 0 0 14px; max-width: 70ch; }
@@ -79,7 +88,7 @@ p.start { font-size: 0.95em; margin: 0 0 18px; max-width: 70ch; padding-left: 10
 .ctl .row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
 .ctl output { font-variant-numeric: tabular-nums; font-weight: 600; }
 .ctl input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 28px; }
-.ctl select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.ctl select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--ctl-line); background: var(--bg); color: var(--fg); }
 .check { display: flex; gap: 8px; align-items: center; font-size: 0.95rem; }
 .check input { accent-color: var(--accent); width: 18px; height: 18px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -93,7 +102,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .readout dt { color: var(--muted); }
 .readout dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 .status { min-height: 1.5em; font-size: 0.95rem; color: var(--muted); }
-.status.good { color: var(--c3); font-weight: 600; }
+.status.good { color: var(--c3-text); font-weight: 600; }
 .small { font-size: 0.85rem; color: var(--muted); }
 .notes { max-width: 75ch; }
 .notes li { margin-bottom: 6px; }
@@ -128,7 +137,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .plot .band { fill: var(--hit); }
 .plot .shade { fill: var(--c2); opacity: 0.22; }
 .plot .ring { fill: none; stroke: var(--axis); stroke-width: 2; }
-.c1t { color: var(--c1); } .c2t { color: var(--c2); } .c3t { color: var(--c3); } .c4t { color: var(--c4); }
+.c1t { color: var(--c1-text); } .c2t { color: var(--c2-text); } .c3t { color: var(--c3-text); } .c4t { color: var(--c4-text); }
 .bg1 { background: var(--c1); } .bg2 { background: var(--c2); } .bg3 { background: var(--c3); } .bg4 { background: var(--c4); } .bgm { background: var(--muted); }
 
 /* Diagnostic */
@@ -158,7 +167,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .detail summary { cursor: pointer; color: var(--muted); }
 .detail table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 0.92rem; }
 .detail th, .detail td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.detail tr.miss td:nth-child(3) { color: var(--c2); font-weight: 600; }
+.detail tr.miss td:nth-child(3) { color: var(--c2-text); font-weight: 600; }
 @media (max-width: 520px) { .rung { grid-template-columns: 64px 1fr; } .rung .small { grid-column: 2; } }
 @media print { .top, .buttons, .share button { display: none; } .detail { display: block; } body { background: #fff; color: #000; } }
 
@@ -225,12 +234,12 @@ details.skill > summary { cursor: pointer; font-weight: 600; }
 /* Facts speed test */
 .factbar { display: flex; justify-content: space-between; align-items: center; font-weight: 650; }
 .timer { font-size: 2rem; font-variant-numeric: tabular-nums; color: var(--accent); }
-.timer.low { color: var(--c2); }
+.timer.low { color: var(--c2-text); }
 .score { color: var(--muted); }
 .factq { font: 600 2.6rem/1.2 "Cambria Math", "STIX Two Math", Georgia, serif; margin: 18px 0 10px; text-align: center; }
-.factin { font: 600 2rem/1.2 system-ui, sans-serif; width: 100%; text-align: center; padding: 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--fg); }
+.factin { font: 600 2rem/1.2 system-ui, sans-serif; width: 100%; text-align: center; padding: 10px; border-radius: 10px; border: 2px solid var(--ctl-line); background: var(--bg); color: var(--fg); }
 .factin:focus { border-color: var(--accent); outline: none; }
-.status.miss { color: var(--c2); font-weight: 600; text-align: center; }
+.status.miss { color: var(--c2-text); font-weight: 600; text-align: center; }
 .factgrid { display: grid; gap: 3px; max-width: 560px; font-size: 0.78rem; }
 .factgrid .gh { color: var(--muted); text-align: center; align-self: center; font-variant-numeric: tabular-nums; }
 .factgrid .gc { aspect-ratio: 1; border-radius: 4px; }
@@ -285,12 +294,12 @@ details.skill > summary { cursor: pointer; font-weight: 600; }
 .step h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .step p { margin: 0; color: var(--muted); }
 .stepn { position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 700; }
-.tin { font: inherit; width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.tin { font: inherit; width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--ctl-line); background: var(--bg); color: var(--fg); }
 .recapout { font: 0.95rem/1.5 system-ui, sans-serif; min-height: 320px; }
 .skillpick { display: grid; gap: 2px; max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 
 /* Sharpen pass 2026-11-10: number boxes beside sliders (number blocks), bigger touch targets on phones */
-.ctl .numbox { width: 5.5em; font: inherit; font-weight: 600; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
+.ctl .numbox { width: 5.5em; font: inherit; font-weight: 600; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ctl-line); background: var(--bg); color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) {
   button, a.button { min-height: 44px; }
   .check { min-height: 44px; }
@@ -376,7 +385,7 @@ details.exsubj ul { margin-top: 8px; }
 .sheet td.hl1 { box-shadow: inset 0 0 0 3px var(--c4); }
 
 /* keyboard focus on the focusable parts inside a plot, and the plan-to-a-date controls */
-.plot [tabindex]:focus-visible, canvas.plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.plot [tabindex]:focus-visible, canvas.plot:focus-visible, svg.plot[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sheet td[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .planrow { align-items: flex-end; }
 .planrow label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
@@ -439,7 +448,7 @@ main.concept { max-width: 900px; }
 .review li { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 14px; }
 .review .q { margin: 4px 0; font: 600 1.05rem/1.4 "Cambria Math", "STIX Two Math", Georgia, serif; }
 .review p { margin: 4px 0; }
-.review .right { color: var(--c3); font-weight: 650; }
+.review .right { color: var(--c3-text); font-weight: 650; }
 @media (pointer: coarse) {
   summary { padding-block: 10px; }
   a.chip { min-height: 44px; display: inline-flex; align-items: center; }
@@ -467,7 +476,43 @@ main.concept { max-width: 900px; }
   .workspace:has(> .figure.uc) > .panel > .readout { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
   .workspace:has(> .figure.uc) > .panel > .buttons { grid-column: 2; grid-row: 6; align-self: end; }
 }
-@media (max-width: 860px) {
+/* The circle and the graphs stay side by side down to 700 px, where the circle is still about 260 px wide. Below that
+   the graphs sit under the circle, and the dotted line still marks the height of P, sin θ, on the sin graph. */
+@media (max-width: 699px) {
   .figure.uc { grid-template-columns: minmax(0, 1fr); }
-  .figure.uc .plot .across { display: none; }
+}
+
+/* Docked controls (opt-in: aside.panel.dock). On a narrow screen the figure and its panel stack, and the panel would
+   sit a screen or more below the graph. A docked panel stays at the bottom of the screen while its own figure is in
+   view (position: sticky inside its workspace), takes at most 40% of the screen and scrolls inside, so the graph above
+   it changes as you move a control. Its Controls bar (added by controls.js) folds it to one line and opens it again.
+   On a wide screen the panel sits beside the figure and the bar is hidden. */
+.panel > .dockbtn { display: none; }
+@media (max-width: 860px) {
+  .workspace > .panel.dock {
+    position: sticky; bottom: 0; z-index: 20;
+    max-height: 40vh; max-height: 40svh; overflow-y: auto;
+    padding-top: 0; padding-bottom: max(14px, env(safe-area-inset-bottom));
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.18);
+  }
+  .panel.dock > .dockbtn {
+    display: flex; justify-content: space-between; align-items: center; grid-column: 1 / -1;
+    position: sticky; top: 0; z-index: 1; width: calc(100% + 28px); margin: 0 -14px; min-height: 40px;
+    padding: 8px 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    background: var(--surface); color: var(--fg); font: inherit; font-weight: 650; text-align: left; cursor: pointer;
+  }
+  .panel.dock > .dockbtn::after {
+    content: ""; width: 8px; height: 8px; margin: 0 4px 4px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .panel.dock.folded > .dockbtn { border-bottom: 0; }
+  .panel.dock.folded > .dockbtn::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .panel.dock.folded > :not(.dockbtn) { display: none; }
+}
+/* the unit circle's two-column panel keeps its columns, one row down, under the bar */
+@media (min-width: 640px) and (max-width: 860px) {
+  .workspace:has(> .figure.uc) > .panel.dock > .dockbtn { grid-row: 1; }
+  .workspace:has(> .figure.uc) > .panel.dock > .readout { grid-row: 2 / span 5; }
+  .workspace:has(> .figure.uc) > .panel.dock > .buttons { grid-row: 7; }
 }

@@ -27,3 +27,10 @@ p.notice { max-width: 70ch; margin: 16px 0 0; padding: 10px 14px; border-radius:
 /* the least-squares line under yours, smaller */
 .eq .eqsub { font-size: 0.95rem; font-weight: 600; margin-top: 2px; }
 .lsqtable thead th { white-space: nowrap; }
+
+/* Docked on a phone (explorer.css, aside.panel.dock): your line's sliders come right under its equation, and the
+   meter and the status line follow them, so the slider and the graph are on screen together. Only boxes that take
+   no focus move, so the Tab order stays the order on screen. */
+@media (max-width: 860px) {
+  .panel.dock > :not(.dockbtn, .eq, .ctl) { order: 1; }
+}

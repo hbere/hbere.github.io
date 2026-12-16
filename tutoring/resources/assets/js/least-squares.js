@@ -91,6 +91,7 @@
   const panel = document.getElementById('panel');
   const plot = new Plot(fig, { width: 560, height: 560, xmin: LO, xmax: HI, ymin: LO, ymax: HI, pad: { l: 30, r: 12, t: 12, b: 26 }, xStep: 1, yStep: 1, label: 'Scatter plot with your line and its residual squares' });
   const legend = h('div', { class: 'legend' }, fig);
+  const said = h('p', { class: 'vh', 'aria-live': 'polite' }, fig); // what a key press did, for a screen reader
 
   /* SSE against the slope b, for lines through (x̄, ȳ). Shown in pivot mode. */
   const sseWrap = h('div', { class: 'ssewrap' }, fig);
@@ -156,19 +157,22 @@
     return { x: fit.mx + hSide * u, y: fit.my + hSide * b * u };
   }
 
-  /* Dragging: handles first, then the nearest point, else add a point where you tapped. */
-  let drag = null;
-  const svg = plot.svg;
-  svg.classList.add('drag'); // a touch on the graph drags a point, so it does not scroll the page
+  /* Dragging: handles first, then the nearest point, else add a point where you tapped. A mouse or pen acts on press.
+     A touch grabs a handle or a point only when it starts within TOUCH_PX screen pixels of one, so a swipe anywhere
+     else scrolls the page (the graph keeps touch-action: manipulation, explorer.css, and touchstart cancels the scroll
+     only on a handle or a point), and a tap on empty space (a touch that ends where it started, without scrolling)
+     adds a point when adding is on. */
+  let drag = null, tap = null;
+  const svg = plot.svg, TOUCH_PX = 26;
   const px = (p) => ({ X: plot.sx(p[0]), Y: plot.sy(p[1]) });
-  svg.addEventListener('pointerdown', (e) => {
-    const d = plot.toData(e);
-    if (d.x < LO || d.x > HI || d.y < LO || d.y > HI) return;
+  /* What a press at d (data units) would take: a handle, else the nearest point when it is close enough. The grab
+     radius is 18 graph units, and at least 22 screen pixels (TOUCH_PX for a finger) on a small screen. */
+  function hitTest(d, touch) {
+    const inside = !(d.x < LO || d.x > HI || d.y < LO || d.y > HI);
     const P = { X: plot.sx(d.x), Y: plot.sy(d.y) };
     const dist = (q) => Math.hypot(q.X - P.X, q.Y - P.Y);
-    // grab radius: 18 graph units, and at least 22 screen pixels on a small screen
     const k = svg.getBoundingClientRect().width / plot.W;
-    const grab = Math.max(18, k > 0 ? 22 / k : 18);
+    const grab = Math.max(18, k > 0 ? (touch ? TOUCH_PX : 22) / k : 18);
     const fit = ols(points);
     let handles;
     if (C.state.piv && fit) {
@@ -177,19 +181,35 @@
     } else handles = [{ kind: 'A', dd: dist(px([XA, C.state.y1])) }, { kind: 'B', dd: dist(px([XB, C.state.y2])) }];
     let best = -1, bd = 1e9;
     points.forEach((p, i) => { const dd = dist(px(p)); if (dd < bd) { bd = dd; best = i; } });
+    const hit = C.state.remove ? null : handles.filter((q) => q.dd < grab && q.dd <= bd).sort((p, q) => p.dd - q.dd)[0];
+    return { inside, handle: hit ? hit.kind : null, best, near: bd < grab };
+  }
+  svg.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    const t = hitTest(plot.toData(e.touches[0]), true);
+    if (t.inside && (t.handle || t.near)) e.preventDefault();
+  }, { passive: false });
+  /* Chrome sends pointerdown before touchstart. A redraw in pointerdown would remove the shape under the finger, and
+     the touchstart that follows would never reach the svg to cancel the scroll, so a touch redraws a moment later. */
+  const soon = (touch, f) => (touch ? setTimeout(f, 0) : f());
+  svg.addEventListener('pointerdown', (e) => {
+    const d = plot.toData(e), touch = e.pointerType === 'touch', t = hitTest(d, touch);
+    if (!t.inside) return;
     if (C.state.remove) {
-      if (bd < grab && points.length > 2) { points.splice(best, 1); C.state.sel = -1; commit(); }
+      if (t.near && points.length > 2) soon(touch, () => { points.splice(t.best, 1); C.state.sel = -1; commit(); });
       return;
     }
-    const hit = handles.filter((q) => q.dd < grab && q.dd <= bd).sort((p, q) => p.dd - q.dd)[0];
-    if (hit) drag = { kind: hit.kind };
-    else if (bd < grab) { drag = { kind: 'pt', i: best }; if (C.state.sel !== best) C.set('sel', best); }
-    else if (C.state.add) { points.push([clamp(d.x), clamp(d.y)]); C.state.sel = points.length - 1; drag = { kind: 'pt', i: points.length - 1 }; commit(); }
-    else return;
+    if (t.handle) drag = { kind: t.handle };
+    else if (t.near) { drag = { kind: 'pt', i: t.best }; if (C.state.sel !== t.best) soon(touch, () => C.set('sel', t.best)); }
+    else if (C.state.add) {
+      if (touch) { tap = { x: e.clientX, y: e.clientY, d }; return; } // added on release, if the finger did not move
+      points.push([clamp(d.x), clamp(d.y)]); C.state.sel = points.length - 1; drag = { kind: 'pt', i: points.length - 1 }; commit();
+    } else return;
     try { svg.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     e.preventDefault();
   });
   svg.addEventListener('pointermove', (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
     if (!drag) return;
     const d = plot.toData(e);
     if (drag.kind === 'A') C.set('y1', Math.round(Math.min(HI, Math.max(LO, d.y)) * 20) / 20);
@@ -203,9 +223,40 @@
       C.set('b', clampB(round2(dy / dx)));
     } else { points[drag.i] = [Math.round(clamp(d.x) * 10) / 10, Math.round(clamp(d.y) * 10) / 10]; commit(); }
   });
-  const up = () => { drag = null; };
-  svg.addEventListener('pointerup', up);
-  svg.addEventListener('pointercancel', up);
+  svg.addEventListener('pointerup', () => {
+    if (tap && C.state.add) { points.push([Math.round(clamp(tap.d.x) * 10) / 10, Math.round(clamp(tap.d.y) * 10) / 10]); C.state.sel = points.length - 1; commit(); }
+    drag = null; tap = null;
+  });
+  svg.addEventListener('pointercancel', () => { drag = null; tap = null; });
+
+  /* The keyboard. Tab reaches the graph, N and P pick the next or previous point, and the arrow keys move the picked
+     point by 0.1 (with Shift, by 1). The picked point is the one touched last, or the first. Your line moves with its
+     sliders. Tab leaves the graph as usual. */
+  svg.setAttribute('tabindex', '0');
+  svg.setAttribute('role', 'application');
+  const keyPick = () => (C.state.sel >= 0 && C.state.sel < points.length ? C.state.sel : 0);
+  const pointWords = (i) => `Point ${i + 1} of ${points.length}, at (${fmt(points[i][0], 1)}, ${fmt(points[i][1], 1)})`;
+  svg.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !points.length) return;
+    const key = e.key.toLowerCase();
+    if (key === 'n' || key === 'p') {
+      e.preventDefault();
+      C.set('sel', (keyPick() + (key === 'n' ? 1 : points.length - 1)) % points.length);
+      said.textContent = pointWords(C.state.sel) + '.';
+      return;
+    }
+    const dir = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, 1], arrowdown: [0, -1] }[key];
+    if (!dir) return;
+    e.preventDefault();
+    const i = keyPick(), st = e.shiftKey ? 1 : 0.1;
+    points[i] = [Math.round(clamp(points[i][0] + dir[0] * st) * 10) / 10, Math.round(clamp(points[i][1] + dir[1] * st) * 10) / 10];
+    C.state.sel = i;
+    commit();
+    said.textContent = `${pointWords(i)}. SSE of your line ${fx(lastSse.mine, 2)}, smallest possible ${fx(lastSse.min, 2)}.`;
+  });
+  svg.addEventListener('focus', () => render(C.state));
+  svg.addEventListener('blur', () => render(C.state));
+  let lastSse = { mine: NaN, min: NaN };
 
   function commit() {
     C.state.data = 'custom';
@@ -273,6 +324,7 @@
     sB.input.parentNode.hidden = !piv;
     const mine = sse(points, m, c);
     const min = fit ? sse(points, fit.m, fit.c) : NaN;
+    lastSse = { mine, min };
 
     plot.clear();
     // squares first so the points sit on top
@@ -304,6 +356,12 @@
     }
     for (const p of points) plot.raw('circle', { cx: plot.sx(p[0]), cy: plot.sy(p[1]), r: 6, class: 'pt' }, true);
     if (sel >= 0) plot.raw('circle', { cx: plot.sx(points[sel][0]), cy: plot.sy(points[sel][1]), r: 12, class: 'selring' }, true);
+    // the point the arrow keys move, ringed while the graph has keyboard focus
+    const kp = s.sel >= 0 && s.sel < points.length ? s.sel : 0;
+    if (points.length && svg.matches(':focus-visible')) plot.raw('circle', { cx: plot.sx(points[kp][0]), cy: plot.sy(points[kp][1]), r: 16, class: 'selring' }, true);
+    svg.setAttribute('aria-label', 'Scatter plot with your line and its residual squares. '
+      + (points.length ? `${pointWords(kp)} is picked. Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps. ` : '')
+      + 'The sliders move your line.');
     if (piv) {
       const hp = pivotHandle(fit, s.b);
       plot.raw('circle', { cx: plot.sx(fit.mx), cy: plot.sy(fit.my), r: 6, class: 'pivot' }, true);

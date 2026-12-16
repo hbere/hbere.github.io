@@ -97,9 +97,10 @@
   const plot = new Plot(fig, { width: 560, height: 544, xmin: 0, xmax: 1, ymin: 0, ymax: 1, pad: { l: 64, r: 12, t: 12, b: 46 }, label: 'Scatterplot split into four quadrants at the means' });
   const sum1 = h('p', { class: 'crsum' }, fig);
   sum1.setAttribute('aria-live', 'polite');
+  const said = h('p', { class: 'vh', 'aria-live': 'polite' }, fig); // what a key press did, for a screen reader
   const legend = h('div', { class: 'legend' }, fig);
   const echo = h('p', { class: 'small crecho' }, fig);
-  echo.innerHTML = 'Like the squares on the <a href="/tutoring/resources/least-squares-regression-line/">least-squares page</a>, each rectangle is a real area: in z-scores its area is exactly z<sub>x</sub>·z<sub>y</sub>, so r is the total signed area divided by n − 1.';
+  echo.innerHTML = 'Like the squares on the least-squares page, each rectangle is a real area: in z-scores its area is exactly z<sub>x</sub>·z<sub>y</sub>, so r is the total signed area divided by n − 1.';
   const znote = h('p', { class: 'crznote' }, fig);
   const tableWrap = h('div', { class: 'crtable' }, fig);
   const tableNote = h('p', { class: 'small crtnote' }, fig);
@@ -150,18 +151,21 @@
   C.onReset = () => { lastData = null; lastPKey = ''; };
 
   /* ---------- dragging, adding, removing ---------- */
-  let drag = null;
-  const svg = plot.svg;
-  svg.classList.add('drag'); // a touch on the graph drags a point, so it does not scroll the page
+  /* A mouse or pen acts on press: it grabs the nearest point, or adds one on empty space. A touch grabs a point only
+     when it starts within TOUCH_PX screen pixels of one, so a swipe anywhere else scrolls the page (the graph keeps
+     touch-action: manipulation, explorer.css, and touchstart cancels the scroll only on a point), and a tap on empty
+     space (a touch that ends where it started, without scrolling) adds a point when adding is on. */
+  let drag = null, tap = null;
+  const svg = plot.svg, TOUCH_PX = 26;
   function toScreenData(d) {
     // d is in the plot's data units. In z view it goes back through the z transform fixed when the drag started.
     const f = drag && drag.frame ? drag.frame : frame;
     if (C.state.z && f) return [f.mx + d.x * f.sx, f.my + d.y * f.sy];
     return [d.x, d.y];
   }
-  function place(i, d) {
+  /* Point i moves to (X, Y) in the units on screen, snapped to 0.1 hour and a whole y unit, inside the window. */
+  function placeXY(i, X, Y) {
     const ctx = CTX[C.state.ctx];
-    const [X, Y] = toScreenData(d);
     let [hh, v] = unview(X, Y, C.state);
     const [h0, h1, v0, v1] = ctx.win, mh = (h1 - h0) * 0.01, mv = (v1 - v0) * 0.01;
     hh = Math.round(Math.min(h1 - mh, Math.max(h0 + mh, hh)) / H_ROUND) * H_ROUND;
@@ -169,23 +173,36 @@
     hh = Math.round(hh * 100) / 100;
     if (i === points.length) points.push([hh, v]); else points[i] = [hh, v];
   }
-  svg.addEventListener('pointerdown', (e) => {
-    const d = plot.toData(e);
-    if (d.x < plot.xmin || d.x > plot.xmax || d.y < plot.ymin || d.y > plot.ymax) return;
+  const place = (i, d) => placeXY(i, ...toScreenData(d));
+  /* The point nearest d (data units) and whether it is close enough to grab: 22 svg units, and at least 22 screen
+     pixels for a mouse or TOUCH_PX for a finger when the graph is drawn smaller than its viewBox. */
+  function nearest(d, touch) {
     const P = { X: plot.sx(d.x), Y: plot.sy(d.y) };
-    // grab radius: 22 svg units, and at least 22 screen pixels when the graph is drawn smaller than its viewBox
     const k = svg.getBoundingClientRect().width / plot.W;
-    const grab = Math.max(22, k > 0 ? 22 / k : 22);
+    const grab = Math.max(22, k > 0 ? (touch ? TOUCH_PX : 22) / k : 22);
     let best = -1, bd = 1e9;
     disp.forEach((q, i) => { const dd = Math.hypot(q.X - P.X, q.Y - P.Y); if (dd < bd) { bd = dd; best = i; } });
+    const inside = d.x >= plot.xmin && d.x <= plot.xmax && d.y >= plot.ymin && d.y <= plot.ymax;
+    return { best, near: inside && bd < grab, inside };
+  }
+  svg.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1 && nearest(plot.toData(e.touches[0]), true).near) e.preventDefault();
+  }, { passive: false });
+  /* Chrome sends pointerdown before touchstart. A redraw in pointerdown would remove the shape under the finger, and
+     the touchstart that follows would never reach the svg to cancel the scroll, so a touch redraws a moment later. */
+  const soon = (touch, f) => (touch ? setTimeout(f, 0) : f());
+  svg.addEventListener('pointerdown', (e) => {
+    const d = plot.toData(e), touch = e.pointerType === 'touch', t = nearest(d, touch);
+    if (!t.inside) return;
     if (C.state.remove) {
-      if (bd < grab && points.length > 3) { points.splice(best, 1); C.state.sel = -1; commit(); }
+      if (t.near && points.length > 3) soon(touch, () => { points.splice(t.best, 1); C.state.sel = -1; commit(); });
       return;
     }
-    if (bd < grab) {
-      drag = { i: best, frame: frame && Object.assign({}, frame) };
-      C.set('sel', best);
+    if (t.near) {
+      drag = { i: t.best, frame: frame && Object.assign({}, frame) };
+      soon(touch, () => C.set('sel', t.best));
     } else if (C.state.add) {
+      if (touch) { tap = { x: e.clientX, y: e.clientY, d }; return; } // added on release, if the finger did not move
       drag = { i: points.length, frame: frame && Object.assign({}, frame) };
       place(points.length, d);
       C.state.sel = points.length - 1;
@@ -195,13 +212,50 @@
     e.preventDefault();
   });
   svg.addEventListener('pointermove', (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
     if (!drag) return;
     place(drag.i, plot.toData(e));
     commit();
   });
-  const up = () => { drag = null; };
-  svg.addEventListener('pointerup', up);
-  svg.addEventListener('pointercancel', up);
+  svg.addEventListener('pointerup', () => {
+    if (tap && C.state.add) { place(points.length, tap.d); C.state.sel = points.length - 1; commit(); }
+    drag = null; tap = null;
+  });
+  svg.addEventListener('pointercancel', () => { drag = null; tap = null; });
+
+  /* The keyboard. Tab reaches the graph, N and P pick the next or previous point, and the arrow keys move the picked
+     point by 0.1 hour or one y unit (with Shift, by one grid step). The picked point is the one touched last, or the
+     first. Tab leaves the graph as usual. */
+  svg.setAttribute('tabindex', '0');
+  svg.setAttribute('role', 'application');
+  const keyPick = () => (C.state.sel >= 0 && C.state.sel < points.length ? C.state.sel : 0);
+  function pointWords(i) {
+    const nm = names(CTX[C.state.ctx], C.state), [X, Y] = view([points[i]], C.state)[0];
+    const unit = (v, a) => (Math.abs(v) === 1 && a.u1 ? a.u1 : a.u);
+    return `Point ${i + 1} of ${points.length}, at x = ${fmt(X, 2)} ${unit(X, nm.x)} and y = ${fmt(Y, 2)} ${unit(Y, nm.y)}`;
+  }
+  svg.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !points.length) return;
+    const key = e.key.toLowerCase();
+    if (key === 'n' || key === 'p') {
+      e.preventDefault();
+      C.set('sel', (keyPick() + (key === 'n' ? 1 : points.length - 1)) % points.length);
+      said.textContent = pointWords(C.state.sel) + '.';
+      return;
+    }
+    const dir = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, 1], arrowdown: [0, -1] }[key];
+    if (!dir) return;
+    e.preventDefault();
+    const i = keyPick(), ctx = CTX[C.state.ctx], u = factor(C.state);
+    const hStep = (e.shiftKey ? ctx.step[0] : H_ROUND) * u, vStep = e.shiftKey ? ctx.step[1] : V_ROUND;
+    const [X, Y] = view([points[i]], C.state)[0];
+    placeXY(i, X + dir[0] * (C.state.swap ? vStep : hStep), Y + dir[1] * (C.state.swap ? hStep : vStep));
+    C.state.sel = i;
+    commit();
+    said.textContent = pointWords(i) + '.';
+  });
+  svg.addEventListener('focus', () => render(C.state));
+  svg.addEventListener('blur', () => render(C.state));
 
   function commit() {
     C.state.data = 'custom';
@@ -293,7 +347,9 @@
       plot.raw('circle', { cx: X, cy: Y, r: 6.5, class: 'crpt ' + sign }, true);
     }
     if (s.sel >= 0 && disp[s.sel]) plot.raw('circle', { cx: disp[s.sel].X, cy: disp[s.sel].Y, r: 12, class: 'selring' }, true);
-    plot.svg.setAttribute('aria-label', st.ok ? `Scatterplot of ${n} points split at the means. r = ${fx(st.r, 3)}.` : `Scatterplot of ${n} points.`);
+    else if (disp[0] && svg.matches(':focus-visible')) plot.raw('circle', { cx: disp[0].X, cy: disp[0].Y, r: 12, class: 'selring' }, true);
+    plot.svg.setAttribute('aria-label', (st.ok ? `Scatterplot of ${n} points split at the means. r = ${fx(st.r, 3)}. ` : `Scatterplot of ${n} points. `)
+      + `${pointWords(s.sel >= 0 && s.sel < n ? s.sel : 0)} is picked. Press N or P to pick the next or previous point, and the arrow keys to move it, with Shift for bigger steps.`);
 
     gtitle.textContent = zv ? `${nm.y.name} against ${nm.x.name.toLowerCase()}, in z-scores` : `${nm.y.name} against ${nm.x.name.toLowerCase()}`;
     about.textContent = ctx.about;

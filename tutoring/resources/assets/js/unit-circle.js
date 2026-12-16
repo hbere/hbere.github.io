@@ -63,6 +63,18 @@
   C.checkbox('tan', { label: 'Show tan θ' });
   const out = readout(panel);
   C.copyLink(C.buttons());
+  /* The angle and the readout are read aloud when θ settles: while a drag, a slider or a held key keeps changing θ,
+     they are marked busy, so a screen reader waits and reads the last value instead of every step. */
+  for (const e of [eq, out.el]) { e.setAttribute('aria-live', 'polite'); e.setAttribute('aria-atomic', 'true'); }
+  let held = false, quiet = null;
+  function settle() {
+    for (const e of [eq, out.el]) e.setAttribute('aria-busy', 'true');
+    clearTimeout(quiet);
+    quiet = setTimeout(function done() {
+      if (held) { quiet = setTimeout(done, 300); return; }
+      for (const e of [eq, out.el]) e.setAttribute('aria-busy', 'false');
+    }, 500);
+  }
 
   let lastSnap = C.state.snap, lastUnits = null;
 
@@ -81,6 +93,26 @@
      and a touch that starts on P cancels the scroll in touchstart, which works in every browser. */
   (function () {
     const svg = circ.svg, GRAB_PX = 26;
+    /* The keyboard: the circle is a slider for θ. The arrow keys step θ by 15° with snapping on and 1° with it off
+       (Shift: 90° or 15°), and Home and End go to 0° and 360°. */
+    svg.setAttribute('tabindex', '0');
+    svg.setAttribute('role', 'slider');
+    svg.setAttribute('aria-valuemin', '0');
+    svg.setAttribute('aria-valuemax', '360');
+    svg.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const step = C.state.snap ? (e.shiftKey ? 90 : 15) : (e.shiftKey ? 15 : 1);
+      const k = e.key, d = C.state.deg;
+      let v = null;
+      if (k === 'ArrowRight' || k === 'ArrowUp') v = d + step;
+      else if (k === 'ArrowLeft' || k === 'ArrowDown') v = d - step;
+      else if (k === 'Home') v = 0;
+      else if (k === 'End') v = 360;
+      if (v === null) return;
+      e.preventDefault();
+      v = Math.min(360, Math.max(0, Math.round(v / step) * step));
+      if (v !== d) C.set('deg', v);
+    });
     let down = false, tap = false;
     function nearP(pt) {
       const t = rad(C.state.deg), r = svg.getBoundingClientRect();
@@ -96,13 +128,13 @@
     svg.addEventListener('pointerdown', (e) => {
       const p = circ.toData(e);
       if (e.pointerType === 'touch' && !nearP(p)) { tap = true; return; }
-      down = true;
+      down = true; held = true;
       try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ }
       setFromCircle(p);
     });
     svg.addEventListener('pointermove', (e) => { if (down) setFromCircle(circ.toData(e)); });
-    svg.addEventListener('pointerup', (e) => { if (tap) setFromCircle(circ.toData(e)); down = false; tap = false; });
-    svg.addEventListener('pointercancel', () => { down = false; tap = false; });
+    svg.addEventListener('pointerup', (e) => { if (tap) setFromCircle(circ.toData(e)); down = false; tap = false; held = false; });
+    svg.addEventListener('pointercancel', () => { down = false; tap = false; held = false; });
   })();
 
   /* Click or drag along the graphs to set θ. A touch that moves up or down still scrolls the page
@@ -117,9 +149,9 @@
       d = Math.min(360, Math.max(0, d));
       if (d !== C.state.deg) C.set('deg', d);
     };
-    svg.addEventListener('pointerdown', (e) => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ } pick(e); });
+    svg.addEventListener('pointerdown', (e) => { down = true; held = true; try { svg.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ } pick(e); });
     svg.addEventListener('pointermove', (e) => { if (down) pick(e); });
-    const up = () => { down = false; };
+    const up = () => { down = false; held = false; };
     svg.addEventListener('pointerup', up);
     svg.addEventListener('pointercancel', up);
   })();
@@ -144,6 +176,22 @@
     plot.raw('path', { d: `M${x0} ${y0}A${rp} ${rp} 0 ${large} ${sweep} ${x1} ${y1}`, class: cls });
   }
 
+  /* Two short lines of text just left of the line x = 1, on the side of the x-axis away from P: just below the axis
+     when P is in the upper half, else above it, clear of the θ arc. That quarter of the circle is empty apart from the
+     dotted line OP, and the text has a halo. The text is at least 11 px on screen (as controls.js sizes every graph label), and
+     the line spacing follows that size, so the lines never overlap. */
+  function tanNote(sinP, lines) {
+    const k = circ.svg.getBoundingClientRect().width / circ.W;
+    const fs = Math.max(13, k > 0 ? 11 / k : 13), lh = fs * 1.2, x = circ.sx(1) - 10;
+    lines.forEach((t, i) => {
+      const y = sinP > 0 ? circ.sy(0) + 6 + lh * (i + 1) : circ.sy(0.3) - lh * (lines.length - 1 - i); // above the θ arc
+      const e = window.Explorer.svgEl('text', { x, y, 'text-anchor': 'end', class: 'label f4 halo' }, circ.gTop);
+      e.style.fontSize = fs.toFixed(2) + 'px';
+      e.textContent = t;
+    });
+  }
+  window.addEventListener('resize', () => { if (C.state.tan) render(C.state); });
+
   function render(s) {
     if (s.snap !== lastSnap) {
       lastSnap = s.snap;
@@ -164,7 +212,14 @@
       const tv = sn / c;
       circ.line(1, 0, 1, tv, 'c4 thick');
       circ.line(0, 0, 1, tv, 'map');
-    }
+      /* Past about 55° the bar runs off the picture: an arrow at the frame edge points the way it goes, and two lines
+         of text give its length, beside the top edge when it goes up and beside the bottom edge when it goes down. */
+      if (Math.abs(tv) > R - 0.02) {
+        const up = tv > 0, edge = up ? R : -R;
+        circ.arrow(1, edge - (up ? 0.32 : -0.32), 1, edge - (up ? 0.03 : -0.03), 'c4');
+        tanNote(sn, [`tan θ = ${fmt(tv, 2)},`, 'off the picture']);
+      }
+    } else if (s.tan) tanNote(sn, ['tan θ is undefined:', 'OP never meets x = 1']);
     circ.line(0, 0, c, sn, 'radius');
     circ.line(0, 0, c, 0, 'c1 thick');
     circ.line(c, 0, c, sn, 'c2 thick');
@@ -202,6 +257,10 @@
     ];
     if (s.ref) rows.push(['<span class="c3t">Reference angle</span>', `${ra.ref}°`]);
     out.set(rows);
+    circ.svg.setAttribute('aria-valuenow', String(d));
+    circ.svg.setAttribute('aria-valuetext', `${d}°`);
+    circ.svg.setAttribute('aria-label', `Unit circle at θ = ${d}°, with P = (${f2(c)}, ${f2(sn)}). To change θ, drag P, tap the circle, or use the arrow keys.`);
+    settle();
   }
 
   /* The exact-values table. The page ships it as static HTML, and this rebuilds every cell from exact() and

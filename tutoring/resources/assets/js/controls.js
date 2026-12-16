@@ -261,6 +261,15 @@
   }
   const queueFit = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitText); } };
 
+  /* A docked panel (aside.panel.dock, explorer.css) stays at the bottom of a narrow screen. Its first child is a
+     Controls bar that folds the panel to one line and opens it again. The bar is hidden on a wide screen. */
+  for (const p of document.querySelectorAll('aside.panel.dock')) {
+    if (p.querySelector(':scope > .dockbtn')) continue;
+    const b = h('button', { type: 'button', class: 'dockbtn', 'aria-expanded': 'true' }, null, 'Controls');
+    p.prepend(b);
+    b.addEventListener('click', () => { b.setAttribute('aria-expanded', String(!p.classList.toggle('folded'))); });
+  }
+
   if (document.querySelector('header.top')) {
     backLink();
     new MutationObserver(queueFit).observe(document.body, { childList: true, subtree: true, characterData: true });
