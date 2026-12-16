@@ -37,6 +37,18 @@
    and the explanation under each figure is body-sized, not fine print. */
 .cfig .figtitle { font-family: var(--f-disp); font-variation-settings: "opsz" 20, "SOFT" 20; font-weight: 600; font-size: 1.22rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 0.4rem; }
 .cfig + .small { font-size: 0.95rem; line-height: 1.55; }
+/* The More band (Hal, 2026-12-16, "simplify"): reference material folded shut under a row of plain headings. */
+.band > .col > details.more { border-top: 1px solid var(--rule); }
+.band > .col > details.more:last-child { border-bottom: 1px solid var(--rule); }
+details.more > summary { cursor: pointer; font-weight: 600; padding: 0.8rem 0; }
+details.more > summary:hover { color: var(--contour-dp); }
+details.more[open] > summary { margin-bottom: 0.3rem; }
+details.more > p, details.more > ul.qs, details.more > ol.qs { max-width: 62ch; }
+details.more > ul.qs, details.more > ol.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+details.more > ul.qs li, details.more > ol.qs li { margin-bottom: 0.6rem; }
+details.more > :last-child { margin-bottom: 1.1rem; }
+.symtab { max-width: 62ch; margin: 0 0 1.4rem; }
+.symtab td:first-child { white-space: nowrap; font-weight: 600; padding-right: 1rem; }
 .app .ofsay { margin: 0 0 1rem; }
 .app .inttable .sub, .app .inttable caption { display: none; }
 .app .buttons > span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* status note for screen readers only */ /* one calculation per cell (Hal, 2026-12-13) */

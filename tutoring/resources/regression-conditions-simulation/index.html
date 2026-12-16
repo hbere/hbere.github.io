@@ -41,9 +41,7 @@
     <section class="band">
       <h2 class="marg"><span class="no">I.</span> The idea</h2>
       <div class="col">
-        <p>A 95% confidence interval makes a promise: over many samples, 95% of the intervals built this way catch the true value. The promise rests on four conditions. When one fails, the interval still says 95%, and nothing in the output warns you.</p>
-        <p>This page tests the promise. It draws samples from a model it knows, builds the intervals, and counts how many catch the truth. Independence and a straight-line mean matter most. Unequal spread mostly hurts the interval for one new y at the wide end. A skewed error shape barely touches the slope interval, but it makes the interval for a new y miss on one side only.</p>
-        <p>Each sample has n points from a known model, y = 2 + 3x + error. The true slope is β = 3, the true mean of y at each x is μ<sub>y</sub> = 2 + 3x, and the errors have standard deviation (SD) σ = 3. The x values are spread evenly from 1 to 10, and they are also the order in which the points were collected. The page fits the least-squares line <span class="mv">ŷ</span> = a + bx to each sample, where a is the intercept, b is the slope, and residual = y − <span class="mv">ŷ</span>. From that one sample it builds 95% t intervals and checks whether each one caught its true value. The four conditions spell LINE: the mean of y is a Linear function of x, the errors are Independent of each other, the errors follow a Normal distribution, and they have Equal variance (the same spread) at every x. Break one, and watch the share of intervals that catch the truth, called the coverage.</p>
+        <p>The page draws 1,000 samples from a model it knows, builds a 95% interval from each one, and counts how many catch the true value. Break one of the four LINE conditions and watch that count fall, with no warning in the output. Independence and a straight-line mean matter most, and a skewed error shape barely touches the slope.</p>
       </div>
     </section>
     <section class="band wide">
@@ -61,43 +59,37 @@
     <section class="band">
       <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
       <div class="col">
-        <ul class="qs">
+<ul class="qs">
       <li>With all four conditions met, press Run 1,000 new samples a few times. How far does the slope coverage move from 95%?</li>
       <li>Choose Independent and slide Strength from 0 to 1. At what strength does the slope interval fall below 90%?</li>
-      <li>Under Independent, what does the residual plot show that it does not show with all four conditions met?</li>
-      <li>Choose Linear. What shape do the residuals make?</li>
       <li>Under Linear, raise n from 20 to 100. Does more data rescue the interval for the mean of y at x = 10?</li>
-      <li>Choose Normal. Does the slope interval still catch β = 3 about 95% of the time, even at n = 5?</li>
-      <li>Under Normal, switch the picture to New y at x = 10. Do the misses fall above the intervals, below them, or on both sides?</li>
       <li>Choose Equal variance. Which interval suffers most: the slope, the mean of y at x = 10, or a new y at x = 10?</li>
     </ul>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Check real data</h2>
+      <h2 class="marg"><span class="no">IV.</span> More</h2>
       <div class="col">
-        <ul class="qs">
+        <h3>Symbols on this page</h3>
+        <div class="tscroll"><table class="syltable symtab"><tbody><tr><td>y = 2 + 3x + error</td><td>the model every sample comes from, with x spread evenly from 1 to 10 in the order the points were collected</td></tr><tr><td>β</td><td>the true slope, 3</td></tr><tr><td>μ<sub>y</sub></td><td>the true mean of y at each x, 2 + 3x</td></tr><tr><td>σ</td><td>the standard deviation (SD) of the errors, 3</td></tr><tr><td>n</td><td>the number of points in each sample</td></tr><tr><td><span class="mv">ŷ</span> = a + bx</td><td>the least-squares line fitted to one sample, with intercept a and slope b</td></tr><tr><td>residual</td><td>y − <span class="mv">ŷ</span></td></tr><tr><td>coverage</td><td>the share of intervals that catch the true value</td></tr><tr><td>L, I, N, E</td><td>the mean of y is a Linear function of x, the errors are Independent of each other, the errors are Normal, and they have Equal variance at every x</td></tr></tbody></table></div>
+        <details class="more"><summary>How to check each condition on real data</summary>
+<ul class="qs">
       <li><b>Linear:</b> the scatterplot looks straight, and the residual plot shows no curve.</li>
       <li><b>Independent:</b> the data come from a random sample or a randomized experiment, the sample is at most 10% of the population when you sample without replacement, and residuals plotted in time order show no long runs.</li>
       <li><b>Normal:</b> a histogram, dotplot, or normal probability plot of the residuals shows no strong skew and no outliers.</li>
       <li><b>Equal variance:</b> the residual plot has the same vertical spread at every x, with no fan.</li>
     </ul>
+        </details>
+        <details class="more"><summary>On a TI-84</summary>
+<p>Type the x values in L1 and the y values in L2 (STAT, then 1:Edit). Press STAT, move to TESTS, and choose LinRegTInt. Set Xlist to L1, Ylist to L2, and C-Level to 0.95, then choose Calculate. The calculator shows the slope interval with b, df, s, r², and r. LinRegTInt is on the TI-84 Plus CE and on the TI-84 Plus with OS 2.30 or later. It does not check any condition for you.</p>
+        </details>
+        <details class="more"><summary>About the numbers</summary>
+<p>Each case breaks one condition with Strength k from 0 to 1. Linear uses the curved mean μ<sub>y</sub> = 2 + 3x + 0.4k(x − 5.5)². Independent makes each error keep the fraction ρ = 0.9k of the one before it, where ρ is the correlation between neighboring errors. Normal mixes a right-skewed exponential shape into the errors without changing their SD. Equal variance makes the error SD grow in proportion to 1 + k(x − 1), with the same average variance as before. The random numbers come from the seed saved in the link, so a copied link shows the same numbers. A separate run of the same model in Python with 20,000 samples per case agrees with these numbers to within their margins.</p>
+        </details>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">V.</span> On a TI-84</h2>
-      <div class="col">
-        <p>Type the x values in L1 and the y values in L2 (STAT, then 1:Edit). Press STAT, move to TESTS, and choose LinRegTInt. Set Xlist to L1, Ylist to L2, and C-Level to 0.95, then choose Calculate. The calculator shows the slope interval with b, df, s, r², and r. LinRegTInt is on the TI-84 Plus CE and on the TI-84 Plus with OS 2.30 or later. It does not check any condition for you.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VI.</span> About the numbers</h2>
-      <div class="col">
-        <p>Each case breaks one condition with Strength k from 0 to 1. Linear uses the curved mean μ<sub>y</sub> = 2 + 3x + 0.4k(x − 5.5)². Independent makes each error keep the fraction ρ = 0.9k of the one before it, where ρ is the correlation between neighboring errors. Normal mixes a right-skewed exponential shape into the errors without changing their SD. Equal variance makes the error SD grow in proportion to 1 + k(x − 1), with the same average variance as before. The random numbers come from the seed saved in the link, so a copied link shows the same numbers. A separate run of the same model in Python with 20,000 samples per case agrees with these numbers to within their margins.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VII.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
       <div class="col">
         <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->

@@ -41,7 +41,7 @@
     <section class="band">
       <h2 class="marg"><span class="no">I.</span> The idea</h2>
       <div class="col">
-        <p>Each point is one pair (x, y), and n is the number of points. <span class="mv">x̄</span> and <span class="mv">ȳ</span> are the means of x and y. s<sub>x</sub> and s<sub>y</sub> are their standard deviations (SD), found with n − 1: s<sub>x</sub> = √(Σ(x − <span class="mv">x̄</span>)² / (n − 1)), where Σ means add up over every point. A z-score counts how many SDs a value sits from its mean: z<sub>x</sub> = (x − <span class="mv">x̄</span>) / s<sub>x</sub> and z<sub>y</sub> = (y − <span class="mv">ȳ</span>) / s<sub>y</sub>. The dashed lines at <span class="mv">x̄</span> and <span class="mv">ȳ</span> split the graph into four quadrants. In the upper-right and lower-left quadrants z<sub>x</sub> and z<sub>y</sub> have the same sign, so the product z<sub>x</sub>·z<sub>y</sub> is positive (blue). In the other two it is negative (orange). The correlation is r = Σ z<sub>x</sub>·z<sub>y</sub> / (n − 1), and it is always between −1 and 1. The same numbers give the least-squares line <span class="mv">ŷ</span> = a + bx, where <span class="mv">ŷ</span> is the predicted y, b = r·s<sub>y</sub>/s<sub>x</sub> is the slope, and a = <span class="mv">ȳ</span> − b·<span class="mv">x̄</span> is the intercept. Drag a point to move it, and tap empty space to add one.</p>
+        <p>Each point gets a rectangle whose sides are its two z-scores: how many SDs it sits from the mean of x and from the mean of y. Rectangles in the upper-right and lower-left quadrants count as positive (blue) and the other two as negative (orange). Add them all up, divide by n − 1, and that is r.</p>
       </div>
     </section>
     <section class="band wide">
@@ -57,53 +57,41 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">III.</span> Four facts about r</h2>
+      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
       <div class="col">
-        <ul class="qs crfacts app">
+<ul class="qs">
+      <li>Choose Strong positive. Which points have the biggest rectangles, and where do they sit?</li>
+      <li>Choose One point flips the sign. What is r after you drag the point at 11.5 hours down into the lower-right quadrant?</li>
+      <li>Choose Curved. Is there a clear pattern, and what does r say about it?</li>
+      <li>Can you drag the points so that r is close to −1?</li>
+    </ul>
+        <p>See also: <a href="/tutoring/resources/least-squares-regression-line/">Least squares</a> draws each residual as a real square and finds the line with the smallest total area.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> More</h2>
+      <div class="col">
+        <h3>Symbols on this page</h3>
+        <div class="tscroll"><table class="syltable symtab"><tbody><tr><td>n</td><td>the number of points</td></tr><tr><td><span class="mv">x̄</span>, <span class="mv">ȳ</span></td><td>the means of x and y</td></tr><tr><td>s<sub>x</sub>, s<sub>y</sub></td><td>the standard deviations (SD) of x and y, found with n − 1: s<sub>x</sub> = √(Σ(x − <span class="mv">x̄</span>)² / (n − 1)), where Σ means add up over every point</td></tr><tr><td>z<sub>x</sub>, z<sub>y</sub></td><td>z-scores, the number of SDs from the mean: (x − <span class="mv">x̄</span>) / s<sub>x</sub> and (y − <span class="mv">ȳ</span>) / s<sub>y</sub></td></tr><tr><td>r</td><td>the correlation, Σ z<sub>x</sub>·z<sub>y</sub> / (n − 1), always between −1 and 1</td></tr><tr><td><span class="mv">ŷ</span> = a + bx</td><td>the least-squares line: <span class="mv">ŷ</span> is the predicted y, b = r·s<sub>y</sub>/s<sub>x</sub> is the slope and a = <span class="mv">ȳ</span> − b·<span class="mv">x̄</span> is the intercept</td></tr></tbody></table></div>
+        <details class="more"><summary>Four facts about r</summary>
+<ul class="qs crfacts app">
       <li id="fact-min"><b>r has no units.</b> Every z-score is a count of SDs, so changing the units of x or y leaves r the same. The slope b does change, because it is y units per x unit.</li>
       <li id="fact-swap"><b>Swapping x and y leaves r the same but changes the line.</b> The product z<sub>x</sub>·z<sub>y</sub> does not care which variable comes first, but predicting x from y uses the slope r·s<sub>x</sub>/s<sub>y</sub>.</li>
       <li id="fact-curve"><b>r measures only how well a straight line fits.</b> A strong curved pattern can have r near 0, so look at the scatterplot before you trust r.</li>
       <li id="fact-flip"><b>One point can change the sign of r.</b> A point far out in a quadrant of the other sign adds a big product of its own.</li>
     </ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Fill in the missing value</h2>
-      <div class="col">
-        <p>Each problem gives you some of <span class="mv">x̄</span>, s<sub>x</sub>, <span class="mv">ȳ</span>, s<sub>y</sub>, r, b, and a and asks for what is missing. Round to 2 decimal places. An answer counts as correct when it is within 0.01 of the exact answer, or within 0.1% of it when that is larger.</p>
+        </details>
+        <details class="more"><summary>Fill in the missing value</summary>
+<p>Each problem gives you some of <span class="mv">x̄</span>, s<sub>x</sub>, <span class="mv">ȳ</span>, s<sub>y</sub>, r, b, and a and asks for what is missing. Round to 2 decimal places. An answer counts as correct when it is within 0.01 of the exact answer, or within 0.1% of it when that is larger.</p>
     <div id="practice" class="app crpractice"></div>
+        </details>
+        <details class="more"><summary>On a TI-84</summary>
+<p>Press STAT, choose 1:Edit, and type the x values in L1 and the y values in L2. Then press STAT, move to CALC, and choose 2:2-Var Stats with L1 and L2 to get <span class="mv">x̄</span>, Sx, <span class="mv">ȳ</span>, and Sy (the calculator's Sx and Sy are s<sub>x</sub> and s<sub>y</sub>). STAT, CALC, 8:LinReg(a+bx) gives a and b, and r and r² as well once you run DiagnosticOn from the catalog (2nd, then 0).</p>
+        </details>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">V.</span> Questions to try</h2>
-      <div class="col">
-        <ul class="qs">
-      <li>Choose Strong positive. Which points have the biggest rectangles, and where do they sit?</li>
-      <li>Drag one point toward (<span class="mv">x̄</span>, <span class="mv">ȳ</span>). Does its product in the table shrink or grow?</li>
-      <li>Choose One point flips the sign. What is r after you drag the point at 11.5 hours down into the lower-right quadrant?</li>
-      <li>Choose Curved. Is there a clear pattern, and what does r say about it?</li>
-      <li>Turn on Show in z-scores. Where did the dashed lines go?</li>
-      <li>In z-scores, how far above 0 does the least-squares line sit at z<sub>x</sub> = 1?</li>
-      <li>Turn on Measure the time in minutes instead of hours. Which numbers in the panel change, and which stay the same?</li>
-      <li>Turn on Swap x and y. Does the slope b stay the same?</li>
-      <li>Can you drag the points so that r is close to −1?</li>
-    </ul>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VI.</span> On a TI-84</h2>
-      <div class="col">
-        <p>Press STAT, choose 1:Edit, and type the x values in L1 and the y values in L2. Then press STAT, move to CALC, and choose 2:2-Var Stats with L1 and L2 to get <span class="mv">x̄</span>, Sx, <span class="mv">ȳ</span>, and Sy (the calculator's Sx and Sy are s<sub>x</sub> and s<sub>y</sub>). STAT, CALC, 8:LinReg(a+bx) gives a and b, and r and r² as well once you run DiagnosticOn from the catalog (2nd, then 0).</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VII.</span> Keep exploring</h2>
-      <div class="col">
-        <p>See also: <a href="/tutoring/resources/least-squares-regression-line/">Least squares</a> draws each residual as a real square and finds the line with the smallest total area.</p>
-      </div>
-    </section>
-    <section class="band">
-      <h2 class="marg"><span class="no">VIII.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
       <div class="col">
         <p>I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena. If you are looking for a tutor, please contact me today.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
