@@ -645,7 +645,7 @@
     const g = M.growth(r, n, 1), y1 = fC(1) - fC(0), y50 = fC(50) - fC(49);
     lrNote.innerHTML = `<p>Simple interest adds the same ${$(P * r)} every year, so its graph is a straight line. Compound interest multiplies by the same number every year (× ${M.dec(g, 8)}), so the <b>percent</b> stays the same and only the <b>dollars</b> grow:</p>
       <ul><li>Year 1: interest ${$(y1)} = ${pctAll(g - 1)} of ${$(fC(0))}</li><li>Year 50: interest ${$(y50)} = ${pctAll(g - 1)} of ${$(fC(49))}</li></ul>
-      ${S.sc === 'log' ? '<p class="small">On the log scale every step up is × 10, so steady multiplying draws a straight line, and the simple line bends over.</p>' : ''}`;
+      ${S.sc === 'log' ? '<p class="small">On the log scale every power of 10 is an equal step, so steady multiplying draws a straight line, and the simple line bends over.</p>' : ''}`;
     const rows = [0, 5, 10, 20, 30, 40, 50].map((t) => `<tr><td>${t}</td><td>${m2(fS(t))}</td><td>${m2(fC(t))}</td><td>${m2(fC(t) - fS(t))}</td></tr>`);
     lrTable.innerHTML = `<thead><tr><th>Year</th><th>Simple balance</th><th>Compound balance</th><th>Difference</th></tr></thead><tbody>${rows.join('')}</tbody>`;
   }

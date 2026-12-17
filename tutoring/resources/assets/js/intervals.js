@@ -9,7 +9,7 @@
   const MU = 50, SIGMA = 10, KEEP = 100;
   const Z = { 80: 1.2816, 90: 1.6449, 95: 1.96, 99: 2.5758 };
 
-  // t critical value from the normal one (Cornish–Fisher expansion; within about 1% for df ≥ 4)
+  // t critical value: the exact table below for df 4 to 9, then the Cornish–Fisher expansion from df 10 up (within 0.002 of the exact value, checked against scipy)
   const SMALL = { 80: [1.533, 1.476, 1.440, 1.415, 1.397, 1.383], 90: [2.132, 2.015, 1.943, 1.895, 1.860, 1.833], 95: [2.776, 2.571, 2.447, 2.365, 2.306, 2.262], 99: [4.604, 4.032, 3.707, 3.499, 3.355, 3.250] };  // exact, df 4 to 9
   const tcf = (z, v) => z + (z ** 3 + z) / (4 * v) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * v * v) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * v ** 3);
   const normal = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
