@@ -52,7 +52,7 @@
         <p class="start"><b>Start here:</b> On the Binomial card, move the <b>Number of trials n</b> slider up and watch the bars take the shape of a bell.</p>
         <div class="app dist">
 <nav class="jump" aria-label="The cards">
-    <p><b>Distributions:</b> <a href="#binomial">Binomial</a> · <a href="#geometric">Geometric</a> · <a href="#normal">Normal</a> · <a href="#t">Student’s t</a> · <a href="#chisquare">Chi-square</a> · <a href="#uniform">Uniform</a></p>
+    <p><b>Distributions:</b> <a href="#binomial">Binomial</a> · <a href="#geometric">Geometric</a> · <a href="#poisson">Poisson</a> · <a href="#normal">Normal</a> · <a href="#t">Student’s t</a> · <a href="#chisquare">Chi-square</a> · <a href="#uniform">Uniform</a> · <a href="#exponential">Exponential</a> · <a href="#gamma">Gamma</a> · <a href="#lognormal">Lognormal</a></p>
     <p><b>Sampling distributions:</b> <a href="#phat">Sample proportion <span class="mv">p̂</span></a> · <a href="#xbar">Sample mean <span class="mv">x̄</span></a> · <a href="#phat-diff">Difference <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></a> · <a href="#xbar-diff">Difference <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub></a> · <a href="#slope">Sample slope <i>b</i></a></p>
   </nav>
   <p class="print-line"><button type="button" id="print-cards">Print the cards</button> Print two-sided, flipped on the long edge, at 100% scale, then cut on the lines. Each chart prints as its sliders are set.</p>
@@ -237,6 +237,98 @@
     <footer class="dcard-foot">
       <span class="chip rare">Rarity: Extra</span>
       <span class="foot-buttons" id="geometric-buttons"><button type="button" class="primary flip" id="geometric-flip" aria-controls="geometric-front geometric-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="poisson" aria-labelledby="poisson-name">
+    <div class="face front" id="poisson-front">
+      <header class="dcard-top">
+        <h2 id="poisson-name" tabindex="-1">Poisson</h2>
+        <span class="chip">Discrete</span>
+      </header>
+      <p class="dcard-tag">Counts the events in a time <i>t</i> at rate ν.</p>
+      <div class="dcard-art" id="poisson-art"></div>
+      <div class="dcard-ctl" id="poisson-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ = ν<i>t</i></dt><dd id="poisson-mean"></dd>
+        <dt>Standard deviation √(ν<i>t</i>)</dt><dd id="poisson-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all four hold:</p>
+      <ul class="bins">
+        <li><b>One at a time</b>: events never land together</li>
+        <li><b>Independent</b>: no event sways another</li>
+        <li><b>Steady rate</b>: ν events a year on average</li>
+        <li><b>Fixed time</b>: you count over a time <i>t</i></li>
+      </ul>
+    </div>
+
+    <div class="face back" id="poisson-back" hidden>
+      <header class="dcard-top">
+        <h3 id="poisson-back-name" tabindex="-1">Poisson, in depth</h3>
+        <span class="chip">Discrete</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">P(<i>X</i> = <i>k</i>) = <i>e</i><sup>−ν<i>t</i></sup> (ν<i>t</i>)<sup><i>k</i></sup> / <i>k</i>!</p>
+        <p>ν (nu) is the average rate of events, in events a year, and <i>t</i> is the time you count over, in years. <i>X</i> is the number of events in that time, and <i>k</i> is the number you ask about, any whole number 0, 1, 2, and so on. <i>e</i> ≈ 2.718 is a constant, and <i>k</i>! = 1 × 2 × … × <i>k</i>, with 0! = 1.</p>
+        <p>The mean μ = ν<i>t</i> is the long-run average count, and the standard deviation is √(ν<i>t</i>). The mean and the variance are equal.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>Events come in clusters, such as aftershocks that follow a large earthquake.</li>
+          <li>The rate changes over time, such as a season with more storms.</li>
+          <li>Two events can land at the same instant.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>A <a href="#binomial">binomial</a> with many trials and a small chance <i>p</i> is close to a Poisson with mean <i>np</i>. <a href="#exponential">The exponential card</a> is its partner: the Poisson counts the events, and the exponential times the wait between them, the way the binomial and the <a href="#geometric">geometric</a> pair up. The chance of at least one event is the idea behind <a href="/tutoring/resources/100-year-flood-probability/">the return period</a>.</p>
+        <p class="status" id="poisson-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu, and use μ = ν<i>t</i>.</p>
+        <ul>
+          <li><b>C:poissonpdf(</b>μ, <i>x</i>) gives P(<i>X</i> = <i>x</i>).</li>
+          <li><b>D:poissoncdf(</b>μ, <i>x</i>) gives P(<i>X</i> ≤ <i>x</i>).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Large main shocks, not counting aftershocks, strike a region at an average rate of ν = 0.2 a year, and you treat them as independent. What is the chance of at least one in the next 10 years? What is the chance of 3 or fewer?</p>
+        <p class="eq">μ = ν<i>t</i> = 0.2 × 10 = 2, P(<i>X</i> ≥ 1) = 1 − P(<i>X</i> = 0) = 1 − <i>e</i><sup>−2</sup> ≈ 0.8647</p>
+        <p class="eq">P(<i>X</i> ≤ 3) = poissoncdf(2, 3) ≈ 0.8571</p>
+        <p>On the calculator: 1 − poissonpdf(2, 0) ≈ 0.8647 for at least one.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the Poisson distribution. It is a standard model in engineering statistics: see the Poisson entry, section 1.3.6.6.19, in the Gallery of Distributions (section 1.3.6.6) of the NIST/SEMATECH e-Handbook of Statistical Methods.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">P(<i>X</i> = <i>k</i>) = <i>e</i><sup>−ν<i>t</i></sup> (ν<i>t</i>)<sup><i>k</i></sup> / <i>k</i>!, μ = ν<i>t</i>, σ = √(ν<i>t</i>)</p>
+      <ul>
+        <li>ν: the average number of events a year</li>
+        <li><i>t</i>: the time you count over, in years</li>
+        <li><i>X</i>: the number of events in that time</li>
+        <li><i>k</i>: a whole number 0, 1, 2, and so on</li>
+        <li><i>e</i> ≈ 2.718, <i>k</i>! = 1 × 2 × … × <i>k</i>, 0! = 1</li>
+        <li>μ: the mean, σ: the standard deviation</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>C:poissonpdf(</b>ν<i>t</i>, <i>k</i>) gives P(<i>X</i> = <i>k</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="poisson-buttons"><button type="button" class="primary flip" id="poisson-flip" aria-controls="poisson-front poisson-back">Flip for more</button></span>
     </footer>
   </article>
 
@@ -589,6 +681,263 @@
     <footer class="dcard-foot">
       <span class="chip rare">Rarity: Extra</span>
       <span class="foot-buttons" id="uniform-buttons"><button type="button" class="primary flip" id="uniform-flip" aria-controls="uniform-front uniform-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="exponential" aria-labelledby="exponential-name">
+    <div class="face front" id="exponential-front">
+      <header class="dcard-top">
+        <h2 id="exponential-name" tabindex="-1">Exponential</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">The wait <i>T</i> to the next event at rate ν.</p>
+      <div class="dcard-art" id="exponential-art"></div>
+      <div class="dcard-ctl" id="exponential-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean 1/ν</dt><dd id="exponential-mean"></dd>
+        <dt>Standard deviation 1/ν</dt><dd id="exponential-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all three hold:</p>
+      <ul class="bins">
+        <li><b>One at a time</b>: events never land together</li>
+        <li><b>Independent</b>: no event sways another</li>
+        <li><b>Steady rate</b>: ν events a year on average</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="exponential-back" hidden>
+      <header class="dcard-top">
+        <h3 id="exponential-back-name" tabindex="-1">Exponential, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>f</i>(<i>t</i>) = ν<i>e</i><sup>−ν<i>t</i></sup> for <i>t</i> ≥ 0, P(<i>T</i> &gt; <i>t</i>) = <i>e</i><sup>−ν<i>t</i></sup></p>
+        <p>ν (nu) is the average rate of events, in events a year. <i>T</i> is the wait from now to the next event, in years, and <i>t</i> is a wait you ask about. <i>f</i>(<i>t</i>) is the height of the curve, not a chance, and <i>e</i> ≈ 2.718 is a constant. P(<i>T</i> &gt; <i>t</i>) is the area to the right of <i>t</i>, the chance of no event in a time <i>t</i>.</p>
+        <p>The mean wait is 1/ν, and the standard deviation is also 1/ν.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>Events come in clusters, so one event makes the next come sooner.</li>
+          <li>The rate changes over time, or wear makes a failure likelier the longer a part runs.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The <a href="#poisson">Poisson</a> is its partner: no event in a time <i>t</i> is the Poisson's P(<i>X</i> = 0) = <i>e</i><sup>−ν<i>t</i></sup>. The <a href="#gamma">gamma</a> with <i>k</i> = 1 is the exponential. The exponential has no memory: the wait still to come does not depend on how long you have already waited.</p>
+        <p class="status" id="exponential-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>The TI-84 Plus CE has no DISTR item for the exponential, and you need none. Type <i>e</i><sup>−ν<i>t</i></sup> with <kbd>2nd</kbd> <kbd>LN</kbd>, the <i>e</i><sup><i>x</i></sup> key: <i>e</i>^(−0.2 × 10) ≈ 0.1353.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Large main shocks, not counting aftershocks, strike a region at an average rate of ν = 0.2 a year, and you treat them as independent. What is the chance that you wait more than 10 years for the next one? What is the chance it comes within 1 year?</p>
+        <p class="eq">P(<i>T</i> &gt; 10) = <i>e</i><sup>−0.2 × 10</sup> = <i>e</i><sup>−2</sup> ≈ 0.1353</p>
+        <p class="eq">P(<i>T</i> ≤ 1) = 1 − <i>e</i><sup>−0.2</sup> ≈ 0.1813</p>
+        <p>The mean wait is 1/0.2 = 5 years.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the exponential distribution. It is a standard model in engineering statistics: see the exponential entry, section 1.3.6.6.7, in the Gallery of Distributions (section 1.3.6.6) of the NIST/SEMATECH e-Handbook of Statistical Methods.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>f</i>(<i>t</i>) = ν<i>e</i><sup>−ν<i>t</i></sup>, P(<i>T</i> &gt; <i>t</i>) = <i>e</i><sup>−ν<i>t</i></sup>, mean and standard deviation 1/ν</p>
+      <ul>
+        <li>ν: the average number of events a year</li>
+        <li><i>T</i>: the wait to the next event, in years</li>
+        <li><i>t</i>: a wait you ask about</li>
+        <li><i>f</i>(<i>t</i>): the height of the curve, not a chance</li>
+        <li><i>e</i> ≈ 2.718, a constant</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> no DISTR item. Type <i>e</i>^(−ν<i>t</i>) with <kbd>2nd</kbd> <kbd>LN</kbd>, the <i>e</i><sup><i>x</i></sup> key.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="exponential-buttons"><button type="button" class="primary flip" id="exponential-flip" aria-controls="exponential-front exponential-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="gamma" aria-labelledby="gamma-name">
+    <div class="face front" id="gamma-front">
+      <header class="dcard-top">
+        <h2 id="gamma-name" tabindex="-1">Gamma</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">The wait <i>T<sub>k</sub></i> to the <i>k</i>-th event at rate ν.</p>
+      <div class="dcard-art" id="gamma-art"></div>
+      <div class="dcard-ctl" id="gamma-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean <i>k</i>/ν</dt><dd id="gamma-mean"></dd>
+        <dt>Standard deviation (√<i>k</i>)/ν</dt><dd id="gamma-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all three hold:</p>
+      <ul class="bins">
+        <li><b>Poisson events</b>: one at a time, independent</li>
+        <li><b>Steady rate</b>: ν events a year on average</li>
+        <li><b>Whole <i>k</i></b>: the wait for the <i>k</i>-th event</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="gamma-back" hidden>
+      <header class="dcard-top">
+        <h3 id="gamma-back-name" tabindex="-1">Gamma, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>f</i>(<i>t</i>) = ν<sup><i>k</i></sup> <i>t</i><sup><i>k</i> − 1</sup> <i>e</i><sup>−ν<i>t</i></sup> / (<i>k</i> − 1)!</p>
+        <p class="eq">P(<i>T<sub>k</sub></i> ≤ <i>t</i>) = 1 − Σ<sub><i>j</i> = 0</sub><sup><i>k</i> − 1</sup> <i>e</i><sup>−ν<i>t</i></sup>(ν<i>t</i>)<sup><i>j</i></sup>/<i>j</i>!</p>
+        <p>ν (nu) is the average rate of events, in events a year, and <i>k</i> is a whole number of events. <i>T<sub>k</sub></i> is the wait to the <i>k</i>-th event, in years, and <i>t</i> is a wait you ask about. <i>f</i>(<i>t</i>) is the height of the curve, not a chance. The sum Σ adds the Poisson chances of <i>j</i> = 0, 1, …, <i>k</i> − 1 events by time <i>t</i>.</p>
+        <p>The mean wait is <i>k</i>/ν, and the standard deviation is (√<i>k</i>)/ν. With a whole <i>k</i> this is also called the Erlang distribution. The gamma itself also allows a shape <i>k</i> that is not a whole number, with Γ(<i>k</i>) in place of (<i>k</i> − 1)!.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The events do not follow the Poisson picture: they cluster, or the rate changes over time.</li>
+          <li>The shape <i>k</i> is not a whole number. The curve still works with Γ(<i>k</i>), the gamma function, in place of (<i>k</i> − 1)!, but the sum, the count story, and 1 − poissoncdf do not.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The <i>k</i>-th event comes by time <i>t</i> exactly when there are at least <i>k</i> events by then, so the gamma's chance is a <a href="#poisson">Poisson</a> chance. With <i>k</i> = 1 the gamma is <a href="#exponential">the exponential</a>. A <a href="#chisquare">chi-square</a> with <i>df</i> degrees of freedom is a gamma with shape <i>df</i>/2 and rate ν = 1/2.</p>
+        <p class="status" id="gamma-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>Use the Poisson count. On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>D:poissoncdf(</b>, then P(<i>T<sub>k</sub></i> ≤ <i>t</i>) = 1 − poissoncdf(ν<i>t</i>, <i>k</i> − 1).</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Large main shocks, not counting aftershocks, strike a region at an average rate of ν = 0.2 a year, and you treat them as independent. What is the chance that the 2nd one comes within 10 years?</p>
+        <p class="eq">ν<i>t</i> = 2, P(<i>T</i><sub>2</sub> ≤ 10) = 1 − <i>e</i><sup>−2</sup>(1 + 2) ≈ 0.5940</p>
+        <p>On the calculator: 1 − poissoncdf(2, 1) ≈ 0.5940. The mean wait for the 2nd main shock is 2/0.2 = 10 years.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the gamma distribution. It is a standard model in engineering statistics: see the gamma entry, section 1.3.6.6.11, in the Gallery of Distributions (section 1.3.6.6) of the NIST/SEMATECH e-Handbook of Statistical Methods.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">P(<i>T<sub>k</sub></i> ≤ <i>t</i>) = 1 − Σ<sub><i>j</i> &lt; <i>k</i></sub> <i>e</i><sup>−ν<i>t</i></sup>(ν<i>t</i>)<sup><i>j</i></sup>/<i>j</i>!, mean <i>k</i>/ν, standard deviation (√<i>k</i>)/ν</p>
+      <ul>
+        <li>ν: the average number of events a year</li>
+        <li><i>k</i>: a whole number of events</li>
+        <li><i>T<sub>k</sub></i>: the wait to the <i>k</i>-th event, in years</li>
+        <li><i>t</i>: a wait you ask about</li>
+        <li>Σ: the sum over <i>j</i> = 0 to <i>k</i> − 1</li>
+        <li><i>e</i> ≈ 2.718, <i>j</i>! = 1 × 2 × … × <i>j</i>, 0! = 1</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>D:poissoncdf(</b>. P(<i>T<sub>k</sub></i> ≤ <i>t</i>) = 1 − poissoncdf(ν<i>t</i>, <i>k</i> − 1).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="gamma-buttons"><button type="button" class="primary flip" id="gamma-flip" aria-controls="gamma-front gamma-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="lognormal" aria-labelledby="lognormal-name">
+    <div class="face front" id="lognormal-front">
+      <header class="dcard-top">
+        <h2 id="lognormal-name" tabindex="-1">Lognormal</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">A positive, right-skewed value whose log is normal.</p>
+      <div class="dcard-art" id="lognormal-art"></div>
+      <div class="dcard-ctl" id="lognormal-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>λ, the mean of ln <i>X</i></dt><dd id="lognormal-lam"></dd>
+        <dt>ζ, the standard deviation of ln <i>X</i></dt><dd id="lognormal-zeta"></dd>
+        <dt>Median <i>e</i><sup>λ</sup></dt><dd id="lognormal-median"></dd>
+      </dl>
+      <p class="bins-head">Use it when both hold:</p>
+      <ul class="bins">
+        <li><b>Positive</b>: the value is never 0 or below</li>
+        <li><b>Skewed right</b>: often a product of many factors</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="lognormal-back" hidden>
+      <header class="dcard-top">
+        <h3 id="lognormal-back-name" tabindex="-1">Lognormal, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">ln <i>X</i> ~ Normal(λ, ζ), ζ² = ln(1 + δ²), λ = ln μ − ζ²/2</p>
+        <p><i>X</i> is the positive random value, and ln is the natural log. μ is the mean of <i>X</i>, and δ (delta) is its coefficient of variation (COV), the standard deviation ÷ the mean. λ (lambda) and ζ (zeta) are the mean and the standard deviation of ln <i>X</i>. The median of <i>X</i> is <i>e</i><sup>λ</sup>, where <i>e</i> ≈ 2.718.</p>
+        <p class="eq">P(<i>X</i> ≤ <i>x</i>) = P(<i>Z</i> ≤ (ln <i>x</i> − λ)/ζ)</p>
+        <p><i>x</i> is a value you ask about, and <i>Z</i> is a standard normal value.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The value can be 0 or negative.</li>
+          <li>The data are not skewed right, or a histogram of ln <i>X</i> is clearly not normal.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>Take the log and you are on <a href="#normal">the normal card</a>: ln <i>X</i> is normal with mean λ and standard deviation ζ. A product of many independent positive factors is often close to lognormal, because its log is a sum.</p>
+        <p class="status" id="lognormal-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>, then P(<i>X</i> ≤ <i>x</i>) = normalcdf(−1E99, ln <i>x</i>, λ, ζ). The <kbd>LN</kbd> key gives ln.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Yearly rainfall at a site has mean μ = 4 inches and COV δ = 0.3, and you model it as lognormal. What is the chance a year's rainfall is more than 6 inches?</p>
+        <p class="eq">ζ = √(ln 1.09) ≈ 0.2936, λ = ln 4 − ζ²/2 ≈ 1.3432</p>
+        <p class="eq"><i>z</i> = (ln 6 − λ)/ζ ≈ (1.7918 − 1.3432)/0.2936 ≈ 1.528</p>
+        <p>On the calculator: normalcdf(ln 6, 1E99, 1.3432, 0.2936) ≈ 0.0633. The median rainfall is <i>e</i><sup>1.3432</sup> ≈ 3.831 inches, below the mean of 4 inches.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the lognormal distribution. It is a standard model in engineering statistics: see the lognormal entry, section 1.3.6.6.9, in the Gallery of Distributions (section 1.3.6.6) of the NIST/SEMATECH e-Handbook of Statistical Methods. MIT OpenCourseWare 1.151, Probability and Statistics in Engineering (Spring 2005, a graduate course), lists it in its week 8 topic, Selected Distribution Models.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">ln <i>X</i> ~ Normal(λ, ζ), ζ² = ln(1 + δ²), λ = ln μ − ζ²/2, median <i>e</i><sup>λ</sup></p>
+      <ul>
+        <li><i>X</i>: the positive random value, ln: the natural log</li>
+        <li>μ: the mean of <i>X</i></li>
+        <li>δ: the coefficient of variation, standard deviation ÷ mean</li>
+        <li>λ, ζ: the mean and standard deviation of ln <i>X</i></li>
+        <li><i>x</i>: a value you ask about, <i>e</i> ≈ 2.718</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>−1E99, ln <i>x</i>, λ, ζ) gives P(<i>X</i> ≤ <i>x</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="lognormal-buttons"><button type="button" class="primary flip" id="lognormal-flip" aria-controls="lognormal-front lognormal-back">Flip for more</button></span>
     </footer>
   </article>
 
@@ -987,9 +1336,9 @@
 
       <section>
         <h4>Worked example</h4>
-        <p>From a random sample of 20 students at a school of more than 200 students, the least-squares line for test score against hours studied has slope <i>b</i> = 2.8 points for each hour studied, with SE<sub><i>b</i></sub> = 0.55. The LINER conditions hold, and 20 is at most 10% of the school. Find a 95% confidence interval for β.</p>
+        <p>From a random sample of 20 students at a school of more than 200 students, the least-squares line for test score against hours studied has slope <i>b</i> = 2.8 points for each extra hour, with SE<sub><i>b</i></sub> = 0.55. The LINER conditions hold, and 20 is at most 10% of the school. Find a 95% confidence interval for β.</p>
         <p class="eq"><i>df</i> = 20 − 2 = 18, <i>t</i>* = invT(0.975, 18) ≈ 2.101</p>
-        <p class="eq">2.8 ± 2.101 × 0.55 = 2.8 ± 1.156, from 1.644 to 3.956 points for each hour studied</p>
+        <p class="eq">2.8 ± 2.101 × 0.55 = 2.8 ± 1.156, from 1.644 to 3.956 points for each extra hour</p>
         <p>The front's settings match this sample: with σ = 6, <i>s<sub>x</sub></i> = 2.5 hours, and <i>n</i> = 20, σ<sub><i>b</i></sub> = 6/(2.5√19) ≈ 0.551, close to this SE<sub><i>b</i></sub>.</p>
       </section>
 
@@ -1026,6 +1375,7 @@
 <ul class="qs">
       <li>Binomial: set <i>n</i> = 10 and <i>p</i> = 0.7. Which bar is tallest, and is it the mean?</li>
       <li>Binomial: keep <i>p</i> = 0.3 and raise <i>n</i>, then flip the card. At what <i>n</i> does the Large Counts condition first hold?</li>
+      <li>Gamma: set <i>k</i> = 1. Which card has the same curve?</li>
       <li>Student’s t: move <i>df</i> from 1 to 30. How close does <i>t</i>* get to <i>z</i>*?</li>
       <li>Chi-square: raise <i>df</i> from 1 to 20. Where is the curve highest, and what happens to the skew?</li>
       <li><span class="mv">p̂</span>: set <i>p</i> = 0.05. How large must <i>n</i> be before Large Counts holds?</li>
@@ -1038,7 +1388,7 @@
       <h2 class="marg"><span class="no">IV.</span> More</h2>
       <div class="col">
         <details class="more"><summary>About the numbers</summary>
-<p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. <i>t</i>*, <i>z</i>*, and the chi-square critical value are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card and a normal population on the <span class="mv">x̄</span> card.</p>
+<p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. The Poisson bars and the gamma areas come from the Poisson formula, added up term by term, and the lognormal areas from the normal ones, by way of ln <i>x</i>. <i>t</i>*, <i>z</i>*, and the chi-square critical value are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card and a normal population on the <span class="mv">x̄</span> card.</p>
         </details>
       </div>
     </section>

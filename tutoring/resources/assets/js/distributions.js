@@ -61,6 +61,24 @@
   const zStar = (C) => solve((z) => 2 * Phi(z) - 1, C, 0, 10);
   const chiStar = (df) => solve((x) => chiCdf(x, df), 0.95, 0, 200);
 
+  /* Events at a steady rate ν: the Poisson count, the exponential wait, and the gamma wait to the k-th event */
+  const poisPmf = (m, k) => Math.exp(-m + (k ? k * Math.log(m) : 0) - lgamma(k + 1));
+  const poisCdf = (m, k) => { let s = 0; for (let j = 0; j <= k; j++) s += poisPmf(m, j); return s; };
+  const expSf = (t, nu) => Math.exp(-nu * Math.max(0, t));
+  const expPdf = (t, nu) => t < 0 ? 0 : nu * Math.exp(-nu * t);
+  /* The gamma curve for any shape k ≥ 0.5 and rate ν. Its area up to t uses the Poisson count, for a whole k. */
+  const gammaPdf = (t, k, nu) => t < 0 ? 0 : t === 0 ? (k === 1 ? nu : 0) : Math.exp(k * Math.log(nu) + (k - 1) * Math.log(t) - nu * t - lgamma(k));
+  const gammaSd = (k, nu) => Math.sqrt(k) / nu;
+  const gammaCdf = (t, k, nu) => t <= 0 ? 0 : 1 - poisCdf(nu * t, k - 1);
+  /* The lognormal from its mean μ and coefficient of variation δ: ln X is normal with mean λ and standard deviation ζ. */
+  const lognZeta = (d) => Math.sqrt(Math.log(1 + d * d));
+  const lognLam = (m, d) => Math.log(m) - Math.log(1 + d * d) / 2;
+  const lognPdf = (x, lam, z) => x <= 0 ? 0 : normPdf(Math.log(x), lam, z) / x;
+  const lognCdf = (x, lam, z) => x <= 0 ? 0 : Phi((Math.log(x) - lam) / z);
+  const yrs = (t) => `${fmt(t, 1)} ${t === 1 ? 'year' : 'years'}`;
+  const SUB = (k) => String(k).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[c]);
+  const gammaLine = (k, nu, t) => `Now P(T${SUB(k)} ≤ ${fmt(t, 1)}) = P(at least ${k} ${k === 1 ? 'event' : 'events'} within ${yrs(t)}) = 1 − poissoncdf(${fmt(nu * t, 2)}, ${k - 1}) = ${fmt(gammaCdf(t, k, nu), 4)}.` + (k === 1 ? ' With k = 1 this is the exponential, 1 − e^(−νt).' : ' Set k = 1 to get the exponential.');
+
   /* Standard deviations of the sampling distributions */
   const sdPhat = (p, n) => Math.sqrt(p * (1 - p) / n);
   const sdXbar = (s, n) => s / Math.sqrt(n);
@@ -84,8 +102,8 @@
 
   /* ---------- Drawing ---------- */
 
-  /* A label beside a mark at x, turned to the left near the right edge so it stays inside the chart. */
-  const mark = (plot, x, y, str) => { const end = plot.sx(x) > plot.R - 90; plot.text(x, y, str, 'label', { anchor: end ? 'end' : 'start', dx: end ? -4 : 4 }); };
+  /* A label beside a mark at x, turned to the left within room of the right edge so it stays inside the chart. */
+  const mark = (plot, x, y, str, room = 90) => { const end = plot.sx(x) > plot.R - room; plot.text(x, y, str, 'label', { anchor: end ? 'end' : 'start', dx: end ? -4 : 4 }); };
   /* Ticks counted from a center that is a parameter, labeled by name, such as μ − 12, μ, μ + 12 as −12, μ, +12. */
   const around = (name, step) => [-2, -1, 0, 1, 2].map((i) => ({ v: i * step, label: i ? (i > 0 ? '+' : '−') + Math.abs(i * step) : name }));
   /* A status line that says whether a check holds, green when it does. */
@@ -187,6 +205,36 @@
       ['geometric P(X ≤ 4), p = 0.2', [1, 2, 3, 4].reduce((a, j) => a + geom(j, 0.2), 0), 0.5904, 1e-12],
       ['geometric SD, p = 0.2', geomSd(0.2), 4.4721359550, 1e-9],
       ['geometric SD, p = 0.5', geomSd(0.5), 1.4142135624, 1e-9],
+    ],
+  });
+
+  card('poisson', {
+    label: 'Poisson bar chart',
+    defaults: { nu: 0.2, t: 10 },
+    sliders: [['nu', 'Rate ν, events a year', 0.1, 2, 0.05], ['t', 'Time <i>t</i>, in years', 1, 30, 1]],
+    render(s, plot) {
+      const nu = s.nu, t = s.t, m = nu * t;
+      let K = Math.max(5, Math.ceil(m));
+      while (1 - poisCdf(m, K) > 0.005) K++;   // bars until the tail is under 0.005
+      const P = Array.from({ length: K + 1 }, (_, k) => poisPmf(m, k)), top = Math.max(...P);
+      plot.xStep = Math.max(1, Math.ceil(K / 10)); plot.setWindow(-0.5, K + 0.5, 0, top * 1.2); plot.clear();
+      const w = K > 30 ? 0.42 : 0.36;
+      P.forEach((v, k) => plot.rect(k - w, 0, k + w, v, k === 0 ? 'bar hit' : 'bar'));
+      plot.line(m, 0, m, top * 1.1, 'map');
+      mark(plot, m, top * 1.12, `mean ${fmt(m, 2)}`);
+      plot.svg.setAttribute('aria-label', `Bar chart of the Poisson with mean νt = ${fmt(m, 2)}: one bar for each count from 0 to ${K}, far enough that the chance of a count above ${K} is at most 0.005. The bar at 0, no events, is marked, with probability ${fmt(P[0], 4)}.`);
+      $('poisson-mean').textContent = fmt(m, 2);
+      $('poisson-sd').textContent = fmt(Math.sqrt(m), 3);
+      status('poisson-family', `Now P(at least one event in ${yrs(t)}) = 1 − e^(−${fmt(m, 2)}) = ${fmt(1 - P[0], 4)}.`);
+    },
+    checks: [
+      ['Poisson P(X = 0), mean 2', poisPmf(2, 0), 0.1353352832, 1e-9],
+      ['Poisson P(X = 3), mean 2', poisPmf(2, 3), 0.1804470443, 1e-9],
+      ['Poisson P(X = 5), mean 4.5', poisPmf(4.5, 5), 0.1708268585, 1e-9],
+      ['Poisson P(X = 60), mean 50', poisPmf(50, 60), 0.0201048721, 1e-9],
+      ['Poisson P(X ≤ 3), mean 2', poisCdf(2, 3), 0.8571234605, 1e-9],
+      ['Poisson P(X ≥ 1), mean 2, the worked example', 1 - poisPmf(2, 0), 0.8646647168, 1e-9],
+      ['Poisson bars for mean 60 up to 120 sum (exact)', poisCdf(60, 120), 1, 1e-9],
     ],
   });
 
@@ -311,6 +359,92 @@
       ['uniform P(X ≤ 6) on 2 to 10', unifP(6, 2, 10), 0.5, 1e-12],
       ['uniform SD on 0 to 12', unifSd(0, 12), 3.4641016151, 1e-9],
       ['uniform SD on 2 to 10', unifSd(2, 10), 2.3094010768, 1e-9],
+    ],
+  });
+
+  card('exponential', {
+    label: 'Exponential curve',
+    defaults: { nu: 0.2, t: 10 },
+    sliders: [['nu', 'Rate ν, events a year', 0.1, 2, 0.05], ['t', 'Wait <i>t</i>, in years', 0, 60, 0.5]],
+    render(s, plot) {
+      const nu = s.nu, t = s.t, f = (x) => expPdf(x, nu), xmax = Math.max(5 / nu, t + 2), P = expSf(t, nu);
+      plot.xStep = null; plot.setWindow(-0.03 * xmax, 1.03 * xmax, 0, nu * 1.25); plot.clear();
+      plot.area(f, t, xmax, 'shade');
+      plot.fn(f, 'curve');
+      plot.line(t, 0, t, nu * 1.1, 'map');
+      mark(plot, t, nu * 1.13, `P(T > ${fmt(t, 1)}) = ${fmt(P, 4)}`, 170);
+      plot.svg.setAttribute('aria-label', `Exponential curve with rate ${fmt(nu, 2)} a year, highest at 0 and falling. The area to the right of t = ${fmt(t, 1)} is shaded, ${fmt(P, 4)} of the total.`);
+      $('exponential-mean').textContent = fmt(1 / nu, 3);
+      $('exponential-sd').textContent = fmt(1 / nu, 3);
+      status('exponential-family', `Now P(T > ${fmt(t, 1)}) = e^(−${fmt(nu, 2)} × ${fmt(t, 1)}) = ${fmt(P, 4)}. With no memory, if you have already waited any time with no event, the chance that you wait more than ${yrs(t)} more is still ${fmt(P, 4)}.`);
+    },
+    checks: [
+      ['exponential P(T > 10), ν = 0.2, the worked example', expSf(10, 0.2), 0.1353352832, 1e-9],
+      ['exponential P(T ≤ 1), ν = 0.2, the worked example', 1 - expSf(1, 0.2), 0.1812692469, 1e-9],
+      ['exponential curve at 3, ν = 0.2', expPdf(3, 0.2), 0.1097623272, 1e-9],
+      ['exponential no memory, P(T > 15 given T > 5) (exact)', expSf(15, 0.2) / expSf(5, 0.2), expSf(10, 0.2), 1e-12],
+    ],
+  });
+
+  card('gamma', {
+    label: 'Gamma curve',
+    defaults: { k: 2, nu: 0.2, t: 10 },
+    sliders: [['k', 'Event number <i>k</i>', 1, 10, 1], ['nu', 'Rate ν, events a year', 0.1, 2, 0.05], ['t', 'Wait <i>t</i>, in years', 0, 150, 0.5]],
+    render(s, plot) {
+      const k = s.k, nu = s.nu, t = s.t, f = (x) => gammaPdf(x, k, nu), xmax = Math.max((k + 4 * Math.sqrt(k)) / nu, t + 2);
+      const top = f((k - 1) / nu), P = gammaCdf(t, k, nu);
+      plot.xStep = null; plot.setWindow(-0.03 * xmax, 1.03 * xmax, 0, top * 1.25); plot.clear();
+      if (t > 0) plot.area(f, 0, t, 'shade');
+      plot.fn(f, 'curve');
+      plot.line(t, 0, t, top * 1.1, 'map');
+      mark(plot, t, top * 1.13, `P(T${SUB(k)} ≤ ${fmt(t, 1)}) = ${fmt(P, 4)}`, 170);
+      plot.svg.setAttribute('aria-label', `Gamma curve for the wait to event ${k} at rate ${fmt(nu, 2)} a year. The area to the left of t = ${fmt(t, 1)} is shaded, ${fmt(P, 4)} of the total.`);
+      $('gamma-mean').textContent = fmt(k / nu, 3);
+      $('gamma-sd').textContent = fmt(gammaSd(k, nu), 3);
+      status('gamma-family', gammaLine(k, nu, t));
+    },
+    checks: [
+      ['gamma P(T₂ ≤ 10), ν = 0.2, the worked example', gammaCdf(10, 2, 0.2), 0.5939941503, 1e-9],
+      ['gamma P(T₅ ≤ 30), ν = 0.25', gammaCdf(30, 5, 0.25), 0.8679381437, 1e-9],
+      ['gamma with k = 1 is the exponential, P(T ≤ 4), ν = 0.5', gammaCdf(4, 1, 0.5), 0.8646647168, 1e-9],
+      ['gamma curve at 10, k = 2, ν = 0.2', gammaPdf(10, 2, 0.2), 0.0541341133, 1e-9],
+      ['gamma curve at 7, k = 3, ν = 0.5', gammaPdf(7, 3, 0.5), 0.0924794867, 1e-9],
+      ['gamma shape 2, ν = 1/2 is χ² df 4, curve at 2', gammaPdf(2, 2, 0.5), 0.1839397206, 1e-9],
+      ['gamma shape 1/2, ν = 1/2 is χ² df 1, curve at 0.5', gammaPdf(0.5, 0.5, 0.5), 0.4393912895, 1e-9],
+      ['gamma SD, k = 2, ν = 0.2', gammaSd(2, 0.2), 7.0710678119, 1e-9],
+      ['gamma SD, k = 9, ν = 0.5', gammaSd(9, 0.5), 6, 1e-9],
+      ['gamma line at k = 1 names the exponential', +gammaLine(1, 0.2, 10).includes('this is the exponential'), 1, 0],
+      ['gamma line at k = 1 says 1 event', +gammaLine(1, 0.2, 1).includes('at least 1 event within 1 year)'), 1, 0],
+    ],
+  });
+
+  card('lognormal', {
+    label: 'Lognormal curve',
+    height: 150,
+    defaults: { mu: 4, d: 0.3, x: 6 },
+    sliders: [['mu', 'Mean μ', 1, 20, 0.5], ['d', 'Coefficient of variation δ', 0.1, 1.5, 0.05], ['x', 'Value <i>x</i>', 0, 60, 0.1]],
+    render(s, plot) {
+      const m = s.mu, d = s.d, x = s.x, z = lognZeta(d), lam = lognLam(m, d), f = (v) => lognPdf(v, lam, z);
+      const xmax = Math.max(Math.exp(lam + 2.33 * z), x + 2), top = f(Math.exp(lam - z * z)), P = lognCdf(x, lam, z);
+      plot.xStep = null; plot.setWindow(-0.03 * xmax, 1.03 * xmax, 0, top * 1.25); plot.clear();
+      if (x > 0) plot.area(f, 0, x, 'shade');
+      plot.fn(f, 'curve');
+      plot.line(x, 0, x, top * 1.1, 'map');
+      mark(plot, x, top * 1.13, `P(X ≤ ${fmt(x, 1)}) = ${fmt(P, 4)}`, 170);
+      plot.svg.setAttribute('aria-label', `Lognormal curve with mean ${fmt(m, 1)} and coefficient of variation ${fmt(d, 2)}, skewed right. The area to the left of x = ${fmt(x, 1)} is shaded, ${fmt(P, 4)} of the total.`);
+      $('lognormal-lam').textContent = fmt(lam, 4);
+      $('lognormal-zeta').textContent = fmt(z, 4);
+      $('lognormal-median').textContent = fmt(Math.exp(lam), 3);
+      status('lognormal-family', `Now ln X is normal with mean λ = ${fmt(lam, 4)} and standard deviation ζ = ${fmt(z, 4)}. The median e^λ = ${fmt(Math.exp(lam), 3)} is below the mean μ = ${fmt(m, 1)}.`);
+    },
+    checks: [
+      ['lognormal ζ for δ = 0.3', lognZeta(0.3), 0.2935603792, 1e-9],
+      ['lognormal λ for μ = 4, δ = 0.3', lognLam(4, 0.3), 1.3432055130, 1e-9],
+      ['lognormal z for 6, the worked example', (Math.log(6) - lognLam(4, 0.3)) / lognZeta(0.3), 1.5279785284, 1e-9],
+      ['lognormal P(X > 6), μ = 4, δ = 0.3, the worked example', 1 - lognCdf(6, lognLam(4, 0.3), lognZeta(0.3)), 0.0632589345, 2e-7],
+      ['lognormal median, μ = 4, δ = 0.3', Math.exp(lognLam(4, 0.3)), 3.8313051409, 1e-9],
+      ['lognormal P(X ≤ 5), μ = 10, δ = 1', lognCdf(5, lognLam(10, 1), lognZeta(1)), 0.3386035486, 2e-7],
+      ['lognormal curve at 5, μ = 10, δ = 1', lognPdf(5, lognLam(10, 1), lognZeta(1)), 0.0878817267, 1e-9],
     ],
   });
 
