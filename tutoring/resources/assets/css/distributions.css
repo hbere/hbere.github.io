@@ -1,0 +1,84 @@
+/* Distribution cards: one card per distribution, in the trading-card genre, with a front and a back. The site's own
+   colors and fonts, the distribution's shape as the art. */
+/* the jump list, then the deck: one column on a phone, two side by side on a wide screen */
+.jump p { margin: 0 0 6px; max-width: 75ch; }
+.jump { margin: 0 0 14px; }
+.deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); column-gap: 24px; align-items: start; }
+.dcard {
+  max-width: 520px; margin: 8px 0 28px; padding: 14px 16px 12px; border-radius: 18px;
+  background: var(--surface); border: 2px solid color-mix(in srgb, var(--c1) 55%, var(--line));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c1) 10%, transparent), 0 6px 18px rgba(0, 0, 0, 0.08);
+  scroll-margin-top: 8px;
+}
+.dcard .face[hidden] { display: none; }
+.dcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dcard-top h2, .dcard-top h3 { margin: 0; font-size: 1.5rem; }
+.dcard-top h2:focus, .dcard-top h3:focus { outline: none; }
+.dcard-top h2:focus-visible, .dcard-top h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcard .chip { color: var(--c1-text); border: 1px solid var(--c1); }
+.dcard-tag { margin: 0 0 6px; color: var(--muted); font-style: italic; font-size: 0.95rem; }
+.dcard-art { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--plot-bg); }
+.dcard-art .plot .bar.hit { fill: var(--c1); opacity: 1; }
+.dcard-ctl { display: grid; gap: 2px; margin: 6px 0 0; }
+/* each slider on two lines: its label, then the slider with its number box beside it */
+.dcard-ctl .ctl { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+.dcard-ctl .ctl .row { display: contents; }
+.dcard-ctl .ctl label { grid-column: 1 / -1; }
+.dcard-ctl .ctl input[type="range"] { grid-column: 1; grid-row: 2; }
+.dcard-ctl .ctl .numbox { grid-column: 2; grid-row: 2; width: 4.5em; }
+.dcard-ctl .ctl .snapnote { grid-column: 1 / -1; }
+.dcard-stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 6px; padding: 6px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 0.95rem; }
+.dcard-stats dt { color: var(--muted); font-weight: 600; }
+.dcard-stats dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.bins-head { margin: 6px 0 0; font-weight: 600; font-size: 0.95rem; }
+.dcard .bins { list-style: none; padding-left: 0; margin: 0; font-size: 0.95rem; }
+.dcard .bins li { line-height: 1.45; }
+.dcard .bins b { color: var(--c1-text); font-size: 1.1em; }
+.dcard section { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
+.dcard h4 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c1-text); }
+.dcard p, .dcard section li { line-height: 1.45; }
+.dcard section ul { margin: 6px 0; padding-left: 20px; }
+.dcard .eq { font-size: 1.05rem; }
+.dcard sub, .dcard sup { line-height: 0; }
+.choose { display: inline-flex; align-items: center; }
+.choose > span { display: inline-flex; flex-direction: column; line-height: 1; font-size: 0.85em; text-align: center; padding: 0 1px; }
+kbd { font: 600 0.85em ui-monospace, Menlo, Consolas, monospace; padding: 1px 5px; border: 1px solid var(--ctl-line); border-radius: 4px; background: var(--bg); }
+.dcard-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: none; margin: 10px 0 0; padding: 10px 0 0; color: inherit; font-size: inherit; border-top: 1px solid var(--line); }
+.foot-buttons { display: flex; gap: 8px; }
+.dcard .chip[hidden] { display: none; }
+.dcard .chip.rare { color: var(--c3-text); border-color: var(--c3); font-size: 0.75rem; }
+.dcard button.flip { min-height: 40px; padding: 8px 16px; font-weight: 600; }
+@media (max-width: 480px) {
+  .dcard { padding: 10px 12px; border-radius: 14px; }
+}
+@media print {
+  .dcard .face[hidden] { display: block !important; }
+  .dcard .face.back { border-top: 2px dashed var(--line); margin-top: 14px; padding-top: 10px; }
+  .dcard-ctl, .foot-buttons { display: none; }
+}
+
+/* The printable sheet (the Print the cards button): cut-out cards, 2.5 by 3.5 in, nine to a US Letter page. The 7.5 by
+   10.5 in grid leaves 0.25 in at the top and bottom and 0.5 in at each side, the same on both sides of the paper. */
+.print-back, .sheet { display: none; }
+.print-line { margin: 0 0 14px; max-width: 75ch; font-size: 0.95rem; color: var(--muted); }
+@page cards { size: letter; margin: 0.25in 0.5in; }
+@media print {
+  body.print-sheet { background: #fff; }
+  body.print-sheet > :not(.sheet) { display: none !important; }
+  body.print-sheet .sheet { display: block; }
+  .sheet-page { page: cards; display: grid; grid-template-columns: repeat(3, 2.5in); grid-template-rows: repeat(3, 3.5in); }
+  .sheet-page + .sheet-page { break-before: page; }
+  .sheet .dcard { display: flex; flex-direction: column; gap: 3pt; max-width: none; margin: 0; padding: 0.1in 0.12in; border: 0.5pt dashed #8a93a5; border-radius: 0; box-shadow: none; overflow: hidden; font-size: 7.5pt; line-height: 1.3; }
+  .sheet .face, .sheet .print-back { display: flex; flex-direction: column; gap: 3pt; }
+  .sheet .print-back { font-size: 8.5pt; }   /* the short back has room for a larger size */
+  .sheet .dcard p, .sheet .dcard dl, .sheet .dcard ul { margin: 0; }
+  .sheet .dcard ul { padding-left: 0; list-style: none; }
+  .sheet .dcard-top h2 { font-size: 11pt; }
+  .sheet .dcard .chip { font-size: 6.5pt; padding: 1pt 5pt; }
+  .sheet .dcard > .chip.rare { margin-top: auto; align-self: flex-start; }
+  .sheet .dcard-tag, .sheet .dcard-stats, .sheet .bins-head, .sheet .dcard .bins, .sheet .dcard .eq { font-size: inherit; }
+  .sheet .dcard-stats { padding: 2pt 5pt; }
+  .sheet .dcard-art { border-radius: 4pt; }
+  .sheet .plot .tick, .sheet .plot .label { font-size: 19px !important; }   /* 19 of a chart's 480 units prints at about 6.4 pt */
+  .sheet kbd { font-size: inherit; padding: 0 2pt; }
+}

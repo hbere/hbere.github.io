@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Probability distribution flashcards · Hal Beresford</title>
+<meta name="description" content="Eleven two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/probability-distribution-flashcards/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Probability distribution flashcards · Hal Beresford" />
+<meta property="og:description" content="Eleven two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/probability-distribution-flashcards/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hal Beresford — tutoring in math, statistics, French, and test prep, set over a faint field of contour lines." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/distributions.css" />
+<link rel="stylesheet" href="/site.css?v=10" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
+      <h1>Probability distribution <em>flashcards</em></h1>
+      <p class="lede">Each card is one distribution: its shape and numbers on the front, and the details on the back.</p>
+      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>A distribution lists every value a random quantity can take and how likely each one is. A sampling distribution does the same for a statistic, such as the sample proportion <span class="mv">p̂</span> or the sample mean <span class="mv">x̄</span>, over every sample you could draw. Each card's picture is drawn live from the sliders under it.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <div class="col">
+        <p class="start"><b>Start here:</b> On the Binomial card, move the <b>Number of trials n</b> slider up and watch the bars take the shape of a bell.</p>
+        <div class="app dist">
+<nav class="jump" aria-label="The cards">
+    <p><b>Distributions:</b> <a href="#binomial">Binomial</a> · <a href="#geometric">Geometric</a> · <a href="#normal">Normal</a> · <a href="#t">Student’s t</a> · <a href="#chisquare">Chi-square</a> · <a href="#uniform">Uniform</a></p>
+    <p><b>Sampling distributions:</b> <a href="#phat">Sample proportion <span class="mv">p̂</span></a> · <a href="#xbar">Sample mean <span class="mv">x̄</span></a> · <a href="#phat-diff">Difference <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></a> · <a href="#xbar-diff">Difference <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub></a> · <a href="#slope">Sample slope <i>b</i></a></p>
+  </nav>
+  <p class="print-line"><button type="button" id="print-cards">Print the cards</button> Print two-sided, flipped on the long edge, at 100% scale, then cut on the lines. Each chart prints as its sliders are set.</p>
+
+  <div class="deck">
+  <article class="dcard" id="binomial" aria-labelledby="binomial-name">
+    <div class="face front" id="binomial-front">
+      <header class="dcard-top">
+        <h2 id="binomial-name" tabindex="-1">Binomial</h2>
+        <span class="chip">Discrete</span>
+      </header>
+      <p class="dcard-tag">Counts the successes in <i>n</i> yes-or-no trials.</p>
+      <div class="dcard-art" id="binomial-art"></div>
+      <div class="dcard-ctl" id="binomial-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ = <i>np</i></dt><dd id="binomial-mean"></dd>
+        <dt>Standard deviation σ</dt><dd id="binomial-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all four hold:</p>
+      <ul class="bins">
+        <li><b>B</b>inary: success or failure</li>
+        <li><b>I</b>ndependent: no trial sways another</li>
+        <li><b>N</b>umber: <i>n</i> trials, fixed in advance</li>
+        <li><b>S</b>ame chance: <i>p</i> on every trial</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="binomial-back" hidden>
+      <header class="dcard-top">
+        <h3 id="binomial-back-name" tabindex="-1">Binomial, in depth</h3>
+        <span class="chip">Discrete</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">P(<i>X</i> = <i>k</i>) = <span class="choose" role="img" aria-label="n choose k">(<span><i>n</i><i>k</i></span>)</span> <i>p</i><sup><i>k</i></sup> (1 − <i>p</i>)<sup><i>n</i> − <i>k</i></sup></p>
+        <p><i>n</i> is the number of trials and <i>p</i> the chance of a success on each one. <i>X</i> is the number of successes you get, and <i>k</i> is the number you ask about, any whole number from 0 to <i>n</i>. (<i>n</i> choose <i>k</i>) = <i>n</i>! ÷ (<i>k</i>! (<i>n</i> − <i>k</i>)!) counts the ways to pick which <i>k</i> of the <i>n</i> trials are the successes. <i>p</i><sup><i>k</i></sup> is the chance that those <i>k</i> trials all succeed, and (1 − <i>p</i>)<sup><i>n</i> − <i>k</i></sup> the chance that the other <i>n</i> − <i>k</i> all fail.</p>
+        <p>The mean μ = <i>np</i> is the long-run average of <i>X</i>. The standard deviation σ = √(<i>np</i>(1 − <i>p</i>)) is its typical distance from μ.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>You draw without replacement from a small group. Each draw changes what is left, so the trials are not independent. It is close enough when your sample is at most 10% of the population. See <a href="/tutoring/resources/random-10-percent-normal-conditions/">the three conditions: Random, 10%, Normal</a>.</li>
+          <li>The chance changes from trial to trial, like a shooter who gets tired.</li>
+          <li>You count trials until the first success instead of fixing the number of trials. That is <a href="#geometric">the geometric distribution, this card's sibling</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>With enough trials the bars take the shape of a normal curve with the same mean and standard deviation. A common rule says the fit is close enough when <i>np</i> ≥ 10 and <i>n</i>(1 − <i>p</i>) ≥ 10, often called the Large Counts condition. AP Statistics uses this check for <span class="mv">p̂</span> (Topic 3.2).</p>
+        <p class="status" id="binomial-large"></p>
+        <p>Divide the count by the number of trials and you get the sample proportion <span class="mv">p̂</span> = <i>X</i>/<i>n</i>, read “p-hat,” the share of trials that were successes. Its distribution is <a href="#phat">the <span class="mv">p̂</span> card</a>.</p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu.</p>
+        <ul>
+          <li><b>A:binompdf(</b><i>n</i>, <i>p</i>, <i>k</i>) gives P(<i>X</i> = <i>k</i>), the chance of exactly <i>k</i> successes.</li>
+          <li><b>B:binomcdf(</b><i>n</i>, <i>p</i>, <i>k</i>) gives P(<i>X</i> ≤ <i>k</i>), the chance of <i>k</i> or fewer.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>You make 70% of your free throws, and each shot is independent of the others. You take 10 shots. What is the chance you make exactly 8?</p>
+        <p>BINS holds: make or miss, independent shots, <i>n</i> = 10 fixed, and <i>p</i> = 0.7 on every shot.</p>
+        <p class="eq">P(<i>X</i> = 8) = 45 × 0.7<sup>8</sup> × 0.3<sup>2</sup> = 45 × 0.05765 × 0.09 ≈ 0.2335</p>
+        <p>On the calculator: binompdf(10, 0.7, 8) = 0.2335. About 23% of the time you make exactly 8. The chance of 8 or more is 1 − binomcdf(10, 0.7, 7) ≈ 0.3828.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The binomial is part of Unit 2 of AP Statistics, Probability, Random Variables, and Probability Distributions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">P(<i>X</i> = <i>k</i>) = (<i>n</i> choose <i>k</i>) <i>p</i><sup><i>k</i></sup>(1 − <i>p</i>)<sup><i>n</i> − <i>k</i></sup>, μ = <i>np</i>, σ = √(<i>np</i>(1 − <i>p</i>))</p>
+      <ul>
+        <li><i>n</i>: the number of trials</li>
+        <li><i>p</i>: the chance of a success on each trial</li>
+        <li><i>X</i>: the number of successes you get</li>
+        <li><i>k</i>: a whole number from 0 to <i>n</i></li>
+        <li>(<i>n</i> choose <i>k</i>) = <i>n</i>! ÷ (<i>k</i>! (<i>n</i> − <i>k</i>)!): the ways to pick which <i>k</i> trials succeed</li>
+        <li>μ: the mean, σ: the standard deviation</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>A:binompdf(</b><i>n</i>, <i>p</i>, <i>k</i>) gives P(<i>X</i> = <i>k</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="binomial-buttons"><button type="button" class="primary flip" id="binomial-flip" aria-controls="binomial-front binomial-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="geometric" aria-labelledby="geometric-name">
+    <div class="face front" id="geometric-front">
+      <header class="dcard-top">
+        <h2 id="geometric-name" tabindex="-1">Geometric</h2>
+        <span class="chip">Discrete</span>
+      </header>
+      <p class="dcard-tag">Counts the trials up to and including the first success.</p>
+      <div class="dcard-art" id="geometric-art"></div>
+      <div class="dcard-ctl" id="geometric-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ = 1/<i>p</i></dt><dd id="geometric-mean"></dd>
+        <dt>Standard deviation σ</dt><dd id="geometric-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all four hold:</p>
+      <ul class="bins">
+        <li><b>B</b>inary: success or failure</li>
+        <li><b>I</b>ndependent: no trial sways another</li>
+        <li><b>T</b>rials: you count until the first success</li>
+        <li><b>S</b>ame chance: <i>p</i> on every trial</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="geometric-back" hidden>
+      <header class="dcard-top">
+        <h3 id="geometric-back-name" tabindex="-1">Geometric, in depth</h3>
+        <span class="chip">Discrete</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">P(<i>X</i> = <i>k</i>) = (1 − <i>p</i>)<sup><i>k</i> − 1</sup> <i>p</i></p>
+        <p><i>p</i> is the chance of a success on each trial. <i>X</i> is the number of the trial on which the first success comes, and <i>k</i> is the trial you ask about, any whole number 1, 2, 3, and so on. (1 − <i>p</i>)<sup><i>k</i> − 1</sup> is the chance that the first <i>k</i> − 1 trials all fail, and the last <i>p</i> is the chance that trial <i>k</i> succeeds.</p>
+        <p>The mean μ = 1/<i>p</i> is the long-run average wait. The standard deviation σ = √(1 − <i>p</i>)/<i>p</i> is its typical distance from μ.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>You fix the number of trials and count the successes. That is <a href="#binomial">the binomial</a>.</li>
+          <li>The chance changes from trial to trial, or one trial sways the next.</li>
+          <li>You draw without replacement from a small group, so each failure changes the chance of the next draw.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The binomial fixes the trials and counts the successes. The geometric fixes one success and counts the trials. The chance that the first <i>k</i> trials all fail is P(<i>X</i> &gt; <i>k</i>) = (1 − <i>p</i>)<sup><i>k</i></sup>, the binomial's P(0 successes) with <i>n</i> = <i>k</i>.</p>
+        <p class="status" id="geometric-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu.</p>
+        <ul>
+          <li><b>E:geometpdf(</b><i>p</i>, <i>x</i>) gives P(<i>X</i> = <i>x</i>), the chance the first success comes on trial <i>x</i>.</li>
+          <li><b>F:geometcdf(</b><i>p</i>, <i>x</i>) gives P(<i>X</i> ≤ <i>x</i>), the chance it comes on trial <i>x</i> or sooner.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>A spinner lands on red with chance 0.2, and the spins are independent. What is the chance the first red comes on the 4th spin?</p>
+        <p class="eq">P(<i>X</i> = 4) = 0.8<sup>3</sup> × 0.2 = 0.512 × 0.2 = 0.1024</p>
+        <p>On the calculator: geometpdf(0.2, 4) = 0.1024. The chance of a red within 4 spins is geometcdf(0.2, 4) = 1 − 0.8<sup>4</sup> = 0.5904. On average you wait 1/0.2 = 5 spins.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the geometric distribution. It was part of AP Statistics before the Fall 2026 revision.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">P(<i>X</i> = <i>k</i>) = (1 − <i>p</i>)<sup><i>k</i> − 1</sup> <i>p</i>, μ = 1/<i>p</i>, σ = √(1 − <i>p</i>)/<i>p</i></p>
+      <ul>
+        <li><i>p</i>: the chance of a success on each trial</li>
+        <li><i>X</i>: the trial on which the first success comes</li>
+        <li><i>k</i>: a whole number 1, 2, 3, and so on</li>
+        <li>μ: the mean wait, σ: the standard deviation</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>E:geometpdf(</b><i>p</i>, <i>x</i>) gives P(<i>X</i> = <i>x</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="geometric-buttons"><button type="button" class="primary flip" id="geometric-flip" aria-controls="geometric-front geometric-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="normal" aria-labelledby="normal-name">
+    <div class="face front" id="normal-front">
+      <header class="dcard-top">
+        <h2 id="normal-name" tabindex="-1">Normal</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">The bell curve, set by μ and σ.</p>
+      <div class="dcard-art" id="normal-art"></div>
+      <div class="dcard-ctl" id="normal-ctl"></div>
+      <dl class="dcard-stats">
+        <dt><i>z</i> = (<i>x</i> − μ)/σ</dt><dd id="normal-z"></dd>
+        <dt>Shaded P(<i>X</i> ≤ <i>x</i>)</dt><dd id="normal-p"></dd>
+      </dl>
+      <p class="bins-head">Use it when one holds:</p>
+      <ul class="bins">
+        <li><b>Shape</b>: roughly bell-shaped and symmetric</li>
+        <li><b>Sampling</b>: a sampling card's checks hold</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="normal-back" hidden>
+      <header class="dcard-top">
+        <h3 id="normal-back-name" tabindex="-1">Normal, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>f</i>(<i>x</i>) = <sup>1</sup>⁄<sub>σ√(2π)</sub> <i>e</i><sup>−(<i>x</i> − μ)²/(2σ²)</sup></p>
+        <p><i>x</i> is a value, μ is the mean, the center of the curve, and σ is the standard deviation, its spread. <i>e</i> ≈ 2.718 and π ≈ 3.14159 are constants. <i>f</i>(<i>x</i>) is the height of the curve at <i>x</i>, not a chance. A chance is an area under the curve: P(<i>X</i> ≤ <i>x</i>) is the area to the left of <i>x</i>, where <i>X</i> is the random value.</p>
+        <p>The z-score <i>z</i> = (<i>x</i> − μ)/σ counts how many standard deviations <i>x</i> is from the mean.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The data are skewed, have two peaks, or have strong outliers.</li>
+          <li>A count has too few expected successes or failures. Use the exact <a href="#binomial">binomial</a> instead.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The standard normal has μ = 0 and σ = 1, and the z-score turns every normal into it. About 68%, 95%, and 99.7% of values fall within 1, 2, and 3 standard deviations of the mean. A binomial that meets Large Counts is close to normal, and so are the sampling distributions on <a href="#phat">the <span class="mv">p̂</span> card</a> and <a href="#xbar">the <span class="mv">x̄</span> card</a> when their checks hold. <a href="#t">Student’s t</a> is the normal's wider-tailed cousin.</p>
+        <p class="status" id="normal-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu.</p>
+        <ul>
+          <li><b>2:normalcdf(</b>lower, upper, μ, σ) gives the area between lower and upper. For “below <i>x</i>” use −1E99 as lower.</li>
+          <li><b>3:invNorm(</b>area, μ, σ) gives the value with that area to its left.</li>
+          <li><b>1:normalpdf(</b> gives the height of the curve, which is not a chance.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Scores on a test are normal with mean μ = 72 and standard deviation σ = 8. What is the chance a score is below 84?</p>
+        <p class="eq"><i>z</i> = (84 − 72)/8 = 1.5, P(<i>X</i> &lt; 84) ≈ 0.9332</p>
+        <p>On the calculator: normalcdf(−1E99, 84, 72, 8) ≈ 0.9332. The chance of a score above 84 is 1 − 0.9332 = 0.0668.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The normal distribution is Topic 2.11 in Unit 2 of AP Statistics, Probability, Random Variables, and Probability Distributions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>z</i> = (<i>x</i> − μ)/σ, and P(<i>X</i> ≤ <i>x</i>) is the area under the curve to the left of <i>x</i></p>
+      <ul>
+        <li><i>X</i>: the random value, <i>x</i>: a value</li>
+        <li>μ: the mean, the center of the curve</li>
+        <li>σ: the standard deviation, its spread</li>
+        <li><i>z</i>: how many standard deviations <i>x</i> is from μ</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, μ, σ) gives the area between lower and upper.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="normal-buttons"><button type="button" class="primary flip" id="normal-flip" aria-controls="normal-front normal-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="t" aria-labelledby="t-name">
+    <div class="face front" id="t-front">
+      <header class="dcard-top">
+        <h2 id="t-name" tabindex="-1">Student’s t</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">Wider tails than the normal, for means.</p>
+      <div class="dcard-art" id="t-art"></div>
+      <div class="dcard-ctl" id="t-ctl"></div>
+      <dl class="dcard-stats">
+        <dt><i>t</i>* for <i>C</i>% confidence</dt><dd id="t-tstar"></dd>
+        <dt><i>z</i>* for <i>C</i>% confidence</dt><dd id="t-zstar"></dd>
+      </dl>
+      <p class="bins-head">Use it for a mean when all four hold:</p>
+      <ul class="bins">
+        <li><b>σ</b> unknown: you use the sample SD <i>s</i></li>
+        <li><b>Random</b>: a random sample or experiment</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> when sampling</li>
+        <li><b>Normal</b>: a normal population, <i>n</i> ≥ 30, or a small sample with no strong skew or outliers</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="t-back" hidden>
+      <header class="dcard-top">
+        <h3 id="t-back-name" tabindex="-1">Student’s t, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>t</i> = (<span class="mv">x̄</span> − μ) / (<i>s</i>/√<i>n</i>), with <i>df</i> = <i>n</i> − 1</p>
+        <p><span class="mv">x̄</span> is the sample mean, μ the population mean, <i>s</i> the sample standard deviation (SD), and <i>n</i> the sample size. <i>df</i> is the degrees of freedom, the one number that picks which t-curve you use. <i>N</i> is the population size.</p>
+        <p>A confidence interval for μ is <span class="mv">x̄</span> ± <i>t</i>* · <i>s</i>/√<i>n</i>, where <i>t</i>* is the critical value: for a confidence level of <i>C</i>%, the middle <i>C</i>% of the t-curve lies between −<i>t</i>* and <i>t</i>*. On the front, <i>z</i>* is the same cut on the standard normal.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The sample is small and the data are strongly skewed or have outliers.</li>
+          <li>The sample is not random, so the center is off however many values you have.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>As <i>df</i> grows the t-curve closes in on the standard normal, the dashed curve, and <i>t</i>* falls toward <i>z</i>*. For 95% confidence, <i>t</i>* is 12.706 at <i>df</i> = 1 and 2.042 at <i>df</i> = 30, against <i>z</i>* = 1.960. <a href="#slope">The slope card</a> uses t with <i>df</i> = <i>n</i> − 2.</p>
+        <p class="status" id="t-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu.</p>
+        <ul>
+          <li><b>4:invT(</b>area, df) gives the t with that area to its left. For 95% confidence, <i>t</i>* = invT(0.975, df).</li>
+          <li><b>6:tcdf(</b>lower, upper, df) gives the area between lower and upper.</li>
+        </ul>
+        <p>Press <kbd>STAT</kbd> and open TESTS for <b>8:TInterval</b> and <b>2:T-Test</b>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>You ask 16 randomly chosen students at a school of more than 1,000 students how long they slept. The mean is <span class="mv">x̄</span> = 7.1 hours and the SD is <i>s</i> = 0.8 hours. Find a 95% confidence interval for μ, the mean for all students at the school.</p>
+        <p>The checks hold: a random sample, 16 is at most 10% of the school, and the sample is small, but a dot plot of the 16 times shows no strong skew or outliers.</p>
+        <p class="eq"><i>df</i> = 15, <i>t</i>* = invT(0.975, 15) ≈ 2.131, <i>s</i>/√<i>n</i> = 0.8/4 = 0.2</p>
+        <p class="eq">7.1 ± 2.131 × 0.2 = 7.1 ± 0.426, from 6.674 to 7.526 hours</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. t-distributions are in Topic 4.2 of AP Statistics, Constructing a Confidence Interval for a Population Mean or Population Mean Difference, whose first learning objective is “Describe t-distributions.” The topic is in Unit 4, Inference for Quantitative Data: Means, which is 10–20% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>t</i> = (<span class="mv">x̄</span> − μ) / (<i>s</i>/√<i>n</i>), <i>df</i> = <i>n</i> − 1, interval <span class="mv">x̄</span> ± <i>t</i>* · <i>s</i>/√<i>n</i></p>
+      <ul>
+        <li><span class="mv">x̄</span>: the sample mean, μ: the population mean</li>
+        <li><i>s</i>: the sample standard deviation</li>
+        <li><i>n</i>: the sample size, <i>df</i>: the degrees of freedom</li>
+        <li><i>t</i>*: the critical value, with the middle <i>C</i>% of the curve between −<i>t</i>* and <i>t</i>*, for a confidence level of <i>C</i>%</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>4:invT(</b>area, df). For 95% confidence, <i>t</i>* = invT(0.975, df).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="t-buttons"><button type="button" class="primary flip" id="t-flip" aria-controls="t-front t-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="chisquare" aria-labelledby="chisquare-name">
+    <div class="face front" id="chisquare-front">
+      <header class="dcard-top">
+        <h2 id="chisquare-name" tabindex="-1">Chi-square</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">Skewed right, for tests on two-way tables.</p>
+      <div class="dcard-art" id="chisquare-art"></div>
+      <div class="dcard-ctl" id="chisquare-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean = <i>df</i></dt><dd id="chisquare-mean"></dd>
+        <dt>Standard deviation √(2·<i>df</i>)</dt><dd id="chisquare-sd"></dd>
+        <dt>Shaded P(χ² ≥ <i>x</i>)</dt><dd id="chisquare-p"></dd>
+      </dl>
+      <p class="bins-head">Use it for a two-way table when all hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: random samples or an experiment</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> when sampling</li>
+        <li><b>Expected counts</b>: all greater than 5</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="chisquare-back" hidden>
+      <header class="dcard-top">
+        <h3 id="chisquare-back-name" tabindex="-1">Chi-square, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">χ² = Σ (Observed − Expected)² / Expected</p>
+        <p>The sum Σ runs over every cell of the two-way table. Observed is the count in a cell, and Expected = (row total × column total) / table total is the count you expect there if the null hypothesis is true. With <i>r</i> rows and <i>c</i> columns, the degrees of freedom are <i>df</i> = (<i>r</i> − 1)(<i>c</i> − 1).</p>
+        <p>The chi-square curve with <i>df</i> degrees of freedom has mean <i>df</i> and standard deviation √(2·<i>df</i>). The P-value is the area to the right of your statistic, where <i>x</i> on the front is a value of χ². <i>n</i> is the sample size and <i>N</i> the population size.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>An expected count is 5 or less. One part of the course description says “at least 5,” so an expected count of exactly 5 is borderline.</li>
+          <li>One person lands in two cells, so the counts are not independent.</li>
+          <li>The table holds percentages instead of counts.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>With <i>df</i> = 1, χ² is the square of a standard normal <i>z</i>. As <i>df</i> grows the skew fades and the curve looks more like <a href="#normal">a normal</a> with mean <i>df</i> and standard deviation √(2·<i>df</i>).</p>
+        <p class="status" id="chisquare-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> to open the DISTR menu.</p>
+        <ul>
+          <li><b>8:χ²cdf(</b>lower, upper, df) gives the area between lower and upper. The P-value is χ²cdf(χ², 1E99, df).</li>
+          <li><b>7:χ²pdf(</b> gives the height of the curve, which is not a chance.</li>
+        </ul>
+        <p>Press <kbd>STAT</kbd> and open TESTS for <b>C:χ²-Test</b>, which reads the observed counts from matrix [A].</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>You classify a random sample of 400 adults from a city of more than 4,000 adults in a table with 3 rows and 4 columns. The smallest expected count is 12, and the test of independence gives χ² = 14.2. Is there convincing evidence of an association at the 5% level?</p>
+        <p>The checks hold: a random sample, 400 is at most 10% of the city's adults, and every expected count is greater than 5.</p>
+        <p class="eq"><i>df</i> = (3 − 1)(4 − 1) = 6, P-value = χ²cdf(14.2, 1E99, 6) ≈ 0.0275</p>
+        <p>The P-value 0.0275 is below 0.05, so you reject the null hypothesis of independence. There is convincing evidence of an association.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. Chi-square tests are Topics 3.14, Setting Up a Chi-Square Test for Homogeneity or Independence, and 3.15, Carrying Out a Chi-Square Test for Homogeneity or Independence. They are in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026). The chi-square goodness-of-fit test is not in the course.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">χ² = Σ (Observed − Expected)² / Expected, <i>df</i> = (<i>r</i> − 1)(<i>c</i> − 1), mean <i>df</i>, standard deviation √(2·<i>df</i>)</p>
+      <ul>
+        <li>Σ: the sum over every cell of the table</li>
+        <li>Observed: the count in a cell</li>
+        <li>Expected = (row total × column total) / table total</li>
+        <li><i>r</i>: the rows, <i>c</i>: the columns, <i>df</i>: the degrees of freedom</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>8:χ²cdf(</b>χ², 1E99, df) gives the P-value.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="chisquare-buttons"><button type="button" class="primary flip" id="chisquare-flip" aria-controls="chisquare-front chisquare-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="uniform" aria-labelledby="uniform-name">
+    <div class="face front" id="uniform-front">
+      <header class="dcard-top">
+        <h2 id="uniform-name" tabindex="-1">Uniform</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">Every value from <i>a</i> to <i>b</i> is equally likely.</p>
+      <div class="dcard-art" id="uniform-art"></div>
+      <div class="dcard-ctl" id="uniform-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean (<i>a</i> + <i>b</i>)/2</dt><dd id="uniform-mean"></dd>
+        <dt>Standard deviation</dt><dd id="uniform-sd"></dd>
+        <dt>Shaded P(<i>X</i> ≤ <i>x</i>)</dt><dd id="uniform-p"></dd>
+      </dl>
+      <p class="bins-head">Use it when both hold:</p>
+      <ul class="bins">
+        <li><b>Flat</b>: no value is likelier than another</li>
+        <li><b>Ends</b>: no value falls below <i>a</i> or above <i>b</i></li>
+      </ul>
+    </div>
+
+    <div class="face back" id="uniform-back" hidden>
+      <header class="dcard-top">
+        <h3 id="uniform-back-name" tabindex="-1">Uniform, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>f</i>(<i>x</i>) = 1/(<i>b</i> − <i>a</i>) for <i>a</i> ≤ <i>x</i> ≤ <i>b</i>, and 0 outside</p>
+        <p class="eq">P(<i>c</i> ≤ <i>X</i> ≤ <i>d</i>) = (<i>d</i> − <i>c</i>)/(<i>b</i> − <i>a</i>)</p>
+        <p><i>a</i> and <i>b</i> are the lowest and highest values, <i>X</i> is the random value, and <i>f</i>(<i>x</i>) is the height of the flat curve. <i>c</i> and <i>d</i> are the ends of the stretch you ask about, both between <i>a</i> and <i>b</i>. The chance is a length ratio: the stretch's length over the whole length.</p>
+        <p>The mean is (<i>a</i> + <i>b</i>)/2, the middle, and the standard deviation is (<i>b</i> − <i>a</i>)/√12.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>Some values are likelier than others, such as the middle of the range.</li>
+          <li>The range has no end, so no flat curve can have area 1.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The standard uniform runs from 0 to 1, and every uniform is a stretched and shifted copy of it: <i>X</i> = <i>a</i> + (<i>b</i> − <i>a</i>)<i>U</i>, where <i>U</i> is uniform from 0 to 1. A fair die is its whole-number cousin.</p>
+        <p class="status" id="uniform-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>The TI-84 Plus CE has no menu item for this distribution, and you need none: the chance is a length ratio. Press <kbd>MATH</kbd> and open PRB for <b>rand</b>, which gives a random number that is uniform from 0 to 1.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>The bus comes at a time that is uniform from 0 to 12 minutes after you reach the stop. What is the chance you wait between 3 and 7 minutes?</p>
+        <p class="eq">P(3 ≤ <i>X</i> ≤ 7) = (7 − 3)/(12 − 0) = 4/12 ≈ 0.3333</p>
+        <p>Your mean wait is (0 + 12)/2 = 6 minutes, and the standard deviation is 12/√12 ≈ 3.464 minutes.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the uniform distribution. The course uses “uniform” only to describe the shape of a histogram.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>f</i>(<i>x</i>) = 1/(<i>b</i> − <i>a</i>) from <i>a</i> to <i>b</i>, P(<i>c</i> ≤ <i>X</i> ≤ <i>d</i>) = (<i>d</i> − <i>c</i>)/(<i>b</i> − <i>a</i>), mean (<i>a</i> + <i>b</i>)/2, standard deviation (<i>b</i> − <i>a</i>)/√12</p>
+      <ul>
+        <li><i>a</i>, <i>b</i>: the lowest and highest values</li>
+        <li><i>X</i>: the random value</li>
+        <li><i>f</i>(<i>x</i>): the height of the flat curve</li>
+        <li><i>c</i>, <i>d</i>: the ends of the stretch you ask about</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> No menu item is needed: the chance is a length ratio. <kbd>MATH</kbd>, PRB, <b>rand</b> gives a number that is uniform from 0 to 1.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="uniform-buttons"><button type="button" class="primary flip" id="uniform-flip" aria-controls="uniform-front uniform-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="phat" aria-labelledby="phat-name">
+    <div class="face front" id="phat-front">
+      <header class="dcard-top">
+        <h2 id="phat-name" tabindex="-1"><span class="mv">p̂</span></h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The sample proportion: the share of successes in a sample.</p>
+      <div class="dcard-art" id="phat-art"></div>
+      <div class="dcard-ctl" id="phat-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ<sub><span class="mv">p̂</span></sub> = <i>p</i></dt><dd id="phat-mean"></dd>
+        <dt>Standard deviation σ<sub><span class="mv">p̂</span></sub></dt><dd id="phat-sd"></dd>
+      </dl>
+      <p class="bins-head">Use the normal model when all three hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Large Counts</b>: <i>np</i> ≥ 10 and <i>n</i>(1 − <i>p</i>) ≥ 10</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="phat-back" hidden>
+      <header class="dcard-top">
+        <h3 id="phat-back-name" tabindex="-1"><span class="mv">p̂</span>, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><span class="mv">p̂</span> = <i>X</i>/<i>n</i>, μ<sub><span class="mv">p̂</span></sub> = <i>p</i>, σ<sub><span class="mv">p̂</span></sub> = √(<i>p</i>(1 − <i>p</i>)/<i>n</i>)</p>
+        <p><i>n</i> is the sample size, <i>X</i> the number of successes in the sample, and <i>p</i> the proportion of successes in the whole population. <i>N</i> is the population size. μ<sub><span class="mv">p̂</span></sub> is the mean of <span class="mv">p̂</span> over every possible sample, and σ<sub><span class="mv">p̂</span></sub> its standard deviation, the typical distance of <span class="mv">p̂</span> from <i>p</i>.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The sample is not random, so <span class="mv">p̂</span> does not center on <i>p</i>.</li>
+          <li>The sample is more than 10% of the population, so the formula overstates the spread.</li>
+          <li>Large Counts fails, so the bars are skewed and the normal curve does not fit them.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The count <i>X</i> is <a href="#binomial">binomial</a>, so the bars are the binomial's bars moved onto the scale from 0 to 1. With Large Counts they follow <a href="#normal">a normal curve</a>.</p>
+        <p class="status" id="phat-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>lower, upper, <i>p</i>, σ<sub><span class="mv">p̂</span></sub>). Press <kbd>STAT</kbd> and open TESTS for <b>A:1-PropZInt</b> and <b>5:1-PropZTest</b>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>At a high school with more than 500 students, 40% walk to school. You take a random sample of 50 students. What is the chance that at least half of the sample walks?</p>
+        <p>The checks hold: a random sample, 50 is at most 10% of the school, and <i>np</i> = 20 and <i>n</i>(1 − <i>p</i>) = 30 are both at least 10.</p>
+        <p class="eq">σ<sub><span class="mv">p̂</span></sub> = √(0.4 × 0.6/50) ≈ 0.0693, <i>z</i> = (0.5 − 0.4)/0.0693 ≈ 1.443</p>
+        <p>On the calculator: normalcdf(0.5, 1E99, 0.4, 0.0693) ≈ 0.0745. The exact chance from the bars is 1 − binomcdf(50, 0.4, 24) ≈ 0.098. The normal model is a little low here because it cuts the bar at 0.5 in half.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The sampling distribution of <span class="mv">p̂</span> is Topic 3.2, Sampling Distributions for Sample Proportions, in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section. Topic 2.12, Sampling Distributions and the Central Limit Theorem, introduces sampling distributions in Unit 2, also 15–25% (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><span class="mv">p̂</span> = <i>X</i>/<i>n</i>, μ<sub><span class="mv">p̂</span></sub> = <i>p</i>, σ<sub><span class="mv">p̂</span></sub> = √(<i>p</i>(1 − <i>p</i>)/<i>n</i>)</p>
+      <ul>
+        <li><i>n</i>: the sample size</li>
+        <li><i>X</i>: the number of successes in the sample</li>
+        <li><i>p</i>: the proportion of successes in the population</li>
+        <li>μ<sub><span class="mv">p̂</span></sub>, σ<sub><span class="mv">p̂</span></sub>: the mean and standard deviation of <span class="mv">p̂</span> over every possible sample</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, <i>p</i>, σ<sub><span class="mv">p̂</span></sub>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="phat-buttons"><button type="button" class="primary flip" id="phat-flip" aria-controls="phat-front phat-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="xbar" aria-labelledby="xbar-name">
+    <div class="face front" id="xbar-front">
+      <header class="dcard-top">
+        <h2 id="xbar-name" tabindex="-1"><span class="mv">x̄</span></h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The mean of a random sample of size <i>n</i>.</p>
+      <div class="dcard-art" id="xbar-art"></div>
+      <div class="dcard-ctl" id="xbar-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ<sub><span class="mv">x̄</span></sub></dt><dd>μ</dd>
+        <dt>Standard deviation σ/√<i>n</i></dt><dd id="xbar-sd"></dd>
+      </dl>
+      <p class="bins-head">Use the normal model when all three hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Normal</b>: a normal population, or <i>n</i> ≥ 30</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="xbar-back" hidden>
+      <header class="dcard-top">
+        <h3 id="xbar-back-name" tabindex="-1"><span class="mv">x̄</span>, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">μ<sub><span class="mv">x̄</span></sub> = μ, σ<sub><span class="mv">x̄</span></sub> = σ/√<i>n</i></p>
+        <p><span class="mv">x̄</span> is the mean of a random sample of <i>n</i> values. μ is the population mean and σ the population standard deviation. <i>N</i> is the population size. μ<sub><span class="mv">x̄</span></sub> is the mean of <span class="mv">x̄</span> over every possible sample, and σ<sub><span class="mv">x̄</span></sub> its standard deviation. On the front, the axis counts from μ, so the center reads μ.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The sample is not random, so <span class="mv">x̄</span> does not center on μ.</li>
+          <li>The sample is under 30 and the population is skewed or has outliers. A very skewed population can need far more than 30.</li>
+          <li>You do not know σ. Use the sample SD <i>s</i> and <a href="#t">Student’s t</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The central limit theorem: with a large enough sample, <span class="mv">x̄</span> is close to <a href="#normal">normal</a> even when the population is not. AP Statistics uses <i>n</i> ≥ 30 as large enough, though an extremely skewed population can need a much larger <i>n</i>. The dashed curve on the front is a normal population with the same μ and σ, drawn to compare the spreads.</p>
+        <p class="status" id="xbar-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>lower, upper, μ, σ/√<i>n</i>). Press <kbd>STAT</kbd> and open TESTS for <b>8:TInterval</b> and <b>2:T-Test</b> when σ is unknown, or <b>7:ZInterval</b> and <b>1:Z-Test</b> when σ is known.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Commute times in a large city have mean μ = 28 minutes and standard deviation σ = 10 minutes, skewed right. You take a random sample of 40 commuters. What is the chance their mean is 25 minutes or less?</p>
+        <p>The checks hold: a random sample, 40 is at most 10% of the commuters, and <i>n</i> = 40 ≥ 30, so the skew does not matter.</p>
+        <p class="eq">σ<sub><span class="mv">x̄</span></sub> = 10/√40 ≈ 1.581, <i>z</i> = (25 − 28)/1.581 ≈ −1.897</p>
+        <p>On the calculator: normalcdf(−1E99, 25, 28, 1.581) ≈ 0.0289.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The sampling distribution of <span class="mv">x̄</span> is Topic 4.1, Sampling Distributions for Sample Means, in Unit 4 of AP Statistics, Inference for Quantitative Data: Means, which is 10–20% of the exam's multiple-choice section. Topic 2.12, Sampling Distributions and the Central Limit Theorem, introduces sampling distributions in Unit 2, which is 15–25% (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">μ<sub><span class="mv">x̄</span></sub> = μ, σ<sub><span class="mv">x̄</span></sub> = σ/√<i>n</i></p>
+      <ul>
+        <li><span class="mv">x̄</span>: the mean of a random sample of <i>n</i> values</li>
+        <li>μ: the population mean</li>
+        <li>σ: the population standard deviation</li>
+        <li>μ<sub><span class="mv">x̄</span></sub>, σ<sub><span class="mv">x̄</span></sub>: the mean and standard deviation of <span class="mv">x̄</span> over every possible sample</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, μ, σ/√<i>n</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="xbar-buttons"><button type="button" class="primary flip" id="xbar-flip" aria-controls="xbar-front xbar-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="phat-diff" aria-labelledby="phat-diff-name">
+    <div class="face front" id="phat-diff-front">
+      <header class="dcard-top">
+        <h2 id="phat-diff-name" tabindex="-1"><span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The gap between two sample proportions.</p>
+      <div class="dcard-art" id="phat-diff-art"></div>
+      <div class="dcard-ctl" id="phat-diff-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub></dt><dd id="phat-diff-mean"></dd>
+        <dt>Standard deviation</dt><dd id="phat-diff-sd"></dd>
+      </dl>
+      <p class="bins-head">Use the normal model when all three hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: two independent random samples</li>
+        <li><b>10%</b>: <i>n</i><sub>1</sub> ≤ 10%<i>N</i><sub>1</sub> and <i>n</i><sub>2</sub> ≤ 10%<i>N</i><sub>2</sub></li>
+        <li><b>Large Counts</b>: every expected count ≥ 10</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="phat-diff-back" hidden>
+      <header class="dcard-top">
+        <h3 id="phat-diff-back-name" tabindex="-1"><span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub>, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">mean = <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub>, σ = √(<i>p</i><sub>1</sub>(1 − <i>p</i><sub>1</sub>)/<i>n</i><sub>1</sub> + <i>p</i><sub>2</sub>(1 − <i>p</i><sub>2</sub>)/<i>n</i><sub>2</sub>)</p>
+        <p><i>p</i><sub>1</sub> and <i>p</i><sub>2</sub> are the proportions of successes in populations 1 and 2. <i>n</i><sub>1</sub> and <i>n</i><sub>2</sub> are the two sample sizes, and <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub> the two population sizes. <span class="mv">p̂</span><sub>1</sub> and <span class="mv">p̂</span><sub>2</sub> are the sample proportions, and σ is the standard deviation of their difference. On the front, one slider sets both sample sizes, <i>n</i><sub>1</sub> = <i>n</i><sub>2</sub> = <i>n</i>.</p>
+        <p>Large Counts asks that <i>n</i><sub>1</sub><i>p</i><sub>1</sub>, <i>n</i><sub>1</sub>(1 − <i>p</i><sub>1</sub>), <i>n</i><sub>2</sub><i>p</i><sub>2</sub>, and <i>n</i><sub>2</sub>(1 − <i>p</i><sub>2</sub>) are all at least 10. In practice you do not know <i>p</i><sub>1</sub> and <i>p</i><sub>2</sub>. For a confidence interval you check the observed counts <i>n</i><sub>1</sub><span class="mv">p̂</span><sub>1</sub>, <i>n</i><sub>1</sub>(1 − <span class="mv">p̂</span><sub>1</sub>), <i>n</i><sub>2</sub><span class="mv">p̂</span><sub>2</sub>, and <i>n</i><sub>2</sub>(1 − <span class="mv">p̂</span><sub>2</sub>). For a test you use the pooled proportion <span class="mv">p̂</span><sub>c</sub>, the total successes over <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub>, in place of both.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The two samples are linked, such as the same people asked twice. Then the variances do not add.</li>
+          <li>A sample is not random, or is more than 10% of its population.</li>
+          <li>Large Counts fails in either sample.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>Each <span class="mv">p̂</span> has its own sampling distribution, on <a href="#phat">the <span class="mv">p̂</span> card</a>. For independent samples the variances add, so the difference is more spread out than either one.</p>
+        <p class="status" id="phat-diff-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>lower, upper, mean, σ). Press <kbd>STAT</kbd> and open TESTS for <b>B:2-PropZInt</b> and <b>6:2-PropZTest</b>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>In town 1, 60% of adults back a new park, and in town 2, 45% do. Each town has more than 1,000 adults. You take a random sample of 100 adults in each town. What is the chance that <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub> is 0.2 or more?</p>
+        <p>The checks hold: independent random samples, 100 is at most 10% of each town, and the counts 60, 40, 45, and 55 are all at least 10.</p>
+        <p class="eq">mean = 0.6 − 0.45 = 0.15, σ = √(0.6 × 0.4/100 + 0.45 × 0.55/100) ≈ 0.0698</p>
+        <p>On the calculator: normalcdf(0.2, 1E99, 0.15, 0.0698) ≈ 0.237.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. This is Topic 3.9, Sampling Distributions for the Difference Between Sample Proportions, in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">mean = <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub>, σ = √(<i>p</i><sub>1</sub>(1 − <i>p</i><sub>1</sub>)/<i>n</i><sub>1</sub> + <i>p</i><sub>2</sub>(1 − <i>p</i><sub>2</sub>)/<i>n</i><sub>2</sub>)</p>
+      <ul>
+        <li><i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>: the proportions of successes in populations 1 and 2</li>
+        <li><i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>: the two sample sizes</li>
+        <li><span class="mv">p̂</span><sub>1</sub>, <span class="mv">p̂</span><sub>2</sub>: the two sample proportions</li>
+        <li>σ: the standard deviation of <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, mean, σ).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="phat-diff-buttons"><button type="button" class="primary flip" id="phat-diff-flip" aria-controls="phat-diff-front phat-diff-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="xbar-diff" aria-labelledby="xbar-diff-name">
+    <div class="face front" id="xbar-diff-front">
+      <header class="dcard-top">
+        <h2 id="xbar-diff-name" tabindex="-1"><span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub></h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The gap between two sample means.</p>
+      <div class="dcard-art" id="xbar-diff-art"></div>
+      <div class="dcard-ctl" id="xbar-diff-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean</dt><dd>μ<sub>1</sub> − μ<sub>2</sub></dd>
+        <dt>Standard deviation</dt><dd id="xbar-diff-sd"></dd>
+      </dl>
+      <p class="bins-head">Use the normal model when all three hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: two independent random samples</li>
+        <li><b>10%</b>: <i>n</i><sub>1</sub> ≤ 10%<i>N</i><sub>1</sub> and <i>n</i><sub>2</sub> ≤ 10%<i>N</i><sub>2</sub></li>
+        <li><b>Normal</b>: normal populations, or both <i>n</i> ≥ 30</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="xbar-diff-back" hidden>
+      <header class="dcard-top">
+        <h3 id="xbar-diff-back-name" tabindex="-1"><span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub>, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">mean = μ<sub>1</sub> − μ<sub>2</sub>, σ = √(σ<sub>1</sub>²/<i>n</i><sub>1</sub> + σ<sub>2</sub>²/<i>n</i><sub>2</sub>)</p>
+        <p>μ<sub>1</sub> and μ<sub>2</sub> are the two population means, and σ<sub>1</sub> and σ<sub>2</sub> the two population standard deviations. <i>n</i><sub>1</sub> and <i>n</i><sub>2</sub> are the two sample sizes, and <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub> the two population sizes. <span class="mv">x̄</span><sub>1</sub> and <span class="mv">x̄</span><sub>2</sub> are the sample means, and σ is the standard deviation of their difference. On the front, one slider sets both sample sizes, <i>n</i><sub>1</sub> = <i>n</i><sub>2</sub> = <i>n</i>, and the axis counts from μ<sub>1</sub> − μ<sub>2</sub>.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The two samples are linked, such as the same people measured twice. Then analyze the differences as one sample.</li>
+          <li>A sample is not random, or is more than 10% of its population.</li>
+          <li>A sample is under 30 and its population is skewed or has outliers.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>Each <span class="mv">x̄</span> has its own sampling distribution, on <a href="#xbar">the <span class="mv">x̄</span> card</a>, and for independent samples the variances add. When you use the sample SDs <i>s</i><sub>1</sub> and <i>s</i><sub>2</sub> in place of σ<sub>1</sub> and σ<sub>2</sub>, the statistic approximately follows <a href="#t">a t-distribution</a>, with <i>df</i> from technology, between the smaller of <i>n</i><sub>1</sub> − 1 and <i>n</i><sub>2</sub> − 1 and <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> − 2.</p>
+        <p class="status" id="xbar-diff-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>lower, upper, mean, σ). Press <kbd>STAT</kbd> and open TESTS for <b>0:2-SampTInt</b> and <b>4:2-SampTTest</b>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>At school 1, test scores have mean 78 and standard deviation 8. At school 2 they have mean 74 and standard deviation 12. Each school has more than 400 students. You take a random sample of 40 students at each. What is the chance that <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub> is 0 or less, so school 2's sample does as well or better?</p>
+        <p>The checks hold: independent random samples, 40 is at most 10% of each school, and both samples have <i>n</i> ≥ 30.</p>
+        <p class="eq">mean = 78 − 74 = 4, σ = √(8²/40 + 12²/40) = √5.2 ≈ 2.280</p>
+        <p>On the calculator: normalcdf(−1E99, 0, 4, 2.280) ≈ 0.0397.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. This is Topic 4.6, Sampling Distributions for the Difference Between Two Sample Means, in Unit 4 of AP Statistics, Inference for Quantitative Data: Means, which is 10–20% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">mean = μ<sub>1</sub> − μ<sub>2</sub>, σ = √(σ<sub>1</sub>²/<i>n</i><sub>1</sub> + σ<sub>2</sub>²/<i>n</i><sub>2</sub>)</p>
+      <ul>
+        <li>μ<sub>1</sub>, μ<sub>2</sub>: the two population means</li>
+        <li>σ<sub>1</sub>, σ<sub>2</sub>: the two population standard deviations</li>
+        <li><i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>: the two sample sizes</li>
+        <li>σ: the standard deviation of <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub>, the difference of the sample means</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, mean, σ).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="xbar-diff-buttons"><button type="button" class="primary flip" id="xbar-diff-flip" aria-controls="xbar-diff-front xbar-diff-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="slope" aria-labelledby="slope-name">
+    <div class="face front" id="slope-front">
+      <header class="dcard-top">
+        <h2 id="slope-name" tabindex="-1">Slope <i>b</i></h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The least-squares slope from a sample.</p>
+      <div class="dcard-art" id="slope-art"></div>
+      <div class="dcard-ctl" id="slope-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ<sub><i>b</i></sub></dt><dd>β</dd>
+        <dt>Standard deviation σ<sub><i>b</i></sub></dt><dd id="slope-sd"></dd>
+      </dl>
+      <p class="bins-head">Use it when all five hold:</p>
+      <ul class="bins">
+        <li><b>L</b>inear: the true relationship is a line</li>
+        <li><b>I</b>ndependent: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>N</b>ormal: <i>y</i> varies normally about the line</li>
+        <li><b>E</b>qual SD: the same spread σ at every <i>x</i></li>
+        <li><b>R</b>andom: a random sample or experiment</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="slope-back" hidden>
+      <header class="dcard-top">
+        <h3 id="slope-back-name" tabindex="-1">Slope <i>b</i>, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">μ<sub><i>b</i></sub> = β, σ<sub><i>b</i></sub> = σ / (<i>s<sub>x</sub></i>√(<i>n</i> − 1))</p>
+        <p><i>b</i> is the slope of the least-squares line from a sample of <i>n</i> points, and β is the slope of the true line for the whole population. σ is the standard deviation of the residuals around the true line, the typical vertical distance of a point from it. <i>s<sub>x</sub></i> is the standard deviation of the sample's <i>x</i> values. <i>N</i>, in the Independent check on the front, is the population size. μ<sub><i>b</i></sub> and σ<sub><i>b</i></sub> are the mean and standard deviation of <i>b</i> over every possible sample.</p>
+        <p>In practice you do not know σ, so you use <i>s</i>, the standard deviation of the sample's residuals: the square root of the sum of the squared residuals divided by <i>n</i> − 2, also called the residual standard error. That gives the standard error SE<sub><i>b</i></sub> = <i>s</i>/(<i>s<sub>x</sub></i>√(<i>n</i> − 1)). Then <i>t</i> = (<i>b</i> − β)/SE<sub><i>b</i></sub> follows <a href="#t">Student’s t</a> with <i>df</i> = <i>n</i> − 2. The sampling distribution is over repeated samples taken at the same <i>x</i> values. On the front σ is held at 6, and the axis counts from β.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The residual plot curves, so the relationship is not a line.</li>
+          <li>The residuals fan out, so the spread is not equal at every <i>x</i>.</li>
+        </ul>
+        <p>Also watch for an outlier or a point far out in <i>x</i>. It breaks no condition but can pull the line toward itself.</p>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>Spread your <i>x</i> values out, or take more points, and the slope settles down: <i>s<sub>x</sub></i> and √(<i>n</i> − 1) both sit under σ.</p>
+        <p class="status" id="slope-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>Put <i>x</i> in L1 and <i>y</i> in L2. On a TI-84 Plus CE, press <kbd>STAT</kbd> and open TESTS for <b>F:LinRegTTest</b>. Newer OS versions also have <b>G:LinRegTInt</b> for the confidence interval.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>From a random sample of 20 students at a school of more than 200 students, the least-squares line for test score against hours studied has slope <i>b</i> = 2.8 points for each hour studied, with SE<sub><i>b</i></sub> = 0.55. The LINER conditions hold, and 20 is at most 10% of the school. Find a 95% confidence interval for β.</p>
+        <p class="eq"><i>df</i> = 20 − 2 = 18, <i>t</i>* = invT(0.975, 18) ≈ 2.101</p>
+        <p class="eq">2.8 ± 2.101 × 0.55 = 2.8 ± 1.156, from 1.644 to 3.956 points for each hour studied</p>
+        <p>The front's settings match this sample: with σ = 6, <i>s<sub>x</sub></i> = 2.5 hours, and <i>n</i> = 20, σ<sub><i>b</i></sub> = 6/(2.5√19) ≈ 0.551, close to this SE<sub><i>b</i></sub>.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include inference for the slope. Its Unit 5 is Topics 5.1 to 5.5: Graphical Representations Between Two Quantitative Variables, Correlation, Linear Regression Models, Residuals, and Least-Squares Regression. It was part of AP Statistics before the Fall 2026 revision.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">μ<sub><i>b</i></sub> = β, σ<sub><i>b</i></sub> = σ / (<i>s<sub>x</sub></i>√(<i>n</i> − 1)), and <i>t</i> uses <i>df</i> = <i>n</i> − 2</p>
+      <ul>
+        <li><i>b</i>: the slope of the least-squares line from a sample of <i>n</i> points</li>
+        <li>β: the slope of the true line</li>
+        <li>σ: the standard deviation of the residuals around the true line</li>
+        <li><i>s<sub>x</sub></i>: the standard deviation of the sample's <i>x</i> values</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>F:LinRegTTest</b>.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="slope-buttons"><button type="button" class="primary flip" id="slope-flip" aria-controls="slope-front slope-back">Flip for more</button></span>
+    </footer>
+  </article>
+  </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
+      <div class="col">
+<ul class="qs">
+      <li>Binomial: set <i>n</i> = 10 and <i>p</i> = 0.7. Which bar is tallest, and is it the mean?</li>
+      <li>Binomial: keep <i>p</i> = 0.3 and raise <i>n</i>, then flip the card. At what <i>n</i> does the Large Counts condition first hold?</li>
+      <li>Student’s t: move <i>df</i> from 1 to 30. How close does <i>t</i>* get to <i>z</i>*?</li>
+      <li>Chi-square: raise <i>df</i> from 1 to 20. Where is the curve highest, and what happens to the skew?</li>
+      <li><span class="mv">p̂</span>: set <i>p</i> = 0.05. How large must <i>n</i> be before Large Counts holds?</li>
+      <li><span class="mv">x̄</span>: take <i>n</i> from 10 to 40. What happens to the standard deviation?</li>
+    </ul>
+        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> More</h2>
+      <div class="col">
+        <details class="more"><summary>About the numbers</summary>
+<p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. <i>t</i>*, <i>z</i>*, and the chi-square critical value are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card and a normal population on the <span class="mv">x̄</span> card.</p>
+        </details>
+      </div>
+    </section>
+    <section class="band" id="help">
+      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <div class="col">
+        <p>Stuck on which distribution a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p class="callus">Or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>.</p>
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT, ACT, and AP are trademarks of their owners, none of which is affiliated with or endorses this site.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/distributions.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
