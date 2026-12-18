@@ -57,8 +57,8 @@ details.more > :last-child { margin-bottom: 1.1rem; }
 .start { margin: 0 0 1.2rem; max-width: 62ch; }
 .modehint { margin: -0.4rem 0 1rem; color: var(--ink-2); font-size: 0.95rem; }
 .formula { font-family: var(--f-mono); font-size: 0.95rem; background: var(--paper-2); border-left: 3px solid var(--contour); padding: 0.7rem 1rem; max-width: 62ch; }
-.band > .col > ul.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
-.band > .col > ul.qs li { margin-bottom: 0.6rem; }
+.band > .col > ul.qs, .band > .col > ol.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
+.band > .col > ul.qs li, .band > .col > ol.qs li { margin-bottom: 0.6rem; }
 .band > .col > ol.qs { margin: 0 0 1.1rem; padding-left: 1.3rem; max-width: 62ch; }
 .band > .col > ol.qs li { margin-bottom: 0.6rem; }
 .band > .col > .tscroll { margin: 0.4rem 0 1rem; }
