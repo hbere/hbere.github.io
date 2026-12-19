@@ -79,6 +79,63 @@
   const SUB = (k) => String(k).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[c]);
   const gammaLine = (k, nu, t) => `Now P(T${SUB(k)} ≤ ${fmt(t, 1)}) = P(at least ${k} ${k === 1 ? 'event' : 'events'} within ${yrs(t)}) = 1 − poissoncdf(${fmt(nu * t, 2)}, ${k - 1}) = ${fmt(gammaCdf(t, k, nu), 4)}.` + (k === 1 ? ' With k = 1 this is the exponential, 1 − e^(−νt).' : ' Set k = 1 to get the exponential.');
 
+  /* The F distribution: its curve, and its area up to x from the regularized incomplete beta function, by the
+     continued fraction in Numerical Recipes (betacf), summed until a step changes it by under 1e-15. */
+  function betacf(a, b, x) {
+    const tiny = 1e-300, fix = (v) => (Math.abs(v) < tiny ? tiny : v);
+    let c = 1, d = 1 / fix(1 - (a + b) * x / (a + 1)), f = d;
+    for (let m = 1; m <= 300; m++) {
+      let aa = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
+      d = 1 / fix(1 + aa * d); c = fix(1 + aa / c); f *= d * c;
+      aa = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
+      d = 1 / fix(1 + aa * d); c = fix(1 + aa / c); f *= d * c;
+      if (Math.abs(d * c - 1) < 1e-15) break;
+    }
+    return f;
+  }
+  function ibeta(x, a, b) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  const fPdf = (x, d1, d2) => x <= 0 ? 0 : Math.exp((d1 / 2) * Math.log(d1) + (d2 / 2) * Math.log(d2) + (d1 / 2 - 1) * Math.log(x) - ((d1 + d2) / 2) * Math.log(d1 * x + d2) + lgamma((d1 + d2) / 2) - lgamma(d1 / 2) - lgamma(d2 / 2));
+  const fCdf = (x, d1, d2) => x <= 0 ? 0 : ibeta(d1 * x / (d1 * x + d2), d1 / 2, d2 / 2);
+  const fStar = (d1, d2, p = 0.95) => solve((x) => fCdf(x, d1, d2), p, 0, 1e5);
+  const fLine = (d1, d2, x) => {
+    const P = 1 - fCdf(x, d1, d2), Fs = fStar(d1, d2);   // the root is taken before rounding, so it matches the t card
+    return `Now P(F ≥ ${fmt(x, 2)}) = ${fmt(P, 4)} with df₁ = ${d1} and df₂ = ${d2}, and the upper 5% point is ${Fs.toFixed(3)}.` + (d1 === 1 ? ` With df₁ = 1, F is t² for a t with ${d2} ${d2 === 1 ? 'degree' : 'degrees'} of freedom, so t* = √F* = ${Math.sqrt(Fs).toFixed(3)} for 95% confidence.` : ' Set df₁ = 1 to see t².');
+  };
+
+  /* The central limit theorem: three populations on 0 to 10 (weights in %), and the exact distribution of x̄ for a
+     sample of n, from combining the population with itself n times. q[i] is P(sum = i), so x̄ = i/n. */
+  const CLT_POPS = { skewed: [30, 22, 16, 11, 8, 5, 3, 2, 1, 1, 1], flat: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], two: [5, 15, 20, 8, 2, 0, 2, 8, 20, 15, 5] };
+  const CLT_NAMES = { skewed: 'skewed right', flat: 'flat', two: 'two-peaked' };
+  const popPmf = (shape) => { const w = CLT_POPS[shape], t = w.reduce((a, b) => a + b, 0); return w.map((v) => v / t); };
+  function sumPmf(p, n) {
+    let q = [1];
+    for (let i = 0; i < n; i++) {
+      const r = new Array(q.length + p.length - 1).fill(0);
+      q.forEach((a, j) => p.forEach((b, k) => { r[j + k] += a * b; }));
+      q = r;
+    }
+    return q;
+  }
+  /* Mean, standard deviation, and skewness of the values i/n with chances q[i]. */
+  function moments(q, n = 1) {
+    let m = 0, v = 0, t = 0;
+    q.forEach((c, i) => { m += c * i / n; });
+    q.forEach((c, i) => { const d = i / n - m; v += c * d * d; t += c * d * d * d; });
+    const sd = Math.sqrt(v), g = t / (v * sd);
+    return { mu: m, sd, skew: Math.abs(g) < 1e-9 ? 0 : g };
+  }
+  const xbarAtLeast = (q, n, c) => q.reduce((a, v, i) => a + (i / n >= c - 1e-9 ? v : 0), 0);
+  const cltLine2 = (shape, n) => {
+    const g = moments(popPmf(shape)).skew;
+    if (g === 0) return `Now n = ${n}. This population is symmetric, so x̄ has skewness 0 at every n, and its bars come close to the normal curve once n is large.`;
+    return `Now n = ${n}, so the skewness of x̄ is ${fmt(g, 2)}/√${n} = ${fmt(g / Math.sqrt(n), 2)}.` + (n < 30 ? ` At n = 30 it would be ${fmt(g / Math.sqrt(30), 2)}.` : ' It shrinks as n grows but never reaches 0.') + ' The course uses n ≥ 30, and an extremely skewed population may need a sample much larger than 30.';
+  };
+
   /* Standard deviations of the sampling distributions */
   const sdPhat = (p, n) => Math.sqrt(p * (1 - p) / n);
   const sdXbar = (s, n) => s / Math.sqrt(n);
@@ -112,10 +169,14 @@
   /* ---------- One card: sliders, Reset, the flip, and its self-test checks ---------- */
 
   const checks = [];   // [what, value here, value from scipy (or exact), tolerance]
+  let built = 0;   // cards built, so a card whose article is missing fails the self-test instead of being skipped
   function card(id, o) {
+    if (!$(id)) return null;   // a card is built only on a page that has its article
+    built++;
     const plot = new Plot($(id + '-art'), { width: 480, height: o.height || 200, xmin: 0, xmax: 1, ymin: 0, ymax: 1, pad: { l: 12, r: 12, t: 14, b: 28 }, xTicks: o.xTicks, yTicks: [], label: o.label });
     const C = new Controls($(id + '-ctl'), o.defaults, (s) => o.render(s, plot));
     C.save = () => {};   // the page's #anchor stays in the address bar
+    for (const [key, label, options] of o.selects || []) C.select(key, { label, options });
     for (const [key, label, min, max, step] of o.sliders) C.slider(key, { label, min, max, step });
     const flipBtn = $(id + '-flip');
     flipBtn.before(C.button('Reset', () => C.reset(), $(id + '-buttons')));
@@ -150,6 +211,7 @@
 
     o.render(C.state, plot);
     checks.push(...o.checks);
+    return C;
   }
 
   /* ---------- The cards. Every check value is from scipy.stats 1.17 unless it says exact. ---------- */
@@ -335,6 +397,49 @@
     ],
   });
 
+  card('f', {
+    label: 'F curve',
+    height: 170,
+    defaults: { d1: 15, d2: 20, x: 2.25 },
+    sliders: [['d1', 'Numerator <i>df</i>₁', 1, 30, 1], ['d2', 'Denominator <i>df</i>₂', 1, 60, 1], ['x', 'Value <i>x</i>', 0, 8, 0.05]],
+    render(s, plot) {
+      const d1 = s.d1, d2 = s.d2, x = s.x, f = (t) => fPdf(t, d1, d2), P = 1 - fCdf(x, d1, d2);
+      const q995 = fStar(d1, d2, 0.995), xmax = Math.max(5, x + 1, Math.min(30, q995)), past = xmax < q995 ? 1 - fCdf(xmax, d1, d2) : 0;   // out to the 99.5% point, at most 30
+      const top = d1 > 2 ? f((d1 - 2) / d1 * d2 / (d2 + 2)) : 1;   // df₁ = 2 starts at 1, df₁ = 1 rises without bound near 0
+      plot.xStep = null; plot.setWindow(-0.03 * xmax, 1.03 * xmax, 0, top * 1.25); plot.clear();
+      plot.area(f, x, xmax, 'shade');
+      plot.fn(f, 'curve');
+      plot.line(x, 0, x, top * 1.1, 'map');
+      mark(plot, x, top * 1.13, `P(F ≥ ${fmt(x, 2)}) = ${fmt(P, 4)}`, 170);
+      if (past) plot.text(xmax, top * 0.3, 'tail goes on →', 'label', { anchor: 'end', dx: -4 });
+      plot.svg.setAttribute('aria-label', `F curve with ${d1} and ${d2} degrees of freedom, skewed right. The area to the right of ${fmt(x, 2)} is shaded, ${fmt(P, 4)} of the total` + (past ? `, and ${fmt(past, 4)} of it lies past the right edge of the picture.` : '.'));
+      $('f-mean').textContent = d2 > 2 ? fmt(d2 / (d2 - 2), 4) : 'none, df₂ ≤ 2';
+      $('f-star').textContent = fStar(d1, d2).toFixed(3);
+      status('f-family', fLine(d1, d2, x));
+    },
+    checks: [
+      ['F curve at 2.25, df 15 and 20', fPdf(2.25, 15, 20), 0.0869566688, 1e-9],
+      ['F curve at 1, df 1 and 1', fPdf(1, 1, 1), 0.1591549431, 1e-9],
+      ['F curve at 0.5, df 2 and 10', fPdf(0.5, 2, 10), 0.5644739301, 1e-9],
+      ['F P(F ≤ 1), df 1 and 1', fCdf(1, 1, 1), 0.5, 1e-9],
+      ['F P(F ≤ 0.5), df 2 and 10', fCdf(0.5, 2, 10), 0.3790786769, 1e-9],
+      ['F P(F ≤ 3), df 5 and 30', fCdf(3, 5, 30), 0.9740630079, 1e-9],
+      ['F P(F ≥ 2.25), df 15 and 20, the worked example', 1 - fCdf(2.25, 15, 20), 0.0457413855, 1e-9],
+      ['F 5% critical value, df 15 and 20', fStar(15, 20), 2.2032742896, 1e-6],
+      ['F 5% critical value, df 1 and 1', fStar(1, 1), 161.4476387976, 1e-5],
+      ['F 5% critical value, df 30 and 60', fStar(30, 60), 1.6491410090, 1e-6],
+      ['F(1, 5) critical value is t*² for df 5', fStar(1, 5), 6.6078909737, 1e-6],
+      ['F(1, 10) P(F ≤ 4) is P(|T| ≤ 2) for df 10', fCdf(4, 1, 10), 0.9266119652, 1e-9],
+      ['F(1, 10) P(F ≤ 4) equals the t card (exact)', fCdf(4, 1, 10), tCentral(2, 10), 1e-12],
+      ['F line at df₁ = 1 names t²', +fLine(1, 5, 2).includes('F is t² for a t with 5 degrees'), 1, 0],
+      ['F line at df₁ = 1 gives t* = 2.571', +fLine(1, 5, 2).includes('t* = √F* = 2.571 for'), 1, 0],
+      ['F line at df₁ = 1, df₂ = 4 gives t* = 2.776', +fLine(1, 4, 2).includes('t* = √F* = 2.776 for'), 1, 0],
+      ['F upper 2.5% point, df 15 and 20, the two-sided cutoff', fStar(15, 20, 0.975), 2.5730961412, 1e-6],
+      ['F upper 0.5% point, df 1 and 5', fStar(1, 5, 0.995), 22.7847805300, 1e-5],
+      ['F P(F ≥ 4), df 1 and 5', 1 - fCdf(4, 1, 5), 0.1019394788, 1e-9],
+    ],
+  });
+
   card('uniform', {
     label: 'Uniform density',
     height: 160,
@@ -446,6 +551,50 @@
       ['lognormal P(X ≤ 5), μ = 10, δ = 1', lognCdf(5, lognLam(10, 1), lognZeta(1)), 0.3386035486, 2e-7],
       ['lognormal curve at 5, μ = 10, δ = 1', lognPdf(5, lognLam(10, 1), lognZeta(1)), 0.0878817267, 1e-9],
     ],
+  });
+
+  card('clt', {
+    label: 'Exact distribution of x-bar',
+    defaults: { shape: 'skewed', n: 5 },
+    selects: [['shape', 'Population shape', [['skewed', 'Skewed right'], ['flat', 'Flat'], ['two', 'Two peaks']]]],
+    sliders: [['n', 'Sample size <i>n</i>', 1, 40, 1]],
+    render(s, plot) {
+      const n = s.n, p = popPmf(s.shape), pop = moments(p), q = sumPmf(p, n), se = pop.sd / Math.sqrt(n), g = moments(q, n).skew;
+      const top = Math.max(normPdf(pop.mu, pop.mu, se), ...q.map((v) => v * n));   // bar height is chance per unit of x̄
+      plot.xStep = 1; plot.setWindow(-0.5, 10.5, 0, top * 1.2); plot.clear();
+      q.forEach((v, i) => { if (v * n > top * 1e-3) plot.rect(i / n - 0.4 / n, 0, i / n + 0.4 / n, v * n, 'bar'); });
+      plot.fn((x) => normPdf(x, pop.mu, se), 'parent');
+      plot.line(pop.mu, 0, pop.mu, top * 1.1, 'map');
+      mark(plot, pop.mu, top * 1.12, `μ = ${fmt(pop.mu, 2)}`);
+      plot.text(10.5, top * 1.12, `${CLT_NAMES[s.shape][0].toUpperCase() + CLT_NAMES[s.shape].slice(1)}, n = ${n}`, 'label', { anchor: 'end', dx: -4 });
+      plot.svg.setAttribute('aria-label', `Exact distribution of x-bar for samples of n = ${n} from the ${CLT_NAMES[s.shape]} population on 0 to 10, as bars, with the normal curve of mean ${fmt(pop.mu, 2)} and standard deviation ${fmt(se, 3)} dashed over them. The skewness of x-bar is ${fmt(g, 2)}.`);
+      $('clt-mean').textContent = fmt(pop.mu, 2);
+      $('clt-sd').textContent = fmt(se, 3);
+      $('clt-skew').textContent = fmt(g, 2);
+      status('clt-family', cltLine2(s.shape, n));
+    },
+    checks: (() => {
+      const sk = popPmf('skewed'), q5 = sumPmf(sk, 5), q40 = sumPmf(sk, 40), m5 = moments(q5, 5);
+      return [
+        ['CLT skewed population mean', moments(sk).mu, 2.03, 1e-12],
+        ['CLT skewed population SD', moments(sk).sd, 2.1838269162, 1e-9],
+        ['CLT skewed population skewness', moments(sk).skew, 1.3615847536, 1e-9],
+        ['CLT x̄ SD at n = 5, from the bars', m5.sd, 0.9766370872, 1e-9],
+        ['CLT x̄ skewness at n = 5, from the bars', m5.skew, 0.6089192133, 1e-9],
+        ['CLT P(x̄ ≥ 3) at n = 5, skewed', xbarAtLeast(q5, 5, 3), 0.1822460932, 1e-9],
+        ['CLT P(x̄ ≥ 2.5) at n = 40, skewed, the worked example exact', xbarAtLeast(q40, 40, 2.5), 0.0967151727, 1e-9],
+        ['CLT bars at n = 40 sum to 1 (exact)', q40.reduce((a, b) => a + b, 0), 1, 1e-12],
+        ['CLT x̄ SD at n = 5, two peaks', moments(sumPmf(popPmf('two'), 5), 5).sd, 1.5218409904, 1e-9],
+        ['CLT P(x̄ ≤ 4) at n = 2, flat', 1 - xbarAtLeast(sumPmf(popPmf('flat'), 2), 2, 4.5), 0.3719008264, 1e-9],
+        ['CLT worked example, normal P(x̄ ≥ 2.5)', 1 - Phi((2.5 - moments(sk).mu) / (moments(sk).sd / Math.sqrt(40))), 0.0867313377, 2e-7],
+        ['CLT worked example, σ/√40', moments(sk).sd / Math.sqrt(40), 0.3452933535, 1e-9],
+        ['CLT worked example, the bar at exactly 2.5', xbarAtLeast(q40, 40, 2.5) - xbarAtLeast(q40, 40, 2.525), 0.0108616083, 1e-9],
+        ['CLT worked example, exact P(x̄ > 2.5)', xbarAtLeast(q40, 40, 2.525), 0.0858535644, 1e-9],
+        ['CLT line for a flat population says symmetric', +cltLine2('flat', 5).includes('symmetric'), 1, 0],
+        ['CLT line for two peaks says once n is large', +cltLine2('two', 2).includes('once n is large'), 1, 0],
+        ['CLT line at n = 5, skewed, gives 0.61 and 0.25', +(cltLine2('skewed', 5).includes('= 0.61') && cltLine2('skewed', 5).includes('it would be 0.25')), 1, 0],
+      ];
+    })(),
   });
 
   card('phat', {
@@ -610,5 +759,9 @@
   });
 
   /* Self-test: [] when every check passes. */
-  window.__distributionsSelfTest = () => checks.filter(([, got, want, tol]) => !(Math.abs(got - want) <= tol)).map(([what, got, want]) => `${what} is ${got}, want ${want}`);
+  if (built) checks.push(['distribution cards built on this page', built, 17, 0]);   // 0 on a page with none of them (inference.html)
+  const selfTest = () => checks.filter(([, got, want, tol]) => !(Math.abs(got - want) <= tol)).map(([what, got, want]) => `${what} is ${got}, want ${want}`);
+  window.__distributionsSelfTest = selfTest;
+  /* What the inference cards (inference.js) share with this deck: the card builder, its self-test, and the numerics. */
+  window.Cards = { card, mark, status, selfTest, Phi, normPdf, zStar, tPdf, tStar, chiPdf, chiCdf, fPdf, fCdf, ibeta, solve };
 })();

@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Confidence interval and significance test flashcards · Hal Beresford</title>
+<meta name="description" content="Eight two-sided cards, from one proportion to one-way ANOVA. Each front runs the test, and five also give the confidence interval. Flip for the hypotheses, conditions, calculator steps, and a worked example, or print the deck to cut out." />
+<link rel="canonical" href="https://halberesford.com/tutoring/resources/confidence-interval-significance-test-flashcards/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Confidence interval and significance test flashcards · Hal Beresford" />
+<meta property="og:description" content="Eight two-sided cards, from one proportion to one-way ANOVA. Each front runs the test, and five also give the confidence interval. Flip for the hypotheses, conditions, calculator steps, and a worked example, or print the deck to cut out." />
+<meta property="og:url" content="https://halberesford.com/tutoring/resources/confidence-interval-significance-test-flashcards/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hal Beresford — tutoring in math, statistics, French, and test prep, set over a faint field of contour lines." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/explorer.css" />
+<link rel="stylesheet" href="../assets/css/distributions.css" />
+<link rel="stylesheet" href="../assets/css/inference.css" />
+<link rel="stylesheet" href="/site.css?v=10" />
+<link rel="stylesheet" href="../assets/css/brand.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
+      <h1>Confidence interval and significance test <em>flashcards</em></h1>
+      <p class="lede">Each card covers one parameter: the significance test on the front, the confidence interval too on five of the cards, and the full write-up on the back. For the distributions behind them, see the <a href="/tutoring/resources/probability-distribution-flashcards/">probability distribution flashcards</a>.</p>
+      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The idea</h2>
+      <div class="col">
+        <p>A confidence interval estimates a population value, and a significance test asks whether the data give convincing evidence against a claimed value. A complete answer names the parameter and hypotheses, names the procedure, checks the conditions, works out the statistic and P-value, and states a conclusion in context linked to the P-value.</p>
+      </div>
+    </section>
+    <section class="band wide">
+      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <div class="col">
+        <p class="start"><b>Start here:</b> On the One proportion card, switch between <b>Test</b> and <b>Interval</b> and type a new number of successes.</p>
+        <div class="app dist">
+<nav class="jump" aria-label="The cards">
+    <p><b>In the course:</b> <a href="#prop1">One proportion</a> · <a href="#prop2">Two proportions</a> · <a href="#mean1">One mean</a> · <a href="#mean2">Two means</a> · <a href="#chi2way">Two-way tables</a></p>
+    <p><b>Extra:</b> <a href="#gof">Goodness of fit</a> · <a href="#slope-t">Slope of a line</a> · <a href="#anova">One-way ANOVA</a></p>
+  </nav>
+  <p class="print-line"><button type="button" id="print-cards">Print the cards</button> Print two-sided, flipped on the long edge, at 100% scale, then cut on the lines. Each chart prints as its numbers are set.</p>
+
+  <div class="deck">
+  <article class="dcard" id="prop1" aria-labelledby="prop1-name">
+    <div class="face front" id="prop1-front">
+      <header class="dcard-top">
+        <h2 id="prop1-name" tabindex="-1">One proportion</h2>
+        <span class="chip">Proportions</span>
+      </header>
+      <p class="dcard-tag">One-sample z-interval and z-test for a population proportion.</p>
+      <div class="dcard-art" id="prop1-art"></div>
+      <div class="dcard-ctl" id="prop1-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="prop1-l1"></dt><dd id="prop1-v1"></dd>
+        <dt id="prop1-l2"></dt><dd id="prop1-v2"></dd>
+        <dt id="prop1-l3"></dt><dd id="prop1-v3"></dd>
+        <dt id="prop1-l4"></dt><dd id="prop1-v4"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Normal</b>: counts ≥ 10, expected in a test</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="prop1-back" hidden>
+      <header class="dcard-top">
+        <h3 id="prop1-back-name" tabindex="-1">One proportion, in depth</h3>
+        <span class="chip">Proportions</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: <i>p</i> = <i>p</i>₀ against Hₐ: <i>p</i> ≠ <i>p</i>₀, <i>p</i> &gt; <i>p</i>₀, or <i>p</i> &lt; <i>p</i>₀.</p>
+        <p>In words, H₀ says the proportion <i>p</i> of the whole population with the trait equals the claimed value <i>p</i>₀, and Hₐ says it differs, is larger, or is smaller. Write both about the population, in context, never about <span class="mv">p̂</span>.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">Interval: <span class="mv">p̂</span> ± <i>z</i>* √(<span class="mv">p̂</span>(1 − <span class="mv">p̂</span>)/<i>n</i>)</p>
+        <p class="eq">Test: <i>z</i> = (<span class="mv">p̂</span> − <i>p</i>₀) / √(<i>p</i>₀(1 − <i>p</i>₀)/<i>n</i>)</p>
+        <p><span class="mv">p̂</span> = <i>x</i>/<i>n</i> is the sample proportion, from <i>x</i> successes in a sample of <i>n</i>. <i>p</i>₀ is the value in H₀. <i>z</i>* is the critical value, with the middle <i>C</i>% of the standard normal curve between −<i>z</i>* and <i>z</i>*, for a confidence level of <i>C</i>%. The square root is the standard error SE.</p>
+        <p>The interval’s SE uses <span class="mv">p̂</span>, and the test’s uses <i>p</i>₀, because the test works out what to expect if H₀ is true.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>The randomization condition: the data come from a random sample. The 10% condition: when sampling without replacement, <i>n</i> ≤ 10% of the population size <i>N</i>.</p>
+        <p>The normality condition: for an interval, the observed numbers of successes <i>n</i><span class="mv">p̂</span> and failures <i>n</i>(1 − <span class="mv">p̂</span>) are at least 10. For a test, the expected numbers <i>np</i>₀ and <i>n</i>(1 − <i>p</i>₀) are at least 10 (Course and Exam Description 3.3.B.1 and 3.5.C.1).</p>
+        <p class="status" id="prop1-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Mixing up the randomization condition and the 10% condition. Random sampling lets you generalize to the population, and the 10% condition keeps draws without replacement close to independent.</li>
+          <li>Writing hypotheses about <span class="mv">p̂</span> instead of <i>p</i>.</li>
+          <li>Using <span class="mv">p̂</span> in the test’s SE, or checking a test with the observed counts instead of <i>np</i>₀ and <i>n</i>(1 − <i>p</i>₀).</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>STAT</kbd> and open TESTS for <b>A:1-PropZInt</b>, the interval, and <b>5:1-PropZTest</b>, the test. Enter <i>x</i>, the number of successes, not <span class="mv">p̂</span>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>In a random sample of 500 adults in a large city, 290 support a new bus line. Is there convincing evidence that more than half of the city’s adults support it? Then estimate the proportion with 95% confidence.</p>
+        <p>The checks hold: a random sample, 500 is at most 10% of the city’s adults, the expected counts 500 × 0.5 = 250 and 250 are at least 10 for the test, and the observed 290 and 210 are at least 10 for the interval.</p>
+        <p>Test: H₀: <i>p</i> = 0.5 against Hₐ: <i>p</i> &gt; 0.5, where <i>p</i> is the proportion of all the city’s adults who support the bus line.</p>
+        <p class="eq"><span class="mv">p̂</span> = 290/500 = 0.58, <i>z</i> = (0.58 − 0.5)/√(0.5 × 0.5/500) ≈ 3.578, P-value ≈ 0.00017</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that more than half of the city’s adults support the bus line.</p>
+        <p class="eq">Interval: 0.58 ± 1.960 × √(0.58 × 0.42/500) = 0.58 ± 0.0433, from 0.537 to 0.623</p>
+        <p>You can be 95% confident that the interval from 0.537 to 0.623 captures the proportion of all the city’s adults who support the bus line.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The one-sample z-interval and z-test for a population proportion are Topics 3.3, 3.5, and 3.7 in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><span class="mv">p̂</span> ± <i>z</i>*√(<span class="mv">p̂</span>(1 − <span class="mv">p̂</span>)/<i>n</i>), <i>z</i> = (<span class="mv">p̂</span> − <i>p</i>₀)/√(<i>p</i>₀(1 − <i>p</i>₀)/<i>n</i>)</p>
+      <ul>
+        <li><span class="mv">p̂</span> = <i>x</i>/<i>n</i>: the sample proportion, <i>x</i> successes in <i>n</i></li>
+        <li><i>p</i>₀: the value of <i>p</i> in H₀</li>
+        <li><i>z</i>*: the critical value for <i>C</i>% confidence</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>A:1-PropZInt</b> and <b>5:1-PropZTest</b>.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="prop1-buttons"><button type="button" class="primary flip" id="prop1-flip" aria-controls="prop1-front prop1-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="prop2" aria-labelledby="prop2-name">
+    <div class="face front" id="prop2-front">
+      <header class="dcard-top">
+        <h2 id="prop2-name" tabindex="-1">Two proportions</h2>
+        <span class="chip">Proportions</span>
+      </header>
+      <p class="dcard-tag">Two-sample z-interval and z-test for a difference between population proportions.</p>
+      <div class="dcard-art" id="prop2-art"></div>
+      <div class="dcard-ctl" id="prop2-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="prop2-l1"></dt><dd id="prop2-v1"></dd>
+        <dt id="prop2-l2"></dt><dd id="prop2-v2"></dd>
+        <dt id="prop2-l3"></dt><dd id="prop2-v3"></dd>
+        <dt id="prop2-l4"></dt><dd id="prop2-v4"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: random samples or an experiment</li>
+        <li><b>10%</b>: each <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Normal</b>: four counts ≥ 10, pooled for a test</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="prop2-back" hidden>
+      <header class="dcard-top">
+        <h3 id="prop2-back-name" tabindex="-1">Two proportions, in depth</h3>
+        <span class="chip">Proportions</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: <i>p</i>₁ = <i>p</i>₂, that is, <i>p</i>₁ − <i>p</i>₂ = 0, against Hₐ: <i>p</i>₁ ≠ <i>p</i>₂, <i>p</i>₁ &gt; <i>p</i>₂, or <i>p</i>₁ &lt; <i>p</i>₂.</p>
+        <p>In words, H₀ says the two populations, or the two treatments, have the same proportion with the trait.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">Interval: (<span class="mv">p̂</span>₁ − <span class="mv">p̂</span>₂) ± <i>z</i>* √(<span class="mv">p̂</span>₁(1 − <span class="mv">p̂</span>₁)/<i>n</i>₁ + <span class="mv">p̂</span>₂(1 − <span class="mv">p̂</span>₂)/<i>n</i>₂)</p>
+        <p class="eq">Test: <span class="mv">p̂</span><sub><i>c</i></sub> = (<i>x</i>₁ + <i>x</i>₂)/(<i>n</i>₁ + <i>n</i>₂), <i>z</i> = (<span class="mv">p̂</span>₁ − <span class="mv">p̂</span>₂) / √(<span class="mv">p̂</span><sub><i>c</i></sub>(1 − <span class="mv">p̂</span><sub><i>c</i></sub>)(1/<i>n</i>₁ + 1/<i>n</i>₂))</p>
+        <p><span class="mv">p̂</span>₁ = <i>x</i>₁/<i>n</i>₁ and <span class="mv">p̂</span>₂ = <i>x</i>₂/<i>n</i>₂ are the sample proportions, from <i>x</i>₁ and <i>x</i>₂ successes in samples of <i>n</i>₁ and <i>n</i>₂. <i>p</i>₁ and <i>p</i>₂ are the population proportions. <span class="mv">p̂</span><sub><i>c</i></sub> is the combined, or pooled, proportion. <i>z</i>* is the critical value for <i>C</i>% confidence.</p>
+        <p>The interval uses each sample’s own proportion, unpooled. The test uses the pooled <span class="mv">p̂</span><sub><i>c</i></sub>, because H₀ says the two proportions are equal, so both samples estimate one shared proportion. These are easy to mix up, so check which one you are doing.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>The randomization condition: two independent random samples or a randomized experiment. The 10% condition: when sampling without replacement, <i>n</i>₁ ≤ 10% of <i>N</i>₁ and <i>n</i>₂ ≤ 10% of <i>N</i>₂, where <i>N</i>₁ and <i>N</i>₂ are the population sizes. It is not needed for an experiment.</p>
+        <p>The normality condition: for an interval, the observed successes and failures <i>n</i>₁<span class="mv">p̂</span>₁, <i>n</i>₁(1 − <span class="mv">p̂</span>₁), <i>n</i>₂<span class="mv">p̂</span>₂, and <i>n</i>₂(1 − <span class="mv">p̂</span>₂) are all at least 10. For a test, <i>n</i>₁<span class="mv">p̂</span><sub><i>c</i></sub>, <i>n</i>₁(1 − <span class="mv">p̂</span><sub><i>c</i></sub>), <i>n</i>₂<span class="mv">p̂</span><sub><i>c</i></sub>, and <i>n</i>₂(1 − <span class="mv">p̂</span><sub><i>c</i></sub>) are all at least 10 (Course and Exam Description 3.10.B.1 and 3.12.C.1).</p>
+        <p class="status" id="prop2-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Pooling for the interval, or not pooling for the test.</li>
+          <li>Checking a test with the observed counts instead of the pooled ones.</li>
+          <li>Writing hypotheses about <span class="mv">p̂</span>₁ − <span class="mv">p̂</span>₂ instead of <i>p</i>₁ − <i>p</i>₂.</li>
+          <li>Mixing up the randomization condition and the 10% condition. Random sampling or random assignment lets you generalize or compare, and the 10% condition keeps draws without replacement close to independent.</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>STAT</kbd> and open TESTS for <b>B:2-PropZInt</b> and <b>6:2-PropZTest</b>. The test pools and the interval does not, the same as the formulas here.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>In a randomized experiment, 300 volunteers were split at random into two groups of 150. Of the group sent a reminder text, 72 got a flu shot within a month, against 54 of the group sent nothing. Is there convincing evidence that the reminder changes the rate? Then estimate the difference with 95% confidence.</p>
+        <p>The checks hold: random assignment, so the 10% condition is not needed. For the test, <span class="mv">p̂</span><sub><i>c</i></sub> = 126/300 = 0.42, and 150 × 0.42 = 63 and 150 × 0.58 = 87 for each group are at least 10. For the interval, 72, 78, 54, and 96 are at least 10.</p>
+        <p>Test: H₀: <i>p</i>₁ = <i>p</i>₂ against Hₐ: <i>p</i>₁ ≠ <i>p</i>₂, where <i>p</i>₁ and <i>p</i>₂ are the flu-shot rates with and without the text for volunteers like these.</p>
+        <p class="eq"><span class="mv">p̂</span>₁ = 0.48, <span class="mv">p̂</span>₂ = 0.36, SE = √(0.42 × 0.58 × (1/150 + 1/150)) ≈ 0.0570, <i>z</i> ≈ 2.106, P-value ≈ 0.0352</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that the reminder text changes the flu-shot rate for volunteers like these. Since the groups were assigned at random, a cause-and-effect conclusion is reasonable.</p>
+        <p class="eq">Interval: 0.12 ± 1.960 × √(0.48 × 0.52/150 + 0.36 × 0.64/150) = 0.12 ± 0.1109, from 0.009 to 0.231</p>
+        <p>You can be 95% confident that the interval from 0.009 to 0.231 captures the true difference in flu-shot rates, with the text minus without, for volunteers like these.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The two-sample z-interval and z-test for a difference between population proportions are Topics 3.10, 3.12, and 3.13 in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">(<span class="mv">p̂</span>₁ − <span class="mv">p̂</span>₂) ± <i>z</i>*√(<span class="mv">p̂</span>₁(1 − <span class="mv">p̂</span>₁)/<i>n</i>₁ + <span class="mv">p̂</span>₂(1 − <span class="mv">p̂</span>₂)/<i>n</i>₂), <i>z</i> = (<span class="mv">p̂</span>₁ − <span class="mv">p̂</span>₂)/√(<span class="mv">p̂</span><sub><i>c</i></sub>(1 − <span class="mv">p̂</span><sub><i>c</i></sub>)(1/<i>n</i>₁ + 1/<i>n</i>₂))</p>
+      <ul>
+        <li><span class="mv">p̂</span>₁, <span class="mv">p̂</span>₂: the sample proportions, from samples of <i>n</i>₁ and <i>n</i>₂</li>
+        <li><span class="mv">p̂</span><sub><i>c</i></sub>: the pooled proportion, all successes ÷ all trials</li>
+        <li><i>z</i>*: the critical value for <i>C</i>% confidence</li>
+        <li>The interval does not pool, and the test does</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>B:2-PropZInt</b> and <b>6:2-PropZTest</b>.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="prop2-buttons"><button type="button" class="primary flip" id="prop2-flip" aria-controls="prop2-front prop2-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="mean1" aria-labelledby="mean1-name">
+    <div class="face front" id="mean1-front">
+      <header class="dcard-top">
+        <h2 id="mean1-name" tabindex="-1">One mean</h2>
+        <span class="chip">Means</span>
+      </header>
+      <p class="dcard-tag">One-sample t-interval and t-test for a population mean, and for matched pairs.</p>
+      <div class="dcard-art" id="mean1-art"></div>
+      <div class="dcard-ctl" id="mean1-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="mean1-l1"></dt><dd id="mean1-v1"></dd>
+        <dt id="mean1-l2"></dt><dd id="mean1-v2"></dd>
+        <dt id="mean1-l3"></dt><dd id="mean1-v3"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample or an experiment</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Normal</b>: <i>n</i> ≥ 30, or no strong skew or outliers</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="mean1-back" hidden>
+      <header class="dcard-top">
+        <h3 id="mean1-back-name" tabindex="-1">One mean, in depth</h3>
+        <span class="chip">Means</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: μ = μ₀ against Hₐ: μ ≠ μ₀, μ &gt; μ₀, or μ &lt; μ₀.</p>
+        <p>In words, H₀ says the mean μ of the whole population equals the claimed value μ₀. For matched pairs, the parameter is the mean difference μ<sub><i>d</i></sub>, and H₀: μ<sub><i>d</i></sub> = 0.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">Interval: <span class="mv">x̄</span> ± <i>t</i>* <i>s</i>/√<i>n</i></p>
+        <p class="eq">Test: <i>t</i> = (<span class="mv">x̄</span> − μ₀) / (<i>s</i>/√<i>n</i>), <i>df</i> = <i>n</i> − 1</p>
+        <p><span class="mv">x̄</span> is the sample mean, <i>s</i> the sample standard deviation, and <i>n</i> the sample size. μ₀ is the value in H₀. <i>s</i>/√<i>n</i> is the standard error SE. <i>t</i>* is the critical value with the middle <i>C</i>% of the t-curve with <i>df</i> = <i>n</i> − 1 degrees of freedom between −<i>t</i>* and <i>t</i>*.</p>
+        <p>For matched pairs, first take each pair’s difference. Then <span class="mv">x̄</span> and <i>s</i> are the mean and standard deviation of the differences, and <i>n</i> is the number of pairs.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>The randomization condition: a random sample or a randomized experiment. The 10% condition: when sampling without replacement, <i>n</i> ≤ 10% of the population size <i>N</i>.</p>
+        <p>The sample data condition: it is indicated that the population is approximately normal, or <i>n</i> ≥ 30, or, if <i>n</i> &lt; 30, the sample data show no strong skewness or outliers. For matched pairs, check the differences (Course and Exam Description 4.2.C.1 and 4.4.C.1).</p>
+        <p class="status" id="mean1-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Using <i>z</i> when σ is unknown. With the sample <i>s</i> in the SE, use <i>t</i>.</li>
+          <li>Treating matched pairs as two independent samples, or checking the raw data instead of the differences.</li>
+          <li>Naming “the normal condition” without saying what you checked.</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>STAT</kbd> and open TESTS for <b>8:TInterval</b> and <b>2:T-Test</b>. Choose Stats to type <span class="mv">x̄</span>, Sx, and <i>n</i>, or Data to use a list.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Twelve students chosen at random from a school of 900 take a pretest and a posttest. Their 12 differences, posttest minus pretest, have mean 3.2 points and standard deviation 4.1 points, and a dotplot of the differences shows no strong skew or outliers. Is there convincing evidence that the mean score rises? Then estimate the mean rise with 95% confidence.</p>
+        <p>The checks hold: a random sample, 12 is at most 10% of 900, and with <i>n</i> &lt; 30 the differences show no strong skew or outliers.</p>
+        <p>Test: H₀: μ<sub><i>d</i></sub> = 0 against Hₐ: μ<sub><i>d</i></sub> &gt; 0, where μ<sub><i>d</i></sub> is the mean rise for all the school’s students.</p>
+        <p class="eq">SE = 4.1/√12 ≈ 1.1836, <i>t</i> = 3.2/1.1836 ≈ 2.704, <i>df</i> = 11, P-value ≈ 0.0103</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that the mean score rises from pretest to posttest for the school’s students.</p>
+        <p class="eq">Interval: 3.2 ± 2.201 × 1.1836 = 3.2 ± 2.605, from 0.595 to 5.805 points</p>
+        <p>You can be 95% confident that the interval from 0.6 to 5.8 points captures the mean rise for all the school’s students.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The one-sample t-interval and t-test for a population mean or mean difference are Topics 4.2, 4.4, and 4.5 in Unit 4 of AP Statistics, Inference for Quantitative Data: Means, which is 10–20% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><span class="mv">x̄</span> ± <i>t</i>*<i>s</i>/√<i>n</i>, <i>t</i> = (<span class="mv">x̄</span> − μ₀)/(<i>s</i>/√<i>n</i>), <i>df</i> = <i>n</i> − 1</p>
+      <ul>
+        <li><span class="mv">x̄</span>, <i>s</i>, <i>n</i>: the sample mean, standard deviation, and size</li>
+        <li>μ₀: the value of μ in H₀</li>
+        <li><i>t</i>*: the critical value for <i>C</i>% confidence, <i>n</i> − 1 <i>df</i></li>
+        <li>Matched pairs: use the differences, <i>n</i> = the number of pairs</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>8:TInterval</b> and <b>2:T-Test</b>.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="mean1-buttons"><button type="button" class="primary flip" id="mean1-flip" aria-controls="mean1-front mean1-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="mean2" aria-labelledby="mean2-name">
+    <div class="face front" id="mean2-front">
+      <header class="dcard-top">
+        <h2 id="mean2-name" tabindex="-1">Two means</h2>
+        <span class="chip">Means</span>
+      </header>
+      <p class="dcard-tag">Two-sample t-interval and t-test for a difference between population means.</p>
+      <div class="dcard-art" id="mean2-art"></div>
+      <div class="dcard-ctl" id="mean2-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="mean2-l1"></dt><dd id="mean2-v1"></dd>
+        <dt id="mean2-l2"></dt><dd id="mean2-v2"></dd>
+        <dt id="mean2-l3"></dt><dd id="mean2-v3"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: random samples or an experiment</li>
+        <li><b>10%</b>: each <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Normal</b>: both <i>n</i> ≥ 30, or no strong skew</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="mean2-back" hidden>
+      <header class="dcard-top">
+        <h3 id="mean2-back-name" tabindex="-1">Two means, in depth</h3>
+        <span class="chip">Means</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: μ₁ = μ₂, that is, μ₁ − μ₂ = 0, against Hₐ: μ₁ ≠ μ₂, μ₁ &gt; μ₂, or μ₁ &lt; μ₂.</p>
+        <p>In words, H₀ says the two populations, or the two treatments, have the same mean.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">Interval: (<span class="mv">x̄</span>₁ − <span class="mv">x̄</span>₂) ± <i>t</i>* √(<i>s</i>₁²/<i>n</i>₁ + <i>s</i>₂²/<i>n</i>₂)</p>
+        <p class="eq">Test: <i>t</i> = (<span class="mv">x̄</span>₁ − <span class="mv">x̄</span>₂) / √(<i>s</i>₁²/<i>n</i>₁ + <i>s</i>₂²/<i>n</i>₂)</p>
+        <p><span class="mv">x̄</span>₁, <span class="mv">x̄</span>₂ are the sample means, <i>s</i>₁, <i>s</i>₂ the sample standard deviations, and <i>n</i>₁, <i>n</i>₂ the sample sizes. μ₁ and μ₂ are the population means. The square root is the standard error SE. <i>t</i>* is the critical value with the middle <i>C</i>% of the t-curve with <i>df</i> degrees of freedom between −<i>t</i>* and <i>t</i>*.</p>
+        <p>The degrees of freedom: the Course and Exam Description says they fall between <i>n</i>₁ + <i>n</i>₂ − 2 and the smaller of <i>n</i>₁ − 1 and <i>n</i>₂ − 1, and are found with technology. Technology, and this card, use the Welch formula, <i>df</i> = (<i>s</i>₁²/<i>n</i>₁ + <i>s</i>₂²/<i>n</i>₂)² ÷ [(<i>s</i>₁²/<i>n</i>₁)²/(<i>n</i>₁ − 1) + (<i>s</i>₂²/<i>n</i>₂)²/(<i>n</i>₂ − 1)]. By hand, the smaller of <i>n</i>₁ − 1 and <i>n</i>₂ − 1 is the conservative choice: it gives a larger P-value and a wider interval, by a lot when one sample is small. With <i>n</i>₁ = 3 and <i>n</i>₂ = 40, for example, the conservative <i>t</i>* for 95% is 4.303, while the Welch <i>t</i>* can be as small as 2.020.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>The randomization condition: two independent random samples or a randomized experiment. The 10% condition: when sampling without replacement, <i>n</i>₁ ≤ 10% of <i>N</i>₁ and <i>n</i>₂ ≤ 10% of <i>N</i>₂, where <i>N</i>₁ and <i>N</i>₂ are the population sizes. It is not needed for an experiment.</p>
+        <p>The sample data condition: both samples have <i>n</i> ≥ 30, or it is indicated that both populations are approximately normal. If either sample is under 30, both samples’ data should show no strong skewness or outliers (Course and Exam Description 4.7.B.1 and 4.9.C.1).</p>
+        <p class="status" id="mean2-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Treating paired data as two independent samples. Pairs go on the one-mean card.</li>
+          <li>Answering Pooled: Yes on the calculator. Use Pooled: No.</li>
+          <li>Writing hypotheses about <span class="mv">x̄</span>₁ − <span class="mv">x̄</span>₂ instead of μ₁ − μ₂.</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>STAT</kbd> and open TESTS for <b>0:2-SampTInt</b> and <b>4:2-SampTTest</b>, with Pooled: No. The calculator reports the Welch <i>df</i>, usually not a whole number.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Random samples of 22 students from school A and 25 from school B, each school with over 500 students, take the same test. School A’s sample has mean 84.2 and standard deviation 6.1, and school B’s has mean 79.5 and standard deviation 8.3. Dotplots of both samples show no strong skew or outliers. Is there convincing evidence that the two schools’ mean scores differ? Then estimate the difference with 95% confidence.</p>
+        <p>The checks hold: two independent random samples, 22 and 25 are each at most 10% of 500, and with both samples under 30, neither shows strong skew or outliers.</p>
+        <p>Test: H₀: μ₁ = μ₂ against Hₐ: μ₁ ≠ μ₂, where μ₁ and μ₂ are the mean scores of all students at schools A and B.</p>
+        <p class="eq">SE = √(6.1²/22 + 8.3²/25) ≈ 2.1088, <i>t</i> = 4.7/2.1088 ≈ 2.229, <i>df</i> ≈ 43.69, P-value ≈ 0.0310</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that the two schools’ mean scores differ. With the conservative <i>df</i> = 21, the P-value is 0.0369, the same decision.</p>
+        <p class="eq">Interval: 4.7 ± 2.016 × 2.1088, from 0.449 to 8.951 points</p>
+        <p>You can be 95% confident that school A’s mean score is between 0.4 and 9.0 points higher than school B’s.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The two-sample t-interval and t-test for a difference between population means are Topics 4.7, 4.9, and 4.10 in Unit 4 of AP Statistics, Inference for Quantitative Data: Means, which is 10–20% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">(<span class="mv">x̄</span>₁ − <span class="mv">x̄</span>₂) ± <i>t</i>*√(<i>s</i>₁²/<i>n</i>₁ + <i>s</i>₂²/<i>n</i>₂), <i>t</i> = (<span class="mv">x̄</span>₁ − <span class="mv">x̄</span>₂)/√(<i>s</i>₁²/<i>n</i>₁ + <i>s</i>₂²/<i>n</i>₂)</p>
+      <ul>
+        <li><span class="mv">x̄</span>₁, <span class="mv">x̄</span>₂, <i>s</i>₁, <i>s</i>₂: the sample means and standard deviations</li>
+        <li><i>n</i>₁, <i>n</i>₂: the sample sizes</li>
+        <li><i>df</i>: Welch, from technology, or by hand the smaller of <i>n</i>₁ − 1 and <i>n</i>₂ − 1</li>
+        <li><i>t</i>*: the critical value for <i>C</i>% confidence with that <i>df</i></li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>0:2-SampTInt</b> and <b>4:2-SampTTest</b>, Pooled: No.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="mean2-buttons"><button type="button" class="primary flip" id="mean2-flip" aria-controls="mean2-front mean2-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="chi2way" aria-labelledby="chi2way-name">
+    <div class="face front" id="chi2way-front">
+      <header class="dcard-top">
+        <h2 id="chi2way-name" tabindex="-1">Two-way tables</h2>
+        <span class="chip">Counts</span>
+      </header>
+      <p class="dcard-tag">The chi-square test for homogeneity and the chi-square test for independence.</p>
+      <div class="dcard-art" id="chi2way-art"></div>
+      <div class="dcard-ctl" id="chi2way-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="chi2way-l1"></dt><dd id="chi2way-v1"></dd>
+        <dt id="chi2way-l2"></dt><dd id="chi2way-v2"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: random samples or an experiment</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Expected counts</b>: all greater than 5</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="chi2way-back" hidden>
+      <header class="dcard-top">
+        <h3 id="chi2way-back-name" tabindex="-1">Two-way tables, in depth</h3>
+        <span class="chip">Counts</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>Independence: H₀: the two variables are independent, not associated, in the population. Hₐ: they are associated.</p>
+        <p>Homogeneity: H₀: the distribution of the variable is the same in every population or treatment. Hₐ: it differs in at least one.</p>
+        <p>Which test? One random sample classified by two variables is a test for independence. Separate random samples from each population, or groups in an experiment, with one variable recorded, is a test for homogeneity. The arithmetic is the same, and only the design and the hypotheses differ.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">χ² = Σ (Observed − Expected)² / Expected, Expected = (row total × column total) / table total</p>
+        <p class="eq"><i>df</i> = (<i>r</i> − 1)(<i>c</i> − 1)</p>
+        <p>Σ adds over every cell of the table. Observed is the count in a cell, and Expected is the count H₀ predicts for it. <i>r</i> and <i>c</i> are the numbers of rows and columns. The P-value is the area to the right of χ² under the chi-square curve with <i>df</i> degrees of freedom.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>The randomization condition: a random sample for independence, and independent random samples or a randomized experiment for homogeneity. The 10% condition: when sampling without replacement, <i>n</i> ≤ 10% of the population size <i>N</i>. It is not needed for an experiment.</p>
+        <p>The expected counts condition: “all expected counts should be greater than 5” (Course and Exam Description 3.14.D.1.iii). The exam notes say at least 5, so an expected count of exactly 5 is a borderline case to mention.</p>
+        <p class="status" id="chi2way-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Checking the observed counts instead of the expected counts.</li>
+          <li>Concluding “there is no association” after a large P-value. Say the data do not give convincing evidence of an association.</li>
+          <li>Using cells − 1 for <i>df</i>, the goodness-of-fit rule, instead of (<i>r</i> − 1)(<i>c</i> − 1).</li>
+          <li>Naming the wrong test for the design.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, type the observed counts into matrix [A] (<kbd>2nd</kbd> <kbd>x⁻¹</kbd> for MATRIX, then EDIT). Then press <kbd>STAT</kbd>, open TESTS, and choose <b>C:χ²-Test</b>. The expected counts land in matrix [B].</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>A random sample of 200 students at a school of 2,500 records grade, junior or senior, and the number of clubs each joins, none, one, or two or more. Juniors: 30, 45, and 25. Seniors: 40, 30, and 30. Is there convincing evidence of an association between grade and club participation at the school?</p>
+        <p>This is one sample classified two ways, so it is a chi-square test for independence. H₀: grade and club participation are independent for the school’s students. Hₐ: they are associated.</p>
+        <p>The checks hold: a random sample, 200 is at most 10% of 2,500, and the expected counts, 35, 37.5, and 27.5 in each row, are all greater than 5.</p>
+        <p class="eq">χ² ≈ 4.883, <i>df</i> = (2 − 1)(3 − 1) = 2, P-value ≈ 0.0870</p>
+        <p>The P-value is above α = 0.05, so fail to reject H₀. The data do not give convincing evidence that grade and club participation are associated for the school’s students.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The chi-square tests for homogeneity and independence are Topics 3.14 and 3.15 in Unit 3 of AP Statistics, Inference for Categorical Data: Proportions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">χ² = Σ (O − E)²/E, E = row total × column total ÷ table total, <i>df</i> = (<i>r</i> − 1)(<i>c</i> − 1)</p>
+      <ul>
+        <li>O, E: the observed and expected count in each cell</li>
+        <li><i>r</i>, <i>c</i>: the numbers of rows and columns</li>
+        <li>Independence: one sample, two variables. Homogeneity: several samples, one variable</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>C:χ²-Test</b>, with the counts in matrix [A].</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="chi2way-buttons"><button type="button" class="primary flip" id="chi2way-flip" aria-controls="chi2way-front chi2way-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="gof" aria-labelledby="gof-name">
+    <div class="face front" id="gof-front">
+      <header class="dcard-top">
+        <h2 id="gof-name" tabindex="-1">Goodness of fit</h2>
+        <span class="chip">Counts</span>
+      </header>
+      <p class="dcard-tag">The chi-square goodness-of-fit test, for one categorical variable.</p>
+      <div class="dcard-art" id="gof-art"></div>
+      <div class="dcard-ctl" id="gof-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="gof-l1"></dt><dd id="gof-v1"></dd>
+        <dt id="gof-l2"></dt><dd id="gof-v2"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Expected counts</b>: all greater than 5</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="gof-back" hidden>
+      <header class="dcard-top">
+        <h3 id="gof-back-name" tabindex="-1">Goodness of fit, in depth</h3>
+        <span class="chip">Counts</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: the population proportions in the categories are the claimed <i>p</i>₁, <i>p</i>₂, …, <i>p</i><sub><i>k</i></sub>. Hₐ: at least one proportion differs from its claimed value.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">χ² = Σ (Observed − Expected)² / Expected, Expected = <i>n</i> × <i>p</i><sub><i>i</i></sub>, <i>df</i> = <i>k</i> − 1</p>
+        <p><i>k</i> is the number of categories, <i>n</i> the total count, and <i>p</i><sub><i>i</i></sub> the claimed proportion for category <i>i</i>. Σ adds over the categories. The P-value is the area to the right of χ² under the chi-square curve with <i>k</i> − 1 degrees of freedom.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>A random sample, with <i>n</i> ≤ 10% of the population size <i>N</i> when sampling without replacement, and every expected count greater than 5, the same rule as the two-way tests. An expected count of exactly 5 is borderline: say so.</p>
+        <p class="status" id="gof-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Using (<i>r</i> − 1)(<i>c</i> − 1) for <i>df</i>. A single variable has <i>df</i> = <i>k</i> − 1, the number of categories − 1.</li>
+          <li>Putting proportions or percents into χ² instead of counts.</li>
+          <li>Checking the observed counts instead of the expected counts.</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, put the observed counts in L1 and the expected counts in L2. Then press <kbd>STAT</kbd>, open TESTS, and choose <b>D:χ²GOF-Test</b> with <i>df</i> = <i>k</i> − 1.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>A candy maker says its candies are 40% red, 30% green, 20% yellow, and 10% blue. A random sample of 120 candies has 36 red, 44 green, 22 yellow, and 18 blue. Is there convincing evidence that the color mix differs from the claim?</p>
+        <p>H₀: the color proportions are 0.4, 0.3, 0.2, and 0.1. Hₐ: at least one differs. The checks hold: a random sample, 120 is far below 10% of the candies made, and the expected counts 48, 36, 24, and 12 are all at least 5.</p>
+        <p class="eq">χ² = 144/48 + 64/36 + 4/24 + 36/12 ≈ 7.944, <i>df</i> = 3, P-value ≈ 0.0472</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that the color mix differs from the company’s claim.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the chi-square goodness-of-fit test. Its chi-square topics, 3.14 and 3.15, are the tests for homogeneity and independence.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">χ² = Σ (O − E)²/E, E = <i>n</i> × <i>p</i><sub><i>i</i></sub>, <i>df</i> = <i>k</i> − 1</p>
+      <ul>
+        <li>O, E: the observed and expected count in each category</li>
+        <li><i>p</i><sub><i>i</i></sub>: the claimed proportion for category <i>i</i></li>
+        <li><i>k</i>: the number of categories, <i>n</i>: the total count</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>D:χ²GOF-Test</b>, observed in L1, expected in L2.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="gof-buttons"><button type="button" class="primary flip" id="gof-flip" aria-controls="gof-front gof-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="slope-t" aria-labelledby="slope-t-name">
+    <div class="face front" id="slope-t-front">
+      <header class="dcard-top">
+        <h2 id="slope-t-name" tabindex="-1">Slope of a line</h2>
+        <span class="chip">Regression</span>
+      </header>
+      <p class="dcard-tag">The t-interval and t-test for the slope β of the true regression line.</p>
+      <div class="dcard-art" id="slope-t-art"></div>
+      <div class="dcard-ctl" id="slope-t-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="slope-t-l1"></dt><dd id="slope-t-v1"></dd>
+        <dt id="slope-t-l2"></dt><dd id="slope-t-v2"></dd>
+        <dt id="slope-t-l3"></dt><dd id="slope-t-v3"></dd>
+      </dl>
+      <p class="bins-head">Check the conditions:</p>
+      <ul class="bins">
+        <li><b>Linear</b>: the true relationship is a line</li>
+        <li><b>Independent</b>, <b>Random</b>: <i>n</i> ≤ 0.1<i>N</i>, a random sample</li>
+        <li><b>Normal</b>, <b>Equal SD</b>: check the residuals</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="slope-t-back" hidden>
+      <header class="dcard-top">
+        <h3 id="slope-t-back-name" tabindex="-1">Slope of a line, in depth</h3>
+        <span class="chip">Regression</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: β = 0 against Hₐ: β ≠ 0, β &gt; 0, or β &lt; 0. In words, H₀ says there is no linear relationship between <i>x</i> and <i>y</i> in the population, so the true line is flat. The card lets you test any value β₀.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">Interval: <i>b</i> ± <i>t</i>* SE<sub><i>b</i></sub></p>
+        <p class="eq">Test: <i>t</i> = (<i>b</i> − β₀) / SE<sub><i>b</i></sub>, <i>df</i> = <i>n</i> − 2</p>
+        <p><i>b</i> is the slope of the least-squares line from a sample of <i>n</i> points, and β is the slope of the true line for the population. β₀ is the value in H₀. SE<sub><i>b</i></sub> = <i>s</i>/(<i>s<sub>x</sub></i>√(<i>n</i> − 1)) is the standard error of <i>b</i>, where <i>s</i> is the standard deviation of the residuals, found with <i>n</i> − 2, and <i>s<sub>x</sub></i> the standard deviation of the <i>x</i> values. <i>t</i>* is the critical value for <i>C</i>% confidence with <i>n</i> − 2 degrees of freedom.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>LINER: the true relationship is Linear, the points are Independent (with <i>n</i> ≤ 10% of the population size <i>N</i> when sampling without replacement), the residuals are Normal around the line, the spread is Equal at every <i>x</i>, and the data come from a Random sample or a randomized experiment. Check a scatterplot and a residual plot.</p>
+        <p class="status" id="slope-t-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Using <i>n</i> − 1 for <i>df</i>. A line uses up two numbers, the slope and the intercept, so <i>df</i> = <i>n</i> − 2.</li>
+          <li>Mixing up SE<sub><i>b</i></sub> with <i>s</i>, the standard deviation of the residuals.</li>
+          <li>Writing hypotheses about <i>b</i> instead of β.</li>
+          <li>Reading a small P-value as proof that <i>x</i> causes <i>y</i>. That needs a randomized experiment.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, with the data in two lists, press <kbd>STAT</kbd> and open TESTS for <b>F:LinRegTTest</b> and <b>G:LinRegTInt</b>. With only <i>b</i>, SE<sub><i>b</i></sub>, and <i>n</i>, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>6:tcdf(</b> to get the area in one tail, and double it for Hₐ: β ≠ 0. For <i>t</i>*, <b>4:invT(</b> takes the area to the left, (1 + <i>C</i>)/2 with <i>C</i> as a decimal, such as 0.975 for 95%.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>From a random sample of 20 students at a school of more than 200 students, the least-squares line for test score against hours studied has slope <i>b</i> = 2.8 points for each extra hour, with SE<sub><i>b</i></sub> = 0.55. The LINER conditions hold. Is there convincing evidence of a linear relationship between hours studied and test score? Then estimate β with 95% confidence.</p>
+        <p>Test: H₀: β = 0 against Hₐ: β ≠ 0, where β is the slope of the true line for all the school’s students.</p>
+        <p class="eq"><i>t</i> = 2.8/0.55 ≈ 5.091, <i>df</i> = 18, P-value ≈ 0.000076</p>
+        <p>The P-value is far below α = 0.05, so reject H₀. There is convincing evidence of a linear relationship between hours studied and test score for the school’s students.</p>
+        <p class="eq">Interval: 2.8 ± 2.101 × 0.55 = 2.8 ± 1.156, from 1.644 to 3.956 points for each extra hour</p>
+        <p>You can be 95% confident that the interval from 1.644 to 3.956 points captures the slope β of the true line, the mean rise in score for each extra hour studied, for all the school’s students.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include inference for the slope of a regression line.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>b</i> ± <i>t</i>*SE<sub><i>b</i></sub>, <i>t</i> = (<i>b</i> − β₀)/SE<sub><i>b</i></sub>, <i>df</i> = <i>n</i> − 2</p>
+      <ul>
+        <li><i>b</i>: the sample slope, β: the true slope, β₀: its value in H₀</li>
+        <li>SE<sub><i>b</i></sub>: the standard error of <i>b</i></li>
+        <li><i>n</i>: the number of points, <i>t</i>*: the critical value for <i>C</i>% confidence, <i>n</i> − 2 <i>df</i></li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>F:LinRegTTest</b> and <b>G:LinRegTInt</b>.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="slope-t-buttons"><button type="button" class="primary flip" id="slope-t-flip" aria-controls="slope-t-front slope-t-back">Flip for more</button></span>
+    </footer>
+  </article>
+
+  <article class="dcard" id="anova" aria-labelledby="anova-name">
+    <div class="face front" id="anova-front">
+      <header class="dcard-top">
+        <h2 id="anova-name" tabindex="-1">One-way ANOVA</h2>
+        <span class="chip">Means</span>
+      </header>
+      <p class="dcard-tag">An F test of whether several population means are all equal.</p>
+      <div class="dcard-art" id="anova-art"></div>
+      <div class="dcard-ctl" id="anova-ctl"></div>
+      <dl class="dcard-stats" aria-live="polite">
+        <dt id="anova-l1"></dt><dd id="anova-v1"></dd>
+        <dt id="anova-l2"></dt><dd id="anova-v2"></dd>
+      </dl>
+      <p class="bins-head">Check all three:</p>
+      <ul class="bins">
+        <li><b>Random</b>: random samples or an experiment</li>
+        <li><b>Normal</b>: no strong skew or outliers</li>
+        <li><b>Equal SD</b>: about the same in each group</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="anova-back" hidden>
+      <header class="dcard-top">
+        <h3 id="anova-back-name" tabindex="-1">One-way ANOVA, in depth</h3>
+        <span class="chip">Means</span>
+      </header>
+
+      <section>
+        <h4>Hypotheses</h4>
+        <p>H₀: μ₁ = μ₂ = μ₃, all the population means are equal. Hₐ: at least one mean differs. Hₐ does not say that all of them differ.</p>
+        <p>The P-value is the probability, if H₀ is true, of a statistic at least as far from H₀ as yours, in the direction of Hₐ. The significance level α is the cutoff you choose in advance, often 0.05, and a P-value below α is convincing evidence for Hₐ.</p>
+      </section>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>F</i> = MSG / MSE</p>
+        <p class="eq">MSG = Σ <i>n</i><sub><i>i</i></sub>(<span class="mv">x̄</span><sub><i>i</i></sub> − <span class="mv">x̄</span>)² / (<i>k</i> − 1), MSE = Σ (<i>n</i><sub><i>i</i></sub> − 1)<i>s</i><sub><i>i</i></sub>² / (<i>N</i> − <i>k</i>)</p>
+        <p><i>k</i> is the number of groups, and group <i>i</i> has <i>n</i><sub><i>i</i></sub> values with mean <span class="mv">x̄</span><sub><i>i</i></sub> and standard deviation <i>s</i><sub><i>i</i></sub>. <i>N</i> is the total count, and <span class="mv">x̄</span> the mean of all <i>N</i> values. MSG measures how far apart the group means are, and MSE how spread out the values are within groups. The P-value is the area to the right of <i>F</i> under the F curve with <i>k</i> − 1 and <i>N</i> − <i>k</i> degrees of freedom, the F card in the distribution deck.</p>
+      </section>
+
+      <section>
+        <h4>Conditions</h4>
+        <p>Independent random samples or a randomized experiment, each population approximately normal or each sample large, and population standard deviations that are about equal.</p>
+        <p class="status" id="anova-check" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h4>Common mistakes</h4>
+        <ul>
+          <li>Writing Hₐ as “all the means differ”.</li>
+          <li>Concluding which mean differs. ANOVA says only that at least one does.</li>
+          <li>Running many two-sample t tests instead, which raises the chance of a false alarm.</li>
+          <li>Saying “accept H₀” or “H₀ is true”. A large P-value means the data do not give convincing evidence for Hₐ, not that H₀ is proven.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, with each group’s data in its own list, press <kbd>STAT</kbd>, open TESTS, and choose <b>H:ANOVA(</b>, then type the lists, such as L1, L2, L3. With only summary statistics, work out <i>F</i> by hand and press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>0:Fcdf(</b><i>F</i>, 1E99, <i>k</i> − 1, <i>N</i> − <i>k</i>).</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Thirty plots are split at random among three fertilizers, 10 each. The mean yields are 20.1, 22.4, and 24.0, with standard deviations 3.2, 2.9, and 3.5, and dotplots show no strong skew or outliers. Is there convincing evidence that the mean yield differs among the fertilizers?</p>
+        <p>H₀: μ₁ = μ₂ = μ₃, where μ₁, μ₂, and μ₃ are the mean yields of plots like these with fertilizers 1, 2, and 3. Hₐ: at least one of the three mean yields differs.</p>
+        <p>The checks hold: random assignment, no strong skew or outliers, and standard deviations that are close.</p>
+        <p class="eq"><span class="mv">x̄</span> ≈ 22.167, MSG ≈ 76.867/2 ≈ 38.433, MSE = 278.1/27 = 10.3, <i>F</i> ≈ 3.731, <i>df</i> = 2 and 27, P-value ≈ 0.0371</p>
+        <p>The P-value is below α = 0.05, so reject H₀. There is convincing evidence that the mean yield is not the same for all three fertilizers.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include analysis of variance (ANOVA).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>F</i> = MSG/MSE, <i>df</i> = <i>k</i> − 1 and <i>N</i> − <i>k</i></p>
+      <ul>
+        <li>MSG: the spread between the group means</li>
+        <li>MSE: the pooled spread within the groups</li>
+        <li><i>k</i>: the number of groups, <i>N</i>: the total count</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>STAT</kbd>, TESTS, <b>H:ANOVA(</b>L1, L2, L3).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="anova-buttons"><button type="button" class="primary flip" id="anova-flip" aria-controls="anova-front anova-back">Flip for more</button></span>
+    </footer>
+  </article>
+  </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
+      <div class="col">
+<ul class="qs">
+      <li>One proportion: keep <span class="mv">p̂</span> at 0.58 with a smaller sample, such as 29 successes out of 50. Does the test still give convincing evidence?</li>
+      <li>Two proportions: compare the SE in Test and in Interval. Which one pools?</li>
+      <li>Two means: compare the card’s <i>df</i> with the smaller of <i>n</i>₁ − 1 and <i>n</i>₂ − 1.</li>
+      <li>Two-way tables: make one count small. When does an expected count fall to 5 or below?</li>
+    </ul>
+        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> More</h2>
+      <div class="col">
+        <details class="more"><summary>About the numbers</summary>
+<p>Each card works from the summary statistics you type in. Normal areas use a standard approximation that is accurate to about seven significant digits. The chi-square and F areas come from the same formulas as the distribution cards. The t areas come from the incomplete beta function that the F areas use, which also works for the Welch <i>df</i>, usually not a whole number. Critical values are found by halving a range again and again until its area matches.</p>
+        </details>
+      </div>
+    </section>
+    <section class="band" id="help">
+      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <div class="col">
+        <p>Stuck on which test or interval a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <p class="callus">Or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>.</p>
+        <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <img class="foot-logo" src="/tutoring/logo.svg" width="56" height="56" alt="Hal Beresford Learning &amp; Coaching logo" />
+      TI-84 is a trademark of Texas Instruments, which is not affiliated with and does not endorse this site. SAT, ACT, and AP are trademarks of their owners, none of which is affiliated with or endorses this site.<br />
+      Hal Beresford Learning &amp; Coaching &middot; <a href="tel:+16264600314">(626) 460-0314</a><br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/controls.js"></script>
+<script src="../assets/js/distributions.js"></script>
+<script src="../assets/js/inference.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

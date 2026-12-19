@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Probability distribution flashcards · Hal Beresford</title>
-<meta name="description" content="Eleven two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
+<meta name="description" content="Seventeen two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/probability-distribution-flashcards/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Probability distribution flashcards · Hal Beresford" />
-<meta property="og:description" content="Eleven two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
+<meta property="og:description" content="Seventeen two-sided cards, from the binomial to the sampling distribution of the slope. Move the sliders on the front, flip for the formula, calculator steps and a worked example, or print the deck to cut out." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/probability-distribution-flashcards/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -34,7 +34,7 @@
     <div class="hero-in">
       <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
       <h1>Probability distribution <em>flashcards</em></h1>
-      <p class="lede">Each card is one distribution: its shape and numbers on the front, and the details on the back.</p>
+      <p class="lede">Each card is one distribution: its shape and numbers on the front, and the details on the back. For tests and intervals, see the <a href="/tutoring/resources/confidence-interval-significance-test-flashcards/">confidence interval and significance test flashcards</a>.</p>
       <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
     </div>
   </header>
@@ -52,8 +52,8 @@
         <p class="start"><b>Start here:</b> On the Binomial card, move the <b>Number of trials n</b> slider up and watch the bars take the shape of a bell.</p>
         <div class="app dist">
 <nav class="jump" aria-label="The cards">
-    <p><b>Distributions:</b> <a href="#binomial">Binomial</a> · <a href="#geometric">Geometric</a> · <a href="#poisson">Poisson</a> · <a href="#normal">Normal</a> · <a href="#t">Student’s t</a> · <a href="#chisquare">Chi-square</a> · <a href="#uniform">Uniform</a> · <a href="#exponential">Exponential</a> · <a href="#gamma">Gamma</a> · <a href="#lognormal">Lognormal</a></p>
-    <p><b>Sampling distributions:</b> <a href="#phat">Sample proportion <span class="mv">p̂</span></a> · <a href="#xbar">Sample mean <span class="mv">x̄</span></a> · <a href="#phat-diff">Difference <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></a> · <a href="#xbar-diff">Difference <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub></a> · <a href="#slope">Sample slope <i>b</i></a></p>
+    <p><b>Distributions:</b> <a href="#binomial">Binomial</a> · <a href="#geometric">Geometric</a> · <a href="#poisson">Poisson</a> · <a href="#normal">Normal</a> · <a href="#t">Student’s t</a> · <a href="#chisquare">Chi-square</a> · <a href="#f">F</a> · <a href="#uniform">Uniform</a> · <a href="#exponential">Exponential</a> · <a href="#gamma">Gamma</a> · <a href="#lognormal">Lognormal</a></p>
+    <p><b>Sampling distributions:</b> <a href="#clt">Central limit theorem (CLT)</a> · <a href="#phat">Sample proportion <span class="mv">p̂</span></a> · <a href="#xbar">Sample mean <span class="mv">x̄</span></a> · <a href="#phat-diff">Difference <span class="mv">p̂</span><sub>1</sub> − <span class="mv">p̂</span><sub>2</sub></a> · <a href="#xbar-diff">Difference <span class="mv">x̄</span><sub>1</sub> − <span class="mv">x̄</span><sub>2</sub></a> · <a href="#slope">Sample slope <i>b</i></a></p>
   </nav>
   <p class="print-line"><button type="button" id="print-cards">Print the cards</button> Print two-sided, flipped on the long edge, at 100% scale, then cut on the lines. Each chart prints as its sliders are set.</p>
 
@@ -600,6 +600,92 @@
     </footer>
   </article>
 
+  <article class="dcard" id="f" aria-labelledby="f-name">
+    <div class="face front" id="f-front">
+      <header class="dcard-top">
+        <h2 id="f-name" tabindex="-1">F</h2>
+        <span class="chip">Continuous</span>
+      </header>
+      <p class="dcard-tag">A ratio of two variances, for comparing spreads.</p>
+      <div class="dcard-art" id="f-art"></div>
+      <div class="dcard-ctl" id="f-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean <i>df</i>₂/(<i>df</i>₂ − 2)</dt><dd id="f-mean"></dd>
+        <dt>Upper 5% point <i>F</i>*</dt><dd id="f-star"></dd>
+      </dl>
+      <p class="bins-head">Use it for two variances when both hold:</p>
+      <ul class="bins">
+        <li><b>Normal</b>: both populations are normal</li>
+        <li><b>Independent</b>: two independent random samples</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="f-back" hidden>
+      <header class="dcard-top">
+        <h3 id="f-back-name" tabindex="-1">F, in depth</h3>
+        <span class="chip">Continuous</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq"><i>F</i> = (χ²<sub>1</sub>/<i>df</i>₁) / (χ²<sub>2</sub>/<i>df</i>₂)</p>
+        <p>χ²<sub>1</sub> and χ²<sub>2</sub> are independent chi-square values with <i>df</i>₁ and <i>df</i>₂ degrees of freedom, the numerator and the denominator degrees of freedom.</p>
+        <p class="eq">When σ₁ = σ₂: <i>F</i> = <i>s</i>₁²/<i>s</i>₂², <i>df</i>₁ = <i>n</i>₁ − 1, <i>df</i>₂ = <i>n</i>₂ − 1</p>
+        <p>σ₁ and σ₂ are the two population standard deviations, and <i>s</i>₁ and <i>s</i>₂ are the two sample standard deviations, from samples of sizes <i>n</i>₁ and <i>n</i>₂. The ratio <i>s</i>₁²/<i>s</i>₂² has this F distribution only when σ₁ = σ₂, that is, when H₀ is true, and both populations are normal. The mean of <i>F</i> is <i>df</i>₂/(<i>df</i>₂ − 2) when <i>df</i>₂ &gt; 2, and there is no mean when <i>df</i>₂ ≤ 2. The upper 5% point <i>F</i>* has 5% of the area to its right, the cutoff for a one-sided test at the 5% level. A two-sided 5% test compares <i>F</i> to the upper 2.5% point instead, or doubles the upper tail, as the example below does.</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The populations are not normal. The F test for two variances is very sensitive to this, even with large samples, unlike the t test for means.</li>
+          <li>The samples are not random, or not independent of each other.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>An <i>F</i> value is the ratio of two <a href="#chisquare">chi-square</a> values, each divided by its degrees of freedom. With <i>df</i>₁ = 1, <i>F</i> is the square of a <a href="#t">Student’s t</a> value with <i>df</i>₂ degrees of freedom. ANOVA, which compares several means, and the overall test of a multiple regression both use the F distribution.</p>
+        <p class="status" id="f-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>On a TI-84 Plus CE, press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>9:Fpdf(</b> and <b>0:Fcdf(</b>lower, upper, <i>df</i>₁, <i>df</i>₂). Press <kbd>STAT</kbd> and open TESTS for <b>E:2-SampFTest</b> and <b>H:ANOVA(</b>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>Two machines fill cereal boxes. A random sample of 16 boxes from machine A has <i>s</i>₁ = 4.2 grams, and an independent random sample of 21 boxes from machine B has <i>s</i>₂ = 2.8 grams. Each machine filled 2,000 boxes that day, and past records show both machines' fill weights are close to normal. Is there evidence that the two machines' standard deviations differ? Use a two-sided test of H₀: σ₁ = σ₂ against Hₐ: σ₁ ≠ σ₂, where σ₁ and σ₂ are the machines' true standard deviations.</p>
+        <p>The checks hold: two independent random samples, 16 and 21 are each at most 10% of 2,000, and the past records show normal populations.</p>
+        <p class="eq"><i>F</i> = 4.2²/2.8² = 17.64/7.84 = 2.25, <i>df</i>₁ = 15, <i>df</i>₂ = 20</p>
+        <p class="eq">P-value = 2 × P(<i>F</i> ≥ 2.25) ≈ 2 × 0.04574 ≈ 0.0915</p>
+        <p>With the larger variance on top, the two-sided P-value is twice the upper tail. On the calculator: 2 × Fcdf(2.25, 1E99, 15, 20) ≈ 0.0915. Or press <kbd>STAT</kbd>, open TESTS, and choose <b>E:2-SampFTest</b> with Stats input 4.2, 16, 2.8, 21, and σ1 ≠ σ2 for the same P-value. At the 0.05 level this is not enough evidence that the spreads differ. In the same way, <i>F</i> = 2.25 is below 2.573, the upper 2.5% point for <i>df</i> 15 and 20 that a two-sided 5% test uses. It is above the front's <i>F</i>* = 2.203, but that is the one-sided cutoff.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Extra. The Fall 2026 AP Statistics Course and Exam Description does not include the F distribution. It is a standard model in engineering statistics: see the F distribution entry, section 1.3.6.6.5, in the Gallery of Distributions (section 1.3.6.6) of the NIST/SEMATECH e-Handbook of Statistical Methods.</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq"><i>F</i> = (χ²<sub>1</sub>/<i>df</i>₁) / (χ²<sub>2</sub>/<i>df</i>₂), when σ₁ = σ₂, <i>F</i> = <i>s</i>₁²/<i>s</i>₂²</p>
+      <ul>
+        <li>χ²<sub>1</sub>, χ²<sub>2</sub>: independent chi-square values with <i>df</i>₁ and <i>df</i>₂ degrees of freedom</li>
+        <li>σ₁, σ₂: the population standard deviations</li>
+        <li><i>s</i>₁, <i>s</i>₂: the sample standard deviations, from samples of sizes <i>n</i>₁ and <i>n</i>₂</li>
+        <li><i>df</i>₁ = <i>n</i>₁ − 1, <i>df</i>₂ = <i>n</i>₂ − 1</li>
+        <li>mean <i>df</i>₂/(<i>df</i>₂ − 2) for <i>df</i>₂ &gt; 2</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>0:Fcdf(</b>lower, upper, <i>df</i>₁, <i>df</i>₂) gives the area between lower and upper.</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Extra</span>
+      <span class="foot-buttons" id="f-buttons"><button type="button" class="primary flip" id="f-flip" aria-controls="f-front f-back">Flip for more</button></span>
+    </footer>
+  </article>
+
   <article class="dcard" id="uniform" aria-labelledby="uniform-name">
     <div class="face front" id="uniform-front">
       <header class="dcard-top">
@@ -941,6 +1027,95 @@
     </footer>
   </article>
 
+  <article class="dcard" id="clt" aria-labelledby="clt-name">
+    <div class="face front" id="clt-front">
+      <header class="dcard-top">
+        <h2 id="clt-name" tabindex="-1">CLT</h2>
+        <span class="chip">Sampling</span>
+      </header>
+      <p class="dcard-tag">The central limit theorem, as <i>n</i> grows.</p>
+      <div class="dcard-art" id="clt-art"></div>
+      <div class="dcard-ctl" id="clt-ctl"></div>
+      <dl class="dcard-stats">
+        <dt>Mean μ<sub><span class="mv">x̄</span></sub> = μ</dt><dd id="clt-mean"></dd>
+        <dt>Standard deviation σ/√<i>n</i></dt><dd id="clt-sd"></dd>
+        <dt>Skewness of <span class="mv">x̄</span>, γ/√<i>n</i></dt><dd id="clt-skew"></dd>
+      </dl>
+      <p class="bins-head">Use the normal model when all three hold:</p>
+      <ul class="bins">
+        <li><b>Random</b>: a random sample</li>
+        <li><b>10%</b>: <i>n</i> ≤ 0.1<i>N</i> without replacement</li>
+        <li><b>Large</b>: <i>n</i> ≥ 30, or a normal population</li>
+      </ul>
+    </div>
+
+    <div class="face back" id="clt-back" hidden>
+      <header class="dcard-top">
+        <h3 id="clt-back-name" tabindex="-1">CLT, in depth</h3>
+        <span class="chip">Sampling</span>
+      </header>
+
+      <section>
+        <h4>Formula</h4>
+        <p class="eq">μ<sub><span class="mv">x̄</span></sub> = μ, σ<sub><span class="mv">x̄</span></sub> = σ/√<i>n</i>, skewness of <span class="mv">x̄</span> = γ/√<i>n</i></p>
+        <p>The central limit theorem (CLT) is what this card shows: start from a population that is not normal, and <span class="mv">x̄</span> turns normal as <i>n</i> grows. At <i>n</i> = 1 the bars are the population itself.</p>
+        <p><span class="mv">x̄</span> is the mean of a random sample of <i>n</i> values from a population with mean μ, standard deviation σ, and skewness γ (gamma). Skewness measures how lopsided a shape is: 0 for a symmetric shape, positive when the long tail is on the right. <i>N</i> is the population size.</p>
+        <p>The three populations sit on the whole numbers 0 to 10. The skewed one puts 30%, 22%, 16%, 11%, 8%, 5%, 3%, 2%, 1%, 1%, and 1% on 0 through 10. The flat one puts 1/11 on each value, and the two-peaked one puts 5%, 15%, 20%, 8%, 2%, 0%, 2%, 8%, 20%, 15%, and 5%.</p>
+        <p>The bars are exact, not simulated. The chance of each possible sum of <i>n</i> values comes from combining the population with itself <i>n</i> times, and <span class="mv">x̄</span> is the sum ÷ <i>n</i>. Each bar's height is its chance ÷ the spacing 1/<i>n</i>, so the bars and the dashed normal curve share one scale.</p>
+        <p>The AP Statistics Course and Exam Description (2.12.A.4) states that the sampling distribution of a sample mean can be approximated by a normal distribution, and adds: “The larger the sample is, the better the approximation will be.”</p>
+      </section>
+
+      <section>
+        <h4>Breaks when</h4>
+        <ul>
+          <li>The sample is not random, or the values are not independent.</li>
+          <li><i>n</i> is small and the population is far from normal. The Course and Exam Description uses <i>n</i> ≥ 30, and says an extremely skewed population may need a sample much larger than 30 (4.1.B.3).</li>
+          <li>You sample more than 10% of the population without replacement. Then σ/√<i>n</i> overstates the spread.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h4>Family</h4>
+        <p>The central limit theorem is why <a href="#xbar">the <span class="mv">x̄</span> card</a> can draw a normal curve. <a href="#phat"><span class="mv">p̂</span></a> is <span class="mv">x̄</span> for data that are all 0s and 1s, so it turns normal the same way. The shape it turns into is <a href="#normal">the normal curve</a>.</p>
+        <p class="status" id="clt-family"></p>
+      </section>
+
+      <section>
+        <h4>Calculator</h4>
+        <p>Once the conditions hold, on a TI-84 Plus CE press <kbd>2nd</kbd> <kbd>VARS</kbd> for <b>2:normalcdf(</b>lower, upper, μ, σ/√<i>n</i>) to find a chance about <span class="mv">x̄</span>.</p>
+      </section>
+
+      <section>
+        <h4>Worked example</h4>
+        <p>At a high school of 1,500 students, the number of books a student read over the summer follows the card's skewed population, with mean μ = 2.03 books and standard deviation σ ≈ 2.1838 books, skewed right. You take a random sample of 40 students. What is the chance their mean is 2.5 books or more?</p>
+        <p>The checks hold: a random sample, 40 is at most 10% of 1,500, and <i>n</i> = 40 ≥ 30 with a population that is skewed but not extremely so.</p>
+        <p class="eq">σ<sub><span class="mv">x̄</span></sub> = 2.1838/√40 ≈ 0.3453, <i>z</i> = (2.5 − 2.03)/0.3453 ≈ 1.36</p>
+        <p>On the calculator: normalcdf(2.5, 1E99, 2.03, 0.3453) ≈ 0.0867. The card's bars for this population at <i>n</i> = 40 give about 0.0967. They treat the 40 students as independent draws, which is very close to the truth when 40 is under 3% of 1,500. Nearly all of the gap is the bar at exactly 2.5, which holds 0.0109. Leave it out and the bars give P(<span class="mv">x̄</span> &gt; 2.5) ≈ 0.0859.</p>
+      </section>
+
+      <section>
+        <h4>Rarity</h4>
+        <p class="small">Common. The central limit theorem is Topic 2.12, Sampling Distributions and the Central Limit Theorem, in Unit 2 of AP Statistics, Probability, Random Variables, and Probability Distributions, which is 15–25% of the exam's multiple-choice section (College Board, AP Statistics Course and Exam Description and Course at a Glance, effective Fall 2026).</p>
+      </section>
+    </div>
+
+    <div class="print-back">
+      <p class="eq">μ<sub><span class="mv">x̄</span></sub> = μ, σ<sub><span class="mv">x̄</span></sub> = σ/√<i>n</i>, skewness of <span class="mv">x̄</span> = γ/√<i>n</i></p>
+      <ul>
+        <li><span class="mv">x̄</span>: the mean of a random sample of <i>n</i> values</li>
+        <li>μ, σ, γ: the population mean, standard deviation, and skewness</li>
+        <li>μ<sub><span class="mv">x̄</span></sub>, σ<sub><span class="mv">x̄</span></sub>: the mean and standard deviation of <span class="mv">x̄</span></li>
+        <li>With a large enough <i>n</i>, <span class="mv">x̄</span> is close to normal even when the population is not</li>
+      </ul>
+      <p><b>TI-84 Plus CE:</b> <kbd>2nd</kbd> <kbd>VARS</kbd>, <b>2:normalcdf(</b>lower, upper, μ, σ/√<i>n</i>).</p>
+    </div>
+
+    <footer class="dcard-foot">
+      <span class="chip rare">Rarity: Common</span>
+      <span class="foot-buttons" id="clt-buttons"><button type="button" class="primary flip" id="clt-flip" aria-controls="clt-front clt-back">Flip for more</button></span>
+    </footer>
+  </article>
+
   <article class="dcard" id="phat" aria-labelledby="phat-name">
     <div class="face front" id="phat-front">
       <header class="dcard-top">
@@ -1069,7 +1244,7 @@
 
       <section>
         <h4>Family</h4>
-        <p>The central limit theorem: with a large enough sample, <span class="mv">x̄</span> is close to <a href="#normal">normal</a> even when the population is not. AP Statistics uses <i>n</i> ≥ 30 as large enough, though an extremely skewed population can need a much larger <i>n</i>. The dashed curve on the front is a normal population with the same μ and σ, drawn to compare the spreads.</p>
+        <p><a href="#clt">The central limit theorem</a>: with a large enough sample, <span class="mv">x̄</span> is close to <a href="#normal">normal</a> even when the population is not. AP Statistics uses <i>n</i> ≥ 30 as large enough, though an extremely skewed population can need a much larger <i>n</i>. The dashed curve on the front is a normal population with the same μ and σ, drawn to compare the spreads.</p>
         <p class="status" id="xbar-family"></p>
       </section>
 
@@ -1388,7 +1563,7 @@
       <h2 class="marg"><span class="no">IV.</span> More</h2>
       <div class="col">
         <details class="more"><summary>About the numbers</summary>
-<p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. The Poisson bars and the gamma areas come from the Poisson formula, added up term by term, and the lognormal areas from the normal ones, by way of ln <i>x</i>. <i>t</i>*, <i>z</i>*, and the chi-square critical value are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card and a normal population on the <span class="mv">x̄</span> card.</p>
+<p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. The Poisson bars and the gamma areas come from the Poisson formula, added up term by term, and the lognormal areas from the normal ones, by way of ln <i>x</i>. The central limit theorem bars are exact, found by combining the population with itself <i>n</i> times, with no simulation. F areas come from a standard continued-fraction formula. <i>t</i>*, <i>z</i>*, the chi-square critical value, and <i>F</i>* are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card, a normal population on the <span class="mv">x̄</span> card, and the normal curve with mean μ and standard deviation σ/√<i>n</i> on the CLT card.</p>
         </details>
       </div>
     </section>

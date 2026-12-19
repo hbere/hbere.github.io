@@ -1,0 +1,23 @@
+/* Inference cards: the distribution deck's cards (distributions.css), with number boxes in place of sliders, since a
+   procedure starts from summary statistics you type in. */
+.seg { display: flex; margin: 2px 0; }
+.nbgrid .seg { grid-column: span 2; align-self: end; }
+.nbgrid .wide { grid-column: span 2; }
+.seg button { flex: 1; margin: 0; border-radius: 0; }
+.seg button:first-child { border-radius: 7px 0 0 7px; }
+.seg button:last-child { border-radius: 0 7px 7px 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.nbgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px; margin: 2px 0 4px; }
+.dcard-stats { margin: 6px 0 4px; }
+.nb { display: grid; gap: 2px; font-size: 0.85rem; align-content: end; }
+.nb[hidden], .nbtable [hidden] { display: none; }
+.nb .numbox, .nb select, .nbtable .numbox { width: 100%; box-sizing: border-box; font: inherit; font-weight: 600; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--ctl-line, var(--line)); background: var(--bg); color: var(--fg); font-variant-numeric: tabular-nums; min-height: 32px; }
+.nbtable { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 2px 0 4px; }
+.nbtable th { text-align: left; font-weight: 600; padding: 0 4px; white-space: nowrap; }
+.nbtable td { padding: 2px 3px; vertical-align: top; }
+.nbtable .exp { display: block; font-size: 0.7rem; color: var(--muted); overflow-wrap: anywhere; }
+.nbtable .exp.low { color: var(--c2-text); font-weight: 700; }
+/* The Hₐ choices ("p₁ ≠ p₂") need every pixel of a quarter-width cell on wider fonts. */
+.nb select { padding-left: 4px; padding-right: 0; }
+@media (pointer: coarse) { .nb .numbox, .nb select, .nbtable .numbox { min-height: 44px; } }
+.dcard-ctl p.small { margin: 2px 0 0; }
