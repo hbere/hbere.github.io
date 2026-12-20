@@ -36,7 +36,7 @@
       <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
       <h1>Confidence interval and significance test <em>flashcards</em></h1>
       <p class="lede">Each card covers one parameter: the significance test on the front, the confidence interval too on five of the cards, and the full write-up on the back. For the distributions behind them, see the <a href="/tutoring/resources/probability-distribution-flashcards/">probability distribution flashcards</a>.</p>
-      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
+      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
     </div>
   </header>
 
@@ -47,8 +47,24 @@
         <p>A confidence interval estimates a population value, and a significance test asks whether the data give convincing evidence against a claimed value. A complete answer names the parameter and hypotheses, names the procedure, checks the conditions, works out the statistic and P-value, and states a conclusion in context linked to the P-value.</p>
       </div>
     </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">II.</span> Which card do I need?</h2>
+      <div class="col">
+        <p>Start with the kind of data and how many groups, then go to that card.</p>
+        <ul class="qs">
+          <li>One group, a yes-or-no outcome: <a href="#prop1">One proportion</a>.</li>
+          <li>Two separate groups, from two independent random samples or the two treatments of a randomized experiment, a yes-or-no outcome, and you compare their proportions: <a href="#prop2">Two proportions</a>.</li>
+          <li>One group, a measured number: <a href="#mean1">One mean</a>. Paired data, such as before and after on the same people, go here too, using the difference within each pair.</li>
+          <li>Two separate groups, from two independent random samples or the two treatments of a randomized experiment, a measured number, and you compare their means: <a href="#mean2">Two means</a>.</li>
+          <li>Three or more groups, a measured number, and you compare their means: <a href="#anova">One-way ANOVA</a>.</li>
+          <li>Counts in the categories of one variable, against claimed proportions: <a href="#gof">Goodness of fit</a>.</li>
+          <li>Counts in a table of two categorical variables, from one sample classified two ways (independence), or from separate samples or treatments (homogeneity): <a href="#chi2way">Two-way tables</a>.</li>
+          <li>Two measured variables on each individual, and you ask about the slope of the straight line that links them: <a href="#slope-t">Slope of a line</a>.</li>
+        </ul>
+      </div>
+    </section>
     <section class="band wide">
-      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <h2 class="marg"><span class="no">III.</span> Try it</h2>
       <div class="col">
         <p class="start"><b>Start here:</b> On the One proportion card, switch between <b>Test</b> and <b>Interval</b> and type a new number of successes.</p>
         <div class="app dist">
@@ -833,7 +849,7 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
+      <h2 class="marg"><span class="no">IV.</span> Questions to try</h2>
       <div class="col">
 <ul class="qs">
       <li>One proportion: keep <span class="mv">p̂</span> at 0.58 with a smaller sample, such as 29 successes out of 50. Does the test still give convincing evidence?</li>
@@ -841,11 +857,11 @@
       <li>Two means: compare the card’s <i>df</i> with the smaller of <i>n</i>₁ − 1 and <i>n</i>₂ − 1.</li>
       <li>Two-way tables: make one count small. When does an expected count fall to 5 or below?</li>
     </ul>
-        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
+        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> More</h2>
+      <h2 class="marg"><span class="no">V.</span> More</h2>
       <div class="col">
         <details class="more"><summary>About the numbers</summary>
 <p>Each card works from the summary statistics you type in. Normal areas use a standard approximation that is accurate to about seven significant digits. The chi-square and F areas come from the same formulas as the distribution cards. The t areas come from the incomplete beta function that the F areas use, which also works for the Welch <i>df</i>, usually not a whole number. Critical values are found by halving a range again and again until its area matches.</p>
@@ -853,10 +869,10 @@
       </div>
     </section>
     <section class="band" id="help">
-      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
       <div class="col">
         <p>Stuck on which test or interval a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
-        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
         <p class="callus">Or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>.</p>
         <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
       </div>

@@ -35,7 +35,7 @@
       <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/" class="home">Tutoring</a> <em aria-hidden="true">&middot;</em> <a href="/tutoring/resources/" class="home">Resources</a></nav>
       <h1>Probability distribution <em>flashcards</em></h1>
       <p class="lede">Each card is one distribution: its shape and numbers on the front, and the details on the back. For tests and intervals, see the <a href="/tutoring/resources/confidence-interval-significance-test-flashcards/">confidence interval and significance test flashcards</a>.</p>
-      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
+      <p class="byline">By Hal Beresford, who studied math at Carleton College and was a statistics teaching assistant at Duke University. Questions? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email me</a><!--/email_off--> or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>. <a href="/tutoring/">About tutoring &rarr;</a></p>
     </div>
   </header>
 
@@ -46,8 +46,27 @@
         <p>A distribution lists every value a random quantity can take and how likely each one is. A sampling distribution does the same for a statistic, such as the sample proportion <span class="mv">p̂</span> or the sample mean <span class="mv">x̄</span>, over every sample you could draw. Each card's picture is drawn live from the sliders under it.</p>
       </div>
     </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">II.</span> Which card do I need?</h2>
+      <div class="col">
+        <p>Start with what the problem counts or measures, then go to that card.</p>
+        <ul class="qs">
+          <li>You count successes in a fixed number of independent tries, each with the same chance of success: <a href="#binomial">Binomial</a>.</li>
+          <li>You count the tries up to and including the first success: <a href="#geometric">Geometric</a>.</li>
+          <li>You count events in a fixed stretch of time or space, at a steady average rate: <a href="#poisson">Poisson</a>.</li>
+          <li>You measure the wait until the next such event: <a href="#exponential">Exponential</a>. For the wait until a later event, such as the 3rd: <a href="#gamma">Gamma</a>.</li>
+          <li>Every value in a range is equally likely, such as a wait of anywhere from 0 to 10 minutes: <a href="#uniform">Uniform</a>.</li>
+          <li>The problem says a measurement is normal, or gives you a bell-shaped measurement with its mean and standard deviation: <a href="#normal">Normal</a>.</li>
+          <li>A positive measurement is skewed right, and its logarithm is bell-shaped: <a href="#lognormal">Lognormal</a>.</li>
+          <li>You need the chance for one sample’s proportion: <a href="#phat">Sample proportion</a>. For one sample’s mean: <a href="#xbar">Sample mean</a>, and the <a href="#clt">Central limit theorem (CLT)</a> card says when a large sample makes it close to normal.</li>
+          <li>You compare two separate groups: <a href="#phat-diff">Difference of proportions</a> or <a href="#xbar-diff">Difference of means</a>. For paired data, such as before and after on the same people, use <a href="#xbar">Sample mean</a> on the difference within each pair.</li>
+          <li>You need the chance for the slope of a line fit to sample data: <a href="#slope">Sample slope</a>.</li>
+          <li>You need a critical value or P-value for a test statistic: <a href="#normal">Normal</a> (z) for proportions, <a href="#t">Student’s t</a> for means and slopes, <a href="#chisquare">Chi-square</a> for counts in a two-way table or for goodness of fit, and <a href="#f">F</a> for comparing two variances or for ANOVA. To pick the test itself, see the <a href="/tutoring/resources/confidence-interval-significance-test-flashcards/">confidence interval and significance test flashcards</a>.</li>
+        </ul>
+      </div>
+    </section>
     <section class="band wide">
-      <h2 class="marg"><span class="no">II.</span> Try it</h2>
+      <h2 class="marg"><span class="no">III.</span> Try it</h2>
       <div class="col">
         <p class="start"><b>Start here:</b> On the Binomial card, move the <b>Number of trials n</b> slider up and watch the bars take the shape of a bell.</p>
         <div class="app dist">
@@ -1545,7 +1564,7 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">III.</span> Questions to try</h2>
+      <h2 class="marg"><span class="no">IV.</span> Questions to try</h2>
       <div class="col">
 <ul class="qs">
       <li>Binomial: set <i>n</i> = 10 and <i>p</i> = 0.7. Which bar is tallest, and is it the mean?</li>
@@ -1556,11 +1575,11 @@
       <li><span class="mv">p̂</span>: set <i>p</i> = 0.05. How large must <i>n</i> be before Large Counts holds?</li>
       <li><span class="mv">x̄</span>: take <i>n</i> from 10 to 40. What happens to the standard deviation?</li>
     </ul>
-        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
+        <p class="ask">Stuck on one of these? <!--email_off--><a href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email me the question</a><!--/email_off--> or <a href="tel:+16264600314">call or text (626)&nbsp;460-0314</a>.</p>
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> More</h2>
+      <h2 class="marg"><span class="no">V.</span> More</h2>
       <div class="col">
         <details class="more"><summary>About the numbers</summary>
 <p>Each bar is worked out exactly from the formula on the back of its card. The binomial's dashed line marks the mean <i>np</i>. The <span class="mv">p̂</span> bars are drawn as heights per unit of <span class="mv">p̂</span>, so their total area is 1, the same as the curve over them. Each curve is drawn from its formula at 700 points along the axis. Normal areas use a standard approximation that is accurate to about seven decimal places. The t areas come from an exact formula for whole-number degrees of freedom, and the chi-square areas from a sum that runs until its terms are too small to matter. The Poisson bars and the gamma areas come from the Poisson formula, added up term by term, and the lognormal areas from the normal ones, by way of ln <i>x</i>. The central limit theorem bars are exact, found by combining the population with itself <i>n</i> times, with no simulation. F areas come from a standard continued-fraction formula. <i>t</i>*, <i>z</i>*, the chi-square critical value, and <i>F</i>* are found by halving a range again and again until its area matches. The dashed curves are there to compare: the standard normal on the t card, a normal population on the <span class="mv">x̄</span> card, and the normal curve with mean μ and standard deviation σ/√<i>n</i> on the CLT card.</p>
@@ -1568,10 +1587,10 @@
       </div>
     </section>
     <section class="band" id="help">
-      <h2 class="marg"><span class="no">V.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
       <div class="col">
         <p>Stuck on which distribution a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
-        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+        <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=How%20did%20you%20find%20me%3F%20">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
         <p class="callus">Or call or text <a href="tel:+16264600314">(626)&nbsp;460-0314</a>.</p>
         <p style="margin-top:1rem">Visit the <a href="/tutoring/">tutoring page</a> for more about tutoring and the <a href="/tutoring/resources/">resources page</a> for additional free materials.</p>
       </div>
