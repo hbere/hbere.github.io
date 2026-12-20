@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Test AI before you trust it: a case study · Hal Beresford</title>
+<meta name="description" content="How I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number is from my own records." />
+<link rel="canonical" href="https://halberesford.com/forecasting/ai-evaluation-case-study/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Test AI before you trust it: a case study · Hal Beresford" />
+<meta property="og:description" content="How I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number is from my own records." />
+<meta property="og:url" content="https://halberesford.com/forecasting/ai-evaluation-case-study/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/forecasting/og.png?v=5" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Forecasts for your business, scored against what actually happened — Hal Beresford. Set over a faint field of isobar contours." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="/site.css?v=10" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> &middot; <a href="/forecasting/" class="home">Forecasting</a></nav>
+      <h1>Test AI <em>before you trust it</em></h1>
+      <p class="lede">A case study from my own forecasting system: how I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number below is from my own records.</p>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> The question</h2>
+      <div class="col">
+        <p>One way an AI pilot can stall: nobody can show that the model is accurate enough, cheap enough, and under control.</p>
+        <p>My forecasting system trades on a prediction market, an exchange that lists contracts on outcomes such as a city&rsquo;s daily high temperature. It reads the forecast discussions the National Weather Service publishes several times a day, the notes in which forecasters explain their thinking. In September 2026 I tested two AI models on them: Anthropic&rsquo;s general-purpose Claude Haiku 4.5, and a specialized model from a smaller vendor that cost about one twenty-fifth as much to run, by my estimate from token counts. The question was not whether AI works. It was which jobs each model could be trusted with.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">II.</span> What I found</h2>
+      <div class="col">
+        <p>Both models were graded on the same 300 archived discussions from one summer, with the same definitions and the same scorer. The confidence cutoffs were fixed before I looked at any results, and every answer was scored against what actually happened.</p>
+        <ul>
+          <li><b>Reading the text: a tie.</b> Does the forecaster expect a city&rsquo;s temperature to come in above, below, or near its monthly average? On the 200 city-level calls where both models gave a confident answer, the specialized model was right 72.5% of the time and Haiku 69.0%. That gap is within the noise (about one standard error), so at one twenty-fifth of the cost the tie favors the cheaper model.</li>
+          <li><b>Knowing when it doesn&rsquo;t know: a useful result.</b> The specialized model&rsquo;s confidence meant something. It was right 50% of the time at its lowest confidence and 81% at its highest. On the 200 calls it was confident about, Haiku was right 69% of the time. On the 239 where it held back, Haiku was right 49% of the time. So the cheap model works as a filter for which of Haiku&rsquo;s answers to trust. This is one summer of data, several calls can come from one discussion, and I have not repeated the test.</li>
+          <li><b>Forecasting a number: a clear failure.</b> Asked for the chance of each possible temperature range on 570 city-days, the specialized model scored 2.33 on log-loss, a measure that punishes confident wrong answers, where lower is better. The prediction market&rsquo;s own probabilities scored 1.05. It was also overconfident: when it said about 80%, it was right 34% of the time.</li>
+        </ul>
+        <p>The rule that came out of it: use this cheap model to read text and to flag which answers to trust, and never to forecast a number. For any AI pilot, the useful question is which task, measured against what, and at what cost.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> Check the work</h2>
+      <div class="col">
+        <p>Before I quote any trading result, a script re-scores the trades it can match to a settlement and compares them with the exchange&rsquo;s own settlement ledger. If any line disagrees, it stops with an error and I do not quote the number. It also reports how many trades it could not match.</p>
+        <p>The same discipline applies to AI in finance. A model can draft the variance commentary, but every figure in it should trace back to the source system before anyone reads it.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> AI coding agents, with guardrails</h2>
+      <div class="col">
+        <p>I built the system alone, working with AI coding agents. What keeps that safe:</p>
+        <ul>
+          <li><b>Written rules.</b> 75 of them, each written after a mistake that cost something. Agents are instructed to read them at the start of every task.</li>
+          <li><b>Automatic refusals.</b> A check blocks commands known to have caused damage before.</li>
+          <li><b>A second reviewer.</b> Any change to the code that places orders, to the server&rsquo;s timer files, or to the deploy script is reviewed by a separate agent that did not write it. The commit is refused without a recorded pass.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> The failure that made no noise</h2>
+      <div class="col">
+        <p>When the clocks went back on November 1, 2026, six of my automated processes stopped acting for 17 days. Nothing crashed and nothing alerted. A date check written in standard time refused 58 of the 60 daily temperature markets after the switch.</p>
+        <p>I found it by asking why one process had no record of ever acting. A process that can&rsquo;t see its inputs looks the same as one with nothing to do. The fix was small. The lasting change was an alarm: a process that refuses more than one in five of its inputs for a structural reason now raises one within a day. Run on the old records, it fired on all four processes it covers, at 92% to 94% refusals. One limit: an AI agent wrote the alarm, and it was not independently reviewed before I measured it.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="marg"><span class="no">VI.</span> What I can do for you</h2>
+      <div class="col">
+        <p>I did this on my own forecasting system, and I can do the same with your records. I also bring a background in finance at a global consumer-products company.</p>
+        <ul>
+          <li>Build a test set from your own records, and compare models on accuracy and cost.</li>
+          <li>Find the jobs a model can be trusted with, and the ones it can&rsquo;t.</li>
+          <li>Add checks that tie every AI-produced number back to the system of record.</li>
+          <li>Set up guardrails for teams using AI coding agents.</li>
+        </ul>
+        <div class="contact">
+          <!--email_off--><a href="mailto:hello@halberesford.com">hello@halberesford.com</a><!--/email_off-->
+          <a href="https://www.linkedin.com/in/halberesford">linkedin.com/in/halberesford</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      Built and operated solo. Views here are my own and not those of any employer.<br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/forecasting/">Forecasting</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
