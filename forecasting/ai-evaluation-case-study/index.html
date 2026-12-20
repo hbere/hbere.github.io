@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Test AI before you trust it: a case study · Hal Beresford</title>
+<title>Choosing an AI model on accuracy and cost: a case study · Hal Beresford</title>
 <meta name="description" content="How I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number is from my own records." />
 <link rel="canonical" href="https://halberesford.com/forecasting/ai-evaluation-case-study/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Test AI before you trust it: a case study · Hal Beresford" />
+<meta property="og:title" content="Same accuracy at one twenty-fifth the cost: choosing an AI model · Hal Beresford" />
 <meta property="og:description" content="How I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number is from my own records." />
 <meta property="og:url" content="https://halberesford.com/forecasting/ai-evaluation-case-study/" />
 <meta property="og:site_name" content="Hal Beresford" />
@@ -30,7 +30,7 @@
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="hero-in">
       <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> &middot; <a href="/forecasting/" class="home">Forecasting</a></nav>
-      <h1>Test AI <em>before you trust it</em></h1>
+      <h1>Same accuracy at <em>one twenty-fifth the cost</em></h1>
       <p class="lede">A case study from my own forecasting system: how I decide which jobs to give an AI model, how I check its work, and how I keep AI coding agents from breaking a live system. Every number below is from my own records.</p>
     </div>
   </header>
@@ -49,8 +49,8 @@
       <div class="col">
         <p>Both models were graded on the same 300 archived discussions from one summer, with the same definitions and the same scorer. The confidence cutoffs were fixed before I looked at any results, and every answer was scored against what actually happened.</p>
         <ul>
-          <li><b>Reading the text: a tie.</b> Does the forecaster expect a city&rsquo;s temperature to come in above, below, or near its monthly average? On the 200 city-level calls where both models gave a confident answer, the specialized model was right 72.5% of the time and Haiku 69.0%. That gap is within the noise (about one standard error), so at one twenty-fifth of the cost the tie favors the less expensive model.</li>
-          <li><b>Knowing when it doesn&rsquo;t know: a useful result.</b> The specialized model&rsquo;s confidence meant something. It was right 50% of the time at its lowest confidence and 81% at its highest. On the 200 calls it was confident about, Haiku was right 69% of the time. On the 239 where it held back, Haiku was right 49% of the time. So the less expensive model works as a filter for which of Haiku&rsquo;s answers to trust. This is one summer of data, several calls can come from one discussion, and I have not repeated the test.</li>
+          <li><b>Reading the text: a tie.</b> Does the forecaster expect a city&rsquo;s temperature to come in above, below, or near its monthly average? On the 200 city-level calls where both models gave a confident answer, the specialized model and Haiku were each right 69.0% of the time. At one twenty-fifth of the cost, the tie favors the less expensive model.</li>
+          <li><b>Knowing when it doesn&rsquo;t know: a useful result.</b> The specialized model&rsquo;s confidence meant something. It was right 50% of the time at its lowest confidence and 81% at its highest. On the 200 calls it was confident about, Haiku was right 69% of the time. On the 239 where it held back, Haiku was right 48% of the time. So the less expensive model works as a filter for which of Haiku&rsquo;s answers to trust. This is one summer of data, several calls can come from one discussion, and I have not repeated the test.</li>
           <li><b>Forecasting a number: a clear failure.</b> Asked for the chance of each possible temperature range on 570 city-days, the specialized model scored 2.33 on log-loss, a measure that punishes confident wrong answers, where lower is better. The prediction market&rsquo;s own probabilities scored 1.05. It was also overconfident: when it said about 80%, it was right 34% of the time.</li>
         </ul>
         <p>The rule that came out of it: use this less expensive model to read text and to flag which answers to trust, and never to forecast a number. For any AI pilot, the useful question is which task, measured against what, and at what cost.</p>
