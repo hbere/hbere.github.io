@@ -39,7 +39,7 @@
     <section class="band">
       <h2 class="marg"><span class="no">I.</span> The question</h2>
       <div class="col">
-        <p>One way an AI pilot can stall: nobody can show that the model is accurate enough, cheap enough, and under control.</p>
+        <p>One way an AI pilot can stall: nobody can show that the model is accurate enough, affordable, and under control.</p>
         <p>My forecasting system trades on a prediction market, an exchange that lists contracts on outcomes such as a city&rsquo;s daily high temperature. It reads the forecast discussions the National Weather Service publishes several times a day, the notes in which forecasters explain their thinking. In September 2026 I tested two AI models on them: Anthropic&rsquo;s general-purpose Claude Haiku 4.5, and a specialized model from a smaller vendor that cost about one twenty-fifth as much to run, by my estimate from token counts. The question was not whether AI works. It was which jobs each model could be trusted with.</p>
       </div>
     </section>
@@ -49,11 +49,11 @@
       <div class="col">
         <p>Both models were graded on the same 300 archived discussions from one summer, with the same definitions and the same scorer. The confidence cutoffs were fixed before I looked at any results, and every answer was scored against what actually happened.</p>
         <ul>
-          <li><b>Reading the text: a tie.</b> Does the forecaster expect a city&rsquo;s temperature to come in above, below, or near its monthly average? On the 200 city-level calls where both models gave a confident answer, the specialized model was right 72.5% of the time and Haiku 69.0%. That gap is within the noise (about one standard error), so at one twenty-fifth of the cost the tie favors the cheaper model.</li>
-          <li><b>Knowing when it doesn&rsquo;t know: a useful result.</b> The specialized model&rsquo;s confidence meant something. It was right 50% of the time at its lowest confidence and 81% at its highest. On the 200 calls it was confident about, Haiku was right 69% of the time. On the 239 where it held back, Haiku was right 49% of the time. So the cheap model works as a filter for which of Haiku&rsquo;s answers to trust. This is one summer of data, several calls can come from one discussion, and I have not repeated the test.</li>
+          <li><b>Reading the text: a tie.</b> Does the forecaster expect a city&rsquo;s temperature to come in above, below, or near its monthly average? On the 200 city-level calls where both models gave a confident answer, the specialized model was right 72.5% of the time and Haiku 69.0%. That gap is within the noise (about one standard error), so at one twenty-fifth of the cost the tie favors the less expensive model.</li>
+          <li><b>Knowing when it doesn&rsquo;t know: a useful result.</b> The specialized model&rsquo;s confidence meant something. It was right 50% of the time at its lowest confidence and 81% at its highest. On the 200 calls it was confident about, Haiku was right 69% of the time. On the 239 where it held back, Haiku was right 49% of the time. So the less expensive model works as a filter for which of Haiku&rsquo;s answers to trust. This is one summer of data, several calls can come from one discussion, and I have not repeated the test.</li>
           <li><b>Forecasting a number: a clear failure.</b> Asked for the chance of each possible temperature range on 570 city-days, the specialized model scored 2.33 on log-loss, a measure that punishes confident wrong answers, where lower is better. The prediction market&rsquo;s own probabilities scored 1.05. It was also overconfident: when it said about 80%, it was right 34% of the time.</li>
         </ul>
-        <p>The rule that came out of it: use this cheap model to read text and to flag which answers to trust, and never to forecast a number. For any AI pilot, the useful question is which task, measured against what, and at what cost.</p>
+        <p>The rule that came out of it: use this less expensive model to read text and to flag which answers to trust, and never to forecast a number. For any AI pilot, the useful question is which task, measured against what, and at what cost.</p>
       </div>
     </section>
 
