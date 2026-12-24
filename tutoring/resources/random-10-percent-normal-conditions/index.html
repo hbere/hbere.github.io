@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>When can you use a normal model? · Hal Beresford</title>
-<meta name="description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
+<title>Large Counts vs. the 10% condition · Hal Beresford</title>
+<meta name="description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal (Large Counts for p̂). What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="When can you use a normal model? · Hal Beresford" />
-<meta property="og:description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal. What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
+<meta property="og:title" content="Large Counts vs. the 10% condition · Hal Beresford" />
+<meta property="og:description" content="Before you use normalcdf on p̂ or x̄, check Random, 10%, and Normal (Large Counts for p̂). What each condition protects, which cutoffs are rules of thumb, and practice problems with answers." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/random-10-percent-normal-conditions/" />
 <meta property="og:site_name" content="Hal Beresford" />
 <meta property="og:image" content="https://halberesford.com/tutoring/og.png?v=2" />
@@ -81,7 +81,19 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">III.</span> The formulas they protect</h2>
+      <h2 class="marg"><span class="no">III.</span> Large Counts vs. the 10% condition</h2>
+      <div class="col">
+        <p>The 10% condition compares the sample size to the population size: <b>n ≤ 0.10N</b>. It keeps the SD formula accurate when you sample without replacement.</p>
+        <p>Large Counts checks the expected numbers of successes and failures: <b>np ≥ 10</b> and <b>n(1 − p) ≥ 10</b>. When both hold, the sampling distribution of <span class="mv">p̂</span> is approximately normal. The cutoff of 10 is a rule of thumb.</p>
+        <p>A sample can pass one and fail the other. Say 40% of a population are successes, so p = 0.4, and you sample without replacement:</p>
+        <ul class="qs">
+          <li><b>20 people from 5,000</b> passes the 10% condition, because 20 is less than 500. It fails Large Counts, because np = 8.</li>
+          <li><b>80 people from 500</b> passes Large Counts, because np = 32 and n(1 − p) = 48. It fails the 10% condition, because 80 is more than 50.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> The formulas they protect</h2>
       <div class="col">
         <ul class="qs">
     <li><b>Sample proportion:</b> mean of <span class="mv">p̂</span> = p, and SD of <span class="mv">p̂</span> = <span class="nw">√(p(1 − p)/n)</span>.</li>
@@ -92,7 +104,7 @@
       </div>
     </section>
     <section class="band">
-      <h2 class="marg"><span class="no">IV.</span> Practice</h2>
+      <h2 class="marg"><span class="no">V.</span> Practice</h2>
       <div class="col">
         <div class="practice">
     <div class="prob" id="practice-1">
@@ -137,7 +149,7 @@
       </div>
     </section>
     <section class="band wide">
-      <h2 class="marg"><span class="no">V.</span> More</h2>
+      <h2 class="marg"><span class="no">VI.</span> More</h2>
       <div class="col">
         <details class="more"><summary>The sampling distribution of x̄ and the CLT</summary>
 <div class="workspace cfig app">
@@ -203,7 +215,7 @@
       </div>
     </section>
     <section class="band" id="help">
-      <h2 class="marg"><span class="no">VI.</span> Want help?</h2>
+      <h2 class="marg"><span class="no">VII.</span> Want help?</h2>
       <div class="col">
         <p>Not sure which conditions a problem needs? Send me the problem. I tutor math from pre-algebra through calculus, statistics, and test prep, online worldwide and in Pasadena.</p>
         <!--email_off--><a class="cta" href="mailto:tutoring@halberesford.com?subject=Tutoring%20inquiry&amp;body=I%20found%20you%20through%3A%20">Email tutoring@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->

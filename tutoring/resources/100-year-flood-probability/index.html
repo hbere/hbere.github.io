@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>What a 100-year flood really means · Hal Beresford</title>
+<title>100-year flood: meaning and probability · Hal Beresford</title>
 <meta name="description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the yearly chance and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
 <link rel="canonical" href="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="What a 100-year flood really means · Hal Beresford" />
+<meta property="og:title" content="100-year flood: meaning and probability · Hal Beresford" />
 <meta property="og:description" content="A 100-year flood has a 1 in 100 chance in any one year, not one per century. Set the yearly chance and the number of years, and see the chance of at least one: about 26% over a 30-year mortgage." />
 <meta property="og:url" content="https://halberesford.com/tutoring/resources/100-year-flood-probability/" />
 <meta property="og:site_name" content="Hal Beresford" />
@@ -55,6 +55,7 @@
         <p class="formula">P(at least one flood in n years) = 1 &minus; (1 &minus; 1/T)<sup>n</sup></p>
         <p>Engineers call n the <b>design life</b>: how long a bridge, dam or culvert has to last.</p>
         <p>These numbers assume each year is independent (a flood this year doesn&rsquo;t change next year&rsquo;s chance) and that the chance stays the same from year to year. In reality, climate change and new development can raise it.</p>
+        <p><b>Example:</b> What is the probability of exactly five 50-year floods in 100 years? Treat each year as one trial with a 1/50 = 0.02 chance of a flood. The TI-84 command is <code>binompdf(trials, chance, floods)</code>, so <code>binompdf(100, 0.02, 5)</code> &asymp; 0.035, or about 3.5%. The Poisson model in <b>2. How Many Floods and When</b> gives 3.6%, because it allows more than one flood in a year.</p>
       </div>
     </section>
     <section class="band wide">
