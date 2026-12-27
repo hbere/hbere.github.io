@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weekly numbers for small businesses and nonprofits · Hal Beresford</title>
+<meta name="description" content="I’ll turn your spreadsheets into one weekly page that shows what changed, what’s coming, and what needs your attention. Then I’ll teach you to run it." />
+<link rel="canonical" href="https://halberesford.com/weekly-numbers/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Weekly numbers for small businesses and nonprofits · Hal Beresford" />
+<meta property="og:description" content="I’ll turn your spreadsheets into one weekly page that shows what changed, what’s coming, and what needs your attention. Then I’ll teach you to run it." />
+<meta property="og:url" content="https://halberesford.com/weekly-numbers/" />
+<meta property="og:site_name" content="Hal Beresford" />
+<meta property="og:image" content="https://halberesford.com/weekly-numbers/og.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hal Beresford: your weekly report on one page." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&amp;family=Public+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="/site.css?v=10" />
+<style>
+  .cta { display: inline-block; margin-top: 1.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; padding: 0.85rem 1.3rem; overflow-wrap: anywhere; }
+  .cta .arw { color: var(--contour); margin-left: 0.35rem; }
+  .cta:hover, .cta:focus-visible { background: var(--contour-dp); color: var(--paper); }
+  .for { margin: 1rem 0 0; color: var(--ink-2); }
+  .steps { margin: 0; padding-left: 1.3rem; max-width: 62ch; } .steps li + li { margin-top: 0.6rem; }
+  .rep { max-width: 44rem; background: var(--paper-2); border: 1px solid var(--rule); border-top: 3px solid var(--contour); padding: 1.4rem 1.5rem 1.5rem; }
+  .rep .tag { display: inline-block; margin: 0 0 0.8rem; padding: 0.15rem 0.6rem; border: 1px solid var(--ochre); color: var(--ochre); font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .rep .rt { font-family: var(--f-disp); font-variation-settings: "opsz" 20, "SOFT" 20; font-weight: 600; font-size: 1.35rem; line-height: 1.25; margin: 0; }
+  .rep h4 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.4rem; }
+  .rep p { margin: 0; } .rep .rs { font-size: 0.9rem; color: var(--ink-2); margin-top: 0.3rem; }
+  .rep ul { margin: 0; padding-left: 1.2rem; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 1.1rem 0 0; }
+  .tiles div { border: 1px solid var(--rule); background: var(--paper); padding: 0.7rem 0.9rem; }
+  .tiles dt { font-size: 0.85rem; color: var(--ink-2); } .tiles dd { margin: 0; font-family: var(--f-disp); font-weight: 600; font-size: 1.6rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .rep table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  .rep th, .rep td { padding: 0.35rem 0 0.35rem 0.6rem; text-align: right; font-weight: 400; border-bottom: 1px solid var(--rule); }
+  .rep th[scope="row"] { text-align: left; padding-left: 0.9rem; } .rep thead th { color: var(--ink-2); font-size: 0.85rem; }
+  .rep tr.g > * { font-weight: 600; } .rep tr.g th { padding-left: 0; }
+  .rep svg { display: block; width: 100%; height: auto; } .rep svg text { fill: var(--ink-2); font-family: var(--f-body); font-size: 13px; } .rep svg text.b { fill: var(--ink); font-weight: 600; }
+  .rep .grid { stroke: var(--rule); } .rep .now { stroke: var(--ink-2); stroke-dasharray: 3 4; } .rep .rng { fill: var(--contour-dp); fill-opacity: 0.16; }
+  .rep .act { fill: none; stroke: var(--ink); stroke-width: 2.4; } .rep .fct { fill: none; stroke: var(--contour-dp); stroke-width: 2.4; stroke-dasharray: 6 5; } .rep .ca { fill: var(--ink); } .rep .cf { fill: var(--contour-dp); }
+  .rep .ok { margin-top: 1.4rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); font-weight: 600; color: var(--contour-dp); }
+  @media (max-width: 34rem) {
+    .rep { padding: 1.1rem 1rem 1.2rem; } .tiles { grid-template-columns: 1fr; gap: 0.5rem; } .tiles div { display: flex; justify-content: space-between; align-items: baseline; } .tiles dd { font-size: 1.3rem; }
+    .rep table { font-size: 0.85rem; } .rep thead th { font-size: 0.75rem; } .rep th, .rep td { padding-left: 0.35rem; } .rep th[scope="row"] { padding-left: 0.5rem; } .rep tr.g th { padding-left: 0; }
+    .rep svg text { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <nav class="survey" aria-label="Breadcrumb"><a href="/" class="home">Hal Beresford</a> <em aria-hidden="true">&middot;</em> <span aria-current="page">Weekly numbers</span></nav>
+      <h1>Stop rebuilding the same report <em>every week</em></h1>
+      <p class="lede">I’ll turn your spreadsheets into one page that refreshes when you add the week’s numbers. You’ll see what changed, what’s coming, and what needs your attention.</p>
+      <p class="for">For small businesses and nonprofits. I’m in Pasadena, California.</p>
+      <!--email_off--><a class="cta" href="mailto:hello@halberesford.com">Email hello@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <section class="band">
+      <h2 class="marg"><span class="no">I.</span> What you get</h2>
+      <div class="col">
+        <ul class="facts">
+          <li>One page each week: money in, money out, and what changed</li>
+          <li>A simple forecast that gets checked against what actually happened</li>
+          <li>Training, so you don’t need me to keep it going</li>
+        </ul>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">II.</span> What it looks like</h2>
+      <div class="col">
+        <div class="rep" role="group" aria-label="Sample weekly report, invented data">
+          <p class="tag">Sample data</p>
+          <h3 class="rt">A small music school, week ending March 7</h3>
+          <p class="rs">This school is invented. Amounts are in dollars.</p>
+          <dl class="tiles">
+            <div><dt>Money in</dt><dd>18,420</dd></div>
+            <div><dt>Money out</dt><dd>16,150</dd></div>
+            <div><dt>Cash in the bank</dt><dd>52,300</dd></div>
+          </dl>
+          <h4>What needs your attention</h4>
+          <ul>
+            <li>Donations came in 880 below a usual week.</li>
+            <li>A 9,500 insurance bill is due in three weeks. The forecast says you can cover it.</li>
+            <li>Two room rentals are more than 30 days late. Together they owe 1,150.</li>
+          </ul>
+          <h4>What changed</h4>
+          <table>
+            <thead><tr><td></td><th scope="col">This week</th><th scope="col">Usual week</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+<tr class="g"><th scope="row">Money in</th><td>18,420</td><td>18,200</td><td>+220</td></tr>
+<tr><th scope="row">Lessons</th><td>12,900</td><td>12,400</td><td>+500</td></tr>
+<tr><th scope="row">Donations</th><td>3,120</td><td>4,000</td><td>−880</td></tr>
+<tr><th scope="row">Room rentals</th><td>2,400</td><td>1,800</td><td>+600</td></tr>
+<tr class="g"><th scope="row">Money out</th><td>16,150</td><td>15,200</td><td>+950</td></tr>
+<tr><th scope="row">Staff pay</th><td>10,900</td><td>10,900</td><td>same</td></tr>
+<tr><th scope="row">Guest teachers</th><td>3,200</td><td>3,000</td><td>+200</td></tr>
+<tr><th scope="row">Instruments and repairs</th><td>2,050</td><td>1,300</td><td>+750</td></tr>
+            </tbody>
+          </table>
+          <h4>What’s coming: cash in the bank</h4>
+          <svg viewBox="0 0 440 230" role="img" aria-label="Line chart of cash in the bank. It rose from 32,100 seven weeks ago to 52,300 this week. The forecast climbs to 58,300 in two weeks, drops to 51,800 when the insurance bill is paid, and reaches 54,800 in four weeks.">
+<path d="M68 186.8H428" class="grid"/><text x="60" y="190.8" text-anchor="end">30,000</text>
+<path d="M68 140.9H428" class="grid"/><text x="60" y="144.9" text-anchor="end">40,000</text>
+<path d="M68 94.9H428" class="grid"/><text x="60" y="98.9" text-anchor="end">50,000</text>
+<path d="M68 49.0H428" class="grid"/><text x="60" y="53.0" text-anchor="end">60,000</text>
+<polygon points="297.1,84.4 329.8,63.7 362.5,46.7 395.3,73.3 428.0,56.8 428.0,88.9 395.3,100.0 362.5,66.9 329.8,77.5 297.1,84.4" class="rng"/>
+<polyline points="68.0,177.2 100.7,161.1 133.5,150.5 166.2,134.0 198.9,123.4 231.6,107.8 264.4,94.8 297.1,84.4" class="act"/><polyline points="297.1,84.4 329.8,70.6 362.5,56.8 395.3,86.6 428.0,72.9" class="fct"/>
+<circle cx="68.0" cy="177.2" r="4" class="ca"/>
+<circle cx="100.7" cy="161.1" r="4" class="ca"/>
+<circle cx="133.5" cy="150.5" r="4" class="ca"/>
+<circle cx="166.2" cy="134.0" r="4" class="ca"/>
+<circle cx="198.9" cy="123.4" r="4" class="ca"/>
+<circle cx="231.6" cy="107.8" r="4" class="ca"/>
+<circle cx="264.4" cy="94.8" r="4" class="ca"/>
+<circle cx="297.1" cy="84.4" r="4" class="ca"/>
+<circle cx="329.8" cy="70.6" r="4" class="cf"/>
+<circle cx="362.5" cy="56.8" r="4" class="cf"/>
+<circle cx="395.3" cy="86.6" r="4" class="cf"/>
+<circle cx="428.0" cy="72.9" r="4" class="cf"/>
+<path d="M297.1 20V196" class="now"/><text x="290.1" y="30" text-anchor="end">so far</text><text x="304.1" y="30">forecast</text>
+<text x="436" y="122.0" text-anchor="end" class="b">insurance bill</text>
+<text x="68.0" y="220" text-anchor="start">7 weeks ago</text>
+<text x="297.1" y="220" text-anchor="middle">now</text>
+<text x="428.0" y="220" text-anchor="end">in 4 weeks</text>
+</svg>
+          <p class="rs">The shaded area is the likely range. It gets wider the further out you look.</p>
+          <h4>How good was the last forecast?</h4>
+          <p>Last week it said 18,000 would come in. The real number was 18,420. It missed by 420 or 2.3%.</p>
+          <p class="ok">Totals checked against the bank: all match</p>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">III.</span> How it works</h2>
+      <div class="col">
+        <ol class="steps">
+          <li>Show me the report you dread.</li>
+          <li>I build it and check the totals against your books. If something doesn’t match, I show you.</li>
+          <li>I teach you to run it. You own the page and your data.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">IV.</span> Why me</h2>
+      <div class="col">
+        <p>I’m a former math teacher, so I’ll explain it in plain English. I also build and run my own forecasting system, and it scores its forecasts against what really happened.</p>
+      </div>
+    </section>
+    <section class="band">
+      <h2 class="marg"><span class="no">V.</span> Not sure it’s worth it?</h2>
+      <div class="col">
+        <p>Send me a description of the report you dread. I’ll tell you how I’d fix it, free.</p>
+        <p>A few sentences are enough. Please don’t send private data.</p>
+        <!--email_off--><a class="cta" href="mailto:hello@halberesford.com">Email hello@halberesford.com<span class="arw" aria-hidden="true">&rarr;</span></a><!--/email_off-->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      The sample report uses invented data.<br />
+      &copy; <span class="years">2026</span> Hal Beresford &middot; <a href="/">halberesford.com</a> &middot; <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e8386e221cf64420a2da84928676d75b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
