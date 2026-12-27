@@ -95,3 +95,37 @@ function tok(n) { return getComputedStyle(document.documentElement).getPropertyV
     for (var i = 0; i < spans.length; i++) spans[i].textContent = "2026\u2013" + y;
   }
 })();
+
+/* Copied text carries a link back to its page. Left alone: short copies such as
+   an email address or a phone number, text in a form field, and program code. */
+(function () {
+  document.addEventListener("copy", function (e) {
+    var sel = window.getSelection();
+    if (e.defaultPrevented || !e.clipboardData || !sel || sel.isCollapsed) return;
+    if (e.target.closest && e.target.closest("input, textarea, [contenteditable]")) return;
+    var text = sel.toString();
+    if (text.trim().length < 40) return;
+
+    var box = document.createElement("div");
+    for (var i = 0; i < sel.rangeCount; i++) {
+      var range = sel.getRangeAt(i), node = range.commonAncestorContainer;
+      if (node.nodeType !== 1) node = node.parentNode;
+      if (node.closest("pre, code")) return;
+      box.appendChild(range.cloneContents());
+    }
+    box.querySelectorAll("script, style, [hidden]").forEach(function (n) { n.remove(); });
+    box.querySelectorAll("a[href]").forEach(function (a) { a.setAttribute("href", a.href); });
+    box.querySelectorAll("img[src]").forEach(function (m) { m.setAttribute("src", m.src); });
+
+    var canon = document.querySelector('link[rel="canonical"]');
+    var url = canon ? canon.href : location.origin + location.pathname;
+    var line = document.createElement("p"), link = document.createElement("a");
+    link.href = link.textContent = url;
+    line.append("Source: ", link);
+    box.appendChild(line);
+
+    e.clipboardData.setData("text/plain", text + "\n\nSource: " + url);
+    e.clipboardData.setData("text/html", box.innerHTML);
+    e.preventDefault();
+  });
+})();
